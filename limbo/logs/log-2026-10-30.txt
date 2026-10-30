@@ -1,0 +1,45 @@
+12:57:19.787 INFO  Limbo -- Starting server...
+12:57:21.254 INFO  Limbo -- Server started on localhost/127.0.0.1:25566
+12:58:27.116 INFO  Limbo -- Player Marcel2 connected (/127.0.0.1:36678) [V26_2]
+12:58:32.306 INFO  Limbo -- Player Marcel2 disconnected
+13:13:50.164 INFO  Limbo -- Player Marcel2 connected (/127.0.0.1:60250) [V26_2]
+13:13:54.839 INFO  Limbo -- Player Marcel2 disconnected
+13:15:41.398 INFO  Limbo -- Player Marcel2 connected (/127.0.0.1:40120) [V26_2]
+13:16:11.417 ERROR Limbo -- Encountered exception
+io.netty.channel.unix.Errors$NativeIoException: recvAddress(..) failed with error(-104): Connection reset by peer
+13:16:11.425 INFO  Limbo -- Player Marcel2 disconnected
+13:16:58.560 INFO  Limbo -- Player Marcel2 connected (/127.0.0.1:55152) [V26_2]
+13:17:02.330 INFO  Limbo -- Player Marcel2 disconnected
+13:22:01.266 INFO  Limbo -- Player Marcel2 connected (/127.0.0.1:49402) [V26_2]
+13:22:08.024 INFO  Limbo -- Player Marcel2 disconnected
+13:24:52.581 INFO  Limbo -- Player Marcel2 connected (/127.0.0.1:39194) [V26_2]
+13:24:58.667 INFO  Limbo -- Player Marcel2 disconnected
+14:29:12.432 INFO  Limbo -- Starting server...
+14:29:14.135 INFO  Limbo -- Server started on localhost/127.0.0.1:25566
+14:29:46.371 INFO  Limbo -- Player Marcel2 connected (/127.0.0.1:52004) [V26_2]
+14:29:49.904 INFO  Limbo -- Player Marcel2 disconnected
+14:29:53.081 INFO  Limbo -- Player Marcel2 connected (/127.0.0.1:37980) [V26_2]
+14:30:00.757 INFO  Limbo -- Player Marcel2 disconnected
+14:30:10.127 INFO  Limbo -- Player Marcel2 connected (/127.0.0.1:39258) [V26_2]
+14:30:14.714 INFO  Limbo -- Player Marcel2 disconnected
+14:30:44.045 INFO  Limbo -- Player feiner connected (/127.0.0.1:42394) [V26_2]
+14:30:52.370 INFO  Limbo -- Player feiner disconnected
+14:35:02.939 INFO  Limbo -- Player Marcel2 connected (/127.0.0.1:57962) [V26_2]
+14:35:03.004 INFO  Limbo -- Player feiner connected (/127.0.0.1:57974) [V26_2]
+14:35:25.865 INFO  Limbo -- Player Marcel2 disconnected
+14:35:27.265 INFO  Limbo -- Player Marcel2 connected (/127.0.0.1:37316) [V26_2]
+14:35:32.267 INFO  Limbo -- Player Marcel2 disconnected
+14:35:53.132 INFO  Limbo -- Player feiner disconnected
+14:35:54.273 INFO  Limbo -- Player feiner connected (/127.0.0.1:34286) [V26_2]
+14:36:00.590 INFO  Limbo -- Player feiner disconnected
+14:42:31.633 INFO  Limbo -- Player Marcel2 connected (/127.0.0.1:55626) [V26_2]
+14:42:35.207 INFO  Limbo -- Player Marcel2 disconnected
+14:44:37.822 INFO  Limbo -- Player feiner connected (/127.0.0.1:48634) [V26_2]
+14:44:46.777 INFO  Limbo -- Player feiner disconnected
+14:54:11.616 INFO  Limbo -- Unknown command. Type "help" to get commands list
+14:54:35.751 INFO  Limbo -- Player Marcel2 connected (/127.0.0.1:56128) [V26_2]
+14:54:39.483 INFO  Limbo -- Player Marcel2 disconnected
+15:05:04.216 INFO  Limbo -- Player Marcel2 connected (/127.0.0.1:56422) [V26_2]
+15:05:07.448 INFO  Limbo -- Player Marcel2 disconnected
+15:05:10.382 INFO  Limbo -- Player Marcel2 connected (/127.0.0.1:56430) [V26_2]
+15:05:14.483 INFO  Limbo -- Player Marcel2 disconnected

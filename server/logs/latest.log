@@ -1,317 +1,814 @@
-[18:54:18] [ServerMain/INFO]: [bootstrap] Running Java 25 (OpenJDK 64-Bit Server VM 25.0.4.1+1-LTS; Microsoft Microsoft-14951822) on Linux 6.8.0-1064-azure (amd64)
-[18:54:18] [ServerMain/INFO]: [bootstrap] Loading Paper 1.21.5-113-main@ba7fb23 (2025-06-10T23:34:22Z) for Minecraft 1.21.5
-[18:54:19] [ServerMain/INFO]: [PluginInitializerManager] Initializing plugins...
-[18:54:20] [ServerMain/INFO]: [PluginInitializerManager] Initialized 3 plugins
-[18:54:20] [ServerMain/INFO]: [PluginInitializerManager] Bukkit plugins (3):
+[14:29:39] [ServerMain/INFO]: [bootstrap] Running Java 25 (OpenJDK 64-Bit Server VM 25.0.4.1+1-LTS; Microsoft Microsoft-14951822) on Linux 6.8.0-1064-azure (amd64)
+[14:29:39] [ServerMain/INFO]: [bootstrap] Loading Paper 1.21.5-113-main@ba7fb23 (2025-06-10T23:34:22Z) for Minecraft 1.21.5
+[14:29:39] [ServerMain/INFO]: [PluginInitializerManager] Initializing plugins...
+[14:29:41] [ServerMain/INFO]: [PluginInitializerManager] Initialized 3 plugins
+[14:29:41] [ServerMain/INFO]: [PluginInitializerManager] Bukkit plugins (3):
  - ViaBackwards (5.12.1), ViaRewind (4.2.0), ViaVersion (5.12.1)
-[18:54:32] [ServerMain/INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
-[18:54:40] [ServerMain/INFO]: Loaded 1373 recipes
-[18:54:40] [ServerMain/INFO]: Loaded 1484 advancements
-[18:54:40] [Server thread/INFO]: Starting minecraft server version 1.21.5
-[18:54:40] [Server thread/INFO]: Loading properties
-[18:54:41] [Server thread/INFO]: This server is running Paper version 1.21.5-113-main@ba7fb23 (2025-06-10T23:34:22Z) (Implementing API version 1.21.5-R0.1-SNAPSHOT)
-[18:54:41] [Server thread/INFO]: [spark] This server bundles the spark profiler. For more information please visit https://docs.papermc.io/paper/profiling
-[18:54:41] [Server thread/INFO]: Server Ping Player Sample Count: 12
-[18:54:41] [Server thread/INFO]: Using 4 threads for Netty based IO
-[18:54:44] [Server thread/INFO]: [MoonriseCommon] Paper is using 1 worker threads, 1 I/O threads
-[18:54:44] [Server thread/INFO]: [ChunkTaskScheduler] Chunk system is using population gen parallelism: true
-[18:54:45] [Server thread/INFO]: Default game type: SURVIVAL
-[18:54:45] [Server thread/INFO]: Generating keypair
-[18:54:45] [Server thread/INFO]: Starting Minecraft server on *:25565
-[18:54:45] [Server thread/INFO]: Using epoll channel type
-[18:54:45] [Server thread/INFO]: Paper: Using libdeflate (Linux x86_64) compression from Velocity.
-[18:54:45] [Server thread/INFO]: Paper: Using OpenSSL 3.x.x (Linux x86_64) cipher from Velocity.
-[18:54:47] [Server thread/INFO]: [ViaVersion] Loading server plugin ViaVersion v5.12.1
-[18:54:47] [Server thread/INFO]: [ViaVersion] ViaVersion 5.12.1 is now loaded. Registering protocol transformers and injecting...
-[18:54:50] [Server thread/INFO]: [ViaBackwards] Loading translations...
-[18:54:50] [Server thread/INFO]: [ViaBackwards] Registering protocols...
-[18:54:51] [Server thread/INFO]: [ViaRewind] Registering protocols...
-[18:54:52] [Server thread/INFO]: [ViaBackwards] Loading server plugin ViaBackwards v5.12.1
-[18:54:52] [Server thread/INFO]: [ViaRewind] Loading server plugin ViaRewind v4.2.0
-[18:54:52] [Server thread/INFO]: Server permissions file permissions.yml is empty, ignoring it
-[18:54:52] [Server thread/INFO]: [ViaRewind] Enabling ViaRewind v4.2.0
-[18:54:52] [Server thread/WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
-[18:54:52] [Server thread/WARN]: The server will make no attempt to authenticate usernames. Beware.
-[18:54:52] [Server thread/WARN]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
-[18:54:52] [Server thread/WARN]: To change this, set "online-mode" to "true" in the server.properties file.
-[18:54:52] [Server thread/INFO]: Preparing level "world"
-[18:54:54] [Server thread/INFO]: Preparing start region for dimension minecraft:overworld
-[18:54:55] [Server thread/INFO]: Preparing spawn area: 0%
-[18:54:55] [Server thread/INFO]: Preparing spawn area: 0%
-[18:54:55] [Server thread/INFO]: Preparing spawn area: 0%
-[18:54:55] [Server thread/INFO]: Preparing spawn area: 2%
-[18:54:56] [Server thread/INFO]: Preparing spawn area: 2%
-[18:54:56] [Server thread/INFO]: Preparing spawn area: 2%
-[18:54:57] [Server thread/INFO]: Preparing spawn area: 10%
-[18:54:57] [Server thread/INFO]: Preparing spawn area: 97%
-[18:54:57] [Server thread/INFO]: Time elapsed: 3519 ms
-[18:54:57] [Server thread/INFO]: Preparing start region for dimension minecraft:the_nether
-[18:54:57] [Server thread/INFO]: Preparing spawn area: 0%
-[18:54:58] [Server thread/INFO]: Preparing spawn area: 8%
-[18:54:58] [Server thread/INFO]: Preparing spawn area: 53%
-[18:54:58] [Server thread/INFO]: Time elapsed: 1260 ms
-[18:54:58] [Server thread/INFO]: Preparing start region for dimension minecraft:the_end
-[18:54:59] [Server thread/INFO]: Preparing spawn area: 0%
-[18:54:59] [Server thread/INFO]: Preparing spawn area: 8%
-[18:54:59] [Server thread/INFO]: Time elapsed: 781 ms
-[18:54:59] [Server thread/INFO]: [ViaVersion] Enabling ViaVersion v5.12.1
-[18:55:00] [Server thread/INFO]: [ViaVersion] ViaVersion detected server version: 1.21.5 (770)
-[18:55:00] [Server thread/INFO]: [ViaBackwards] Enabling ViaBackwards v5.12.1
-[18:55:02] [Server thread/INFO]: [spark] Starting background profiler...
-[18:55:05] [Server thread/INFO]: Done preparing level "world" (12.764s)
-[18:55:05] [Server thread/INFO]: Running delayed init tasks
-[18:55:05] [Server thread/INFO]: Done (48.504s)! For help, type "help"
-[18:55:05] [Craft Scheduler Thread - 2 - ViaVersion/INFO]: [ViaVersion] Finished mapping loading, shutting down loader executor.
-[18:55:05] [User Authenticator #0/INFO]: UUID of player Marcel2 is df56c5a1-0082-3c76-903e-15eef46f6b72
-[18:55:08] [Server thread/INFO]: Marcel2 joined the game
-[18:55:08] [Server thread/INFO]: Marcel2[/127.0.0.1:41900] logged in with entity id 1 at ([world]620.6861880221162, 0.0, 1344.3099631739894)
-[18:55:11] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2643ms or 52 ticks behind
-[18:55:29] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2772ms or 55 ticks behind
-[18:55:34] [User Authenticator #0/INFO]: UUID of player nozahz is 07e4931d-acc7-319d-aeab-5e58f20f0443
-[18:55:35] [User Authenticator #0/INFO]: UUID of player Aimee_Ferguson is a1bf8529-413d-340b-8f4d-d75630db8664
-[18:55:35] [Server thread/INFO]: nozahz joined the game
-[18:55:35] [Server thread/INFO]: nozahz[/127.0.0.1:54350] logged in with entity id 208 at ([world]63.5, 65.0, -44.5)
-[18:55:35] [Server thread/INFO]: Aimee_Ferguson joined the game
-[18:55:35] [Server thread/INFO]: Aimee_Ferguson[/127.0.0.1:54366] logged in with entity id 209 at ([world]56.5, 65.0, -52.5)
-[18:55:48] [Server thread/INFO]: Marcel2 issued server command: /kill @e
-[18:55:48] [Server thread/INFO]: Marcel2 was killed
-[18:55:48] [Server thread/INFO]: Aimee_Ferguson was killed
-[18:55:48] [Server thread/INFO]: nozahz was killed
-[18:55:48] [Server thread/INFO]: [Marcel2: Killed 680 entities]
-[18:56:15] [Server thread/INFO]: Marcel2 issued server command: /tp @e marcel
-[18:56:19] [Server thread/INFO]: Marcel2 issued server command: /tp @e marcel2
-[18:56:19] [Server thread/INFO]: [Marcel2: Teleported 219 entities to Marcel2]
-[18:56:20] [Server thread/INFO]: nozahz has made the advancement [Monster Hunter]
-[18:56:20] [Server thread/INFO]: Aimee_Ferguson was blown up by Creeper
-[18:56:25] [Server thread/INFO]: Marcel2 issued server command: /kill @e
-[18:56:25] [Server thread/INFO]: Marcel2 was killed
-[18:56:25] [Server thread/INFO]: Aimee_Ferguson was killed
-[18:56:25] [Server thread/INFO]: nozahz was killed
-[18:56:25] [Server thread/INFO]: [Marcel2: Killed 140 entities]
-[18:56:42] [Server thread/INFO]: Marcel2 issued server command: /give @p button
-[18:56:45] [Server thread/INFO]: Marcel2 issued server command: /give @p minecraft:acacia_button
-[18:56:45] [Server thread/INFO]: [Marcel2: Gave 1 [Acacia Button] to Marcel2]
-[18:56:53] [Server thread/INFO]: [@: Summoned new Falling Block of Redstone]
-[18:56:54] [Server thread/INFO]: [Minecart with Command Block: Removed 20 item(s) from player nozahz]
-[18:56:54] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on nozahz with [Netherite Helmet]]
-[18:56:54] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on nozahz with [Netherite Chestplate]]
-[18:56:54] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on nozahz with [Netherite Leggings]]
-[18:56:54] [Server thread/INFO]: nozahz has completed the challenge [Cover Me in Debris]
-[18:56:54] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on nozahz with [Netherite Boots]]
-[18:56:54] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on nozahz with [Netherite Sword]]
-[18:56:54] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on nozahz with [End Crystal]]
-[18:56:54] [Server thread/INFO]: nozahz has made the advancement [Ice Bucket Challenge]
-[18:56:54] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on nozahz with [Obsidian]]
-[18:56:54] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on nozahz with [Respawn Anchor]]
-[18:56:54] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on nozahz with [Glowstone]]
-[18:56:54] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on nozahz with [Netherite Pickaxe]]
-[18:56:54] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on nozahz with [Golden Apple]]
-[18:56:54] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on nozahz with [Bottle o' Enchanting]]
-[18:56:54] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on nozahz with [Respawn Anchor]]
-[18:56:54] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on nozahz with [Glowstone]]
-[18:56:54] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on nozahz with [Glowstone]]
-[18:56:54] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on nozahz with [Glowstone]]
-[18:56:54] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on nozahz with [End Crystal]]
-[18:56:54] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on nozahz with [Obsidian]]
-[18:56:54] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on nozahz with [Bottle o' Enchanting]]
-[18:56:54] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on nozahz with [Totem of Undying]]
-[18:56:54] [Server thread/INFO]: [Minecart with Command Block: Gave 21 [Totem of Undying] to nozahz]
-[18:56:54] [Server thread/INFO]: [Minecart with Command Block: Killed 23 entities]
-[18:56:59] [Server thread/INFO]: [@: Summoned new Falling Block of Redstone]
-[18:57:00] [Server thread/INFO]: [Minecart with Command Block: Removed 14 item(s) from player Aimee_Ferguson]
-[18:57:00] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on Aimee_Ferguson with [Netherite Helmet]]
-[18:57:00] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on Aimee_Ferguson with [Netherite Chestplate]]
-[18:57:00] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on Aimee_Ferguson with [Netherite Leggings]]
-[18:57:00] [Server thread/INFO]: Aimee_Ferguson has completed the challenge [Cover Me in Debris]
-[18:57:00] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on Aimee_Ferguson with [Netherite Boots]]
-[18:57:00] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on Aimee_Ferguson with [Netherite Sword]]
-[18:57:00] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on Aimee_Ferguson with [End Crystal]]
-[18:57:00] [Server thread/INFO]: Aimee_Ferguson has made the advancement [Ice Bucket Challenge]
-[18:57:00] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on Aimee_Ferguson with [Obsidian]]
-[18:57:00] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on Aimee_Ferguson with [Respawn Anchor]]
-[18:57:00] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on Aimee_Ferguson with [Glowstone]]
-[18:57:00] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on Aimee_Ferguson with [Netherite Pickaxe]]
-[18:57:00] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on Aimee_Ferguson with [Golden Apple]]
-[18:57:00] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on Aimee_Ferguson with [Bottle o' Enchanting]]
-[18:57:00] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on Aimee_Ferguson with [Respawn Anchor]]
-[18:57:00] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on Aimee_Ferguson with [Glowstone]]
-[18:57:00] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on Aimee_Ferguson with [Glowstone]]
-[18:57:00] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on Aimee_Ferguson with [Glowstone]]
-[18:57:00] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on Aimee_Ferguson with [End Crystal]]
-[18:57:00] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on Aimee_Ferguson with [Obsidian]]
-[18:57:00] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on Aimee_Ferguson with [Bottle o' Enchanting]]
-[18:57:00] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on Aimee_Ferguson with [Totem of Undying]]
-[18:57:00] [Server thread/INFO]: [Minecart with Command Block: Gave 21 [Totem of Undying] to Aimee_Ferguson]
-[18:57:00] [Server thread/INFO]: [Minecart with Command Block: Killed 23 entities]
-[18:57:39] [Server thread/INFO]: [@: Summoned new Area Effect Cloud]
-[18:57:42] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2785ms or 55 ticks behind
-[18:57:45] [Server thread/INFO]: [@: Summoned new Area Effect Cloud]
-[18:57:53] [Server thread/INFO]: [@: Summoned new Area Effect Cloud]
-[18:58:07] [Server thread/INFO]: Marcel2 has made the advancement [Who is Cutting Onions?]
-[18:58:24] [Server thread/INFO]: Marcel2 lost connection: Timed out
-[18:58:24] [Server thread/INFO]: Marcel2 left the game
-[18:58:28] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 31775ms or 635 ticks behind
-[18:59:04] [User Authenticator #1/INFO]: UUID of player Marcel2 is df56c5a1-0082-3c76-903e-15eef46f6b72
-[18:59:05] [Server thread/INFO]: Marcel2 joined the game
-[18:59:05] [Server thread/INFO]: Marcel2[/127.0.0.1:52422] logged in with entity id 7123 at ([world]-22.05592285272882, 92.0, 84.88037516715869)
-[18:59:15] [Server thread/INFO]: Marcel2 issued server command: /tp @e marcel2
-[18:59:15] [Server thread/INFO]: [Marcel2: Teleported 774 entities to Marcel2]
-[18:59:15] [Server thread/INFO]: Marcel2 has made the advancement [Acquire Hardware]
-[18:59:19] [Server thread/INFO]: Villager Villager['Villager'/7165, uuid='b3f59448-13db-4cfc-9d7b-7f2889f31c75', l='ServerLevel[world]', x=-11.71, y=92.00, z=81.56, cpos=[-1, 5], tl=52, v=true] died, message: 'Villager was blown up by Creeper'
-[18:59:38] [Server thread/INFO]: Aimee_Ferguson has made the advancement [Monster Hunter]
-[18:59:51] [Server thread/INFO]: Marcel2 issued server command: /tp Aimee_Ferguson nozahz
-[18:59:51] [Server thread/INFO]: [Marcel2: Teleported Aimee_Ferguson to nozahz]
-[19:00:28] [Server thread/INFO]: Aimee_Ferguson lost connection: Disconnected
-[19:00:28] [Server thread/INFO]: Aimee_Ferguson left the game
-[19:00:59] [User Authenticator #2/INFO]: UUID of player Aimee_Ferguson is a1bf8529-413d-340b-8f4d-d75630db8664
-[19:01:00] [Server thread/INFO]: Aimee_Ferguson joined the game
-[19:01:00] [Server thread/INFO]: Aimee_Ferguson[/127.0.0.1:51994] logged in with entity id 8200 at ([world]-12.096152403605203, 92.0, 87.09086455470778)
-[19:01:07] [Server thread/INFO]: Aimee_Ferguson has made the advancement [Not Quite "Nine" Lives]
-[19:01:08] [Server thread/INFO]: Marcel2 issued server command: /tp Aimee_Ferguson nozahz
-[19:01:08] [Server thread/INFO]: [Marcel2: Teleported Aimee_Ferguson to nozahz]
-[19:01:16] [Server thread/INFO]: Marcel2 issued server command: /tp Aimee_Ferguson nozahz
-[19:01:16] [Server thread/INFO]: [Marcel2: Teleported Aimee_Ferguson to nozahz]
-[19:01:20] [Server thread/INFO]: Aimee_Ferguson has reached the goal [Postmortal]
-[19:02:26] [Server thread/INFO]: Marcel2 issued server command: /tp @e marcel2
-[19:02:26] [Server thread/INFO]: [Marcel2: Teleported 336 entities to Marcel2]
-[19:03:35] [Server thread/INFO]: [@: Summoned new Area Effect Cloud]
-[19:03:38] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2755ms or 55 ticks behind
-[19:03:44] [Server thread/INFO]: Marcel2 issued server command: /tp @e marcel2
-[19:03:44] [Server thread/INFO]: [Marcel2: Teleported 1421 entities to Marcel2]
-[19:03:49] [Server thread/INFO]: Villager Villager['Villager'/7255, uuid='d1d51a3d-de19-4631-9b5e-8329eef184a1', l='ServerLevel[world]', x=-10.49, y=79.99, z=41.02, cpos=[-1, 2], tl=5227, v=true] died, message: 'Villager was slain by Husk'
-[19:04:10] [Server thread/INFO]: Marcel2 issued server command: /tp nozahz marcel2
-[19:04:10] [Server thread/INFO]: [Marcel2: Teleported nozahz to Marcel2]
-[19:04:13] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 20572ms or 411 ticks behind
-[19:04:16] [Server thread/INFO]: Marcel2 issued server command: /tp Aimee_Ferguson Marcel2
-[19:04:16] [Server thread/INFO]: [Marcel2: Teleported Aimee_Ferguson to Marcel2]
-[19:05:35] [Server thread/INFO]: nozahz has reached the goal [Postmortal]
-[19:05:51] [Server thread/INFO]: Marcel2 issued server command: /tp @e marcel2
-[19:05:51] [Server thread/INFO]: [Marcel2: Teleported 743 entities to Marcel2]
-[19:06:10] [Server thread/INFO]: Marcel2 issued server command: /tp @e marcel2
-[19:06:10] [Server thread/INFO]: [Marcel2: Teleported 257 entities to Marcel2]
-[19:07:10] [Server thread/INFO]: nozahz has made the advancement [Not Quite "Nine" Lives]
-[19:07:22] [Server thread/INFO]: Marcel2 issued server command: /tp @e marcel2
-[19:07:22] [Server thread/INFO]: [Marcel2: Teleported 463 entities to Marcel2]
-[19:07:33] [Server thread/INFO]: [@: Summoned new Area Effect Cloud]
-[19:07:35] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2572ms or 51 ticks behind
-[19:07:55] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 4846ms or 96 ticks behind
-[19:08:14] [Server thread/INFO]: nozahz lost connection: Disconnected
-[19:08:14] [Server thread/INFO]: nozahz left the game
-[19:08:15] [Server thread/INFO]: Marcel2 issued server command: /tp @e marcel2
-[19:08:15] [Server thread/INFO]: [Marcel2: Teleported 843 entities to Marcel2]
-[19:08:24] [Server thread/INFO]: Aimee_Ferguson was slain by Warden
-[19:08:32] [Server thread/INFO]: Marcel2 issued server command: /kill @e
-[19:08:32] [Server thread/INFO]: Aimee_Ferguson was killed
-[19:08:32] [Server thread/INFO]: Marcel2 was killed
-[19:08:32] [Server thread/INFO]: [Marcel2: Killed 486 entities]
-[19:08:47] [User Authenticator #3/INFO]: UUID of player nozahz is 07e4931d-acc7-319d-aeab-5e58f20f0443
-[19:08:47] [Server thread/INFO]: nozahz joined the game
-[19:08:47] [Server thread/INFO]: nozahz[/127.0.0.1:48910] logged in with entity id 18014 at ([world]-73.20608144968568, 73.0, 85.89937279866287)
-[19:08:58] [Server thread/INFO]: Marcel2 issued server command: /kill @e
-[19:08:58] [Server thread/INFO]: Aimee_Ferguson was killed
-[19:08:58] [Server thread/INFO]: Marcel2 was killed
-[19:08:58] [Server thread/INFO]: nozahz was killed
-[19:08:58] [Server thread/INFO]: [Marcel2: Killed 512 entities]
-[19:09:04] [Server thread/INFO]: [@: Summoned new Falling Block of Redstone]
-[19:09:05] [Server thread/INFO]: [Minecart with Command Block: Removed 1 item(s) from player Aimee_Ferguson]
-[19:09:05] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on Aimee_Ferguson with [Netherite Helmet]]
-[19:09:05] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on Aimee_Ferguson with [Netherite Chestplate]]
-[19:09:05] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on Aimee_Ferguson with [Netherite Leggings]]
-[19:09:05] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on Aimee_Ferguson with [Netherite Boots]]
-[19:09:05] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on Aimee_Ferguson with [Netherite Sword]]
-[19:09:05] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on Aimee_Ferguson with [End Crystal]]
-[19:09:05] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on Aimee_Ferguson with [Obsidian]]
-[19:09:05] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on Aimee_Ferguson with [Respawn Anchor]]
-[19:09:05] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on Aimee_Ferguson with [Glowstone]]
-[19:09:05] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on Aimee_Ferguson with [Netherite Pickaxe]]
-[19:09:05] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on Aimee_Ferguson with [Golden Apple]]
-[19:09:05] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on Aimee_Ferguson with [Bottle o' Enchanting]]
-[19:09:05] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on Aimee_Ferguson with [Respawn Anchor]]
-[19:09:05] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on Aimee_Ferguson with [Glowstone]]
-[19:09:05] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on Aimee_Ferguson with [Glowstone]]
-[19:09:05] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on Aimee_Ferguson with [Glowstone]]
-[19:09:05] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on Aimee_Ferguson with [End Crystal]]
-[19:09:05] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on Aimee_Ferguson with [Obsidian]]
-[19:09:05] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on Aimee_Ferguson with [Bottle o' Enchanting]]
-[19:09:05] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on Aimee_Ferguson with [Totem of Undying]]
-[19:09:05] [Server thread/INFO]: [Minecart with Command Block: Gave 21 [Totem of Undying] to Aimee_Ferguson]
-[19:09:05] [Server thread/INFO]: [Minecart with Command Block: Killed 23 entities]
-[19:09:12] [Server thread/INFO]: [@: Summoned new Falling Block of Redstone]
-[19:09:14] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on nozahz with [Netherite Helmet]]
-[19:09:14] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on nozahz with [Netherite Chestplate]]
-[19:09:14] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on nozahz with [Netherite Leggings]]
-[19:09:14] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on nozahz with [Netherite Boots]]
-[19:09:14] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on nozahz with [Netherite Sword]]
-[19:09:14] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on nozahz with [End Crystal]]
-[19:09:14] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on nozahz with [Obsidian]]
-[19:09:14] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on nozahz with [Respawn Anchor]]
-[19:09:14] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on nozahz with [Glowstone]]
-[19:09:14] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on nozahz with [Netherite Pickaxe]]
-[19:09:14] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on nozahz with [Golden Apple]]
-[19:09:14] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on nozahz with [Bottle o' Enchanting]]
-[19:09:14] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on nozahz with [Respawn Anchor]]
-[19:09:14] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on nozahz with [Glowstone]]
-[19:09:14] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on nozahz with [Glowstone]]
-[19:09:14] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on nozahz with [Glowstone]]
-[19:09:14] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on nozahz with [End Crystal]]
-[19:09:14] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on nozahz with [Obsidian]]
-[19:09:14] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on nozahz with [Bottle o' Enchanting]]
-[19:09:14] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on nozahz with [Totem of Undying]]
-[19:09:14] [Server thread/INFO]: [Minecart with Command Block: Gave 21 [Totem of Undying] to nozahz]
-[19:09:14] [Server thread/INFO]: [Minecart with Command Block: Killed 23 entities]
-[19:09:55] [Server thread/INFO]: Marcel2 issued server command: /tp nozahz marcel2
-[19:09:55] [Server thread/INFO]: [Marcel2: Teleported nozahz to Marcel2]
-[19:09:59] [Server thread/INFO]: Marcel2 issued server command: /tp Aimee_Ferguson marcel2
-[19:09:59] [Server thread/INFO]: [Marcel2: Teleported Aimee_Ferguson to Marcel2]
-[19:10:28] [Server thread/INFO]: [@: Summoned new Area Effect Cloud]
-[19:10:31] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2601ms or 52 ticks behind
-[19:10:34] [Server thread/INFO]: [@: Summoned new Area Effect Cloud]
-[19:10:41] [Server thread/INFO]: [@: Summoned new Area Effect Cloud]
-[19:11:13] [Server thread/INFO]: Marcel2 lost connection: Timed out
-[19:11:13] [Server thread/INFO]: Marcel2 left the game
-[19:11:17] [Server thread/INFO]: Aimee_Ferguson lost connection: Timed out
-[19:11:17] [Server thread/INFO]: Aimee_Ferguson left the game
-[19:11:18] [Server thread/INFO]: nozahz lost connection: Timed out
-[19:11:18] [Server thread/INFO]: nozahz left the game
-[19:11:22] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 35957ms or 719 ticks behind
-[19:11:50] [User Authenticator #4/INFO]: UUID of player nozahz is 07e4931d-acc7-319d-aeab-5e58f20f0443
-[19:11:50] [Server thread/INFO]: nozahz joined the game
-[19:11:50] [Server thread/INFO]: nozahz[/127.0.0.1:52822] logged in with entity id 22893 at ([world]-27.879618489720517, 118.0, 84.48219248391844)
-[19:11:51] [User Authenticator #4/INFO]: UUID of player Marcel2 is df56c5a1-0082-3c76-903e-15eef46f6b72
-[19:11:51] [Server thread/INFO]: Marcel2 joined the game
-[19:11:51] [Server thread/INFO]: Marcel2[/127.0.0.1:52834] logged in with entity id 22894 at ([world]31.30000001192093, 133.83915445276605, 85.30000001192093)
-[19:11:57] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2536ms or 50 ticks behind
-[19:12:12] [User Authenticator #4/INFO]: UUID of player Aimee_Ferguson is a1bf8529-413d-340b-8f4d-d75630db8664
-[19:12:12] [Server thread/INFO]: Aimee_Ferguson joined the game
-[19:12:12] [Server thread/INFO]: Aimee_Ferguson[/127.0.0.1:43640] logged in with entity id 22931 at ([world]-35.21006583282241, 118.0, 95.54185709102023)
-[19:12:16] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 3541ms or 70 ticks behind
-[19:12:24] [Server thread/INFO]: Marcel2 issued server command: /give nozahz minecraft:enchanted_golden_apple 64
-[19:12:24] [Server thread/INFO]: [Marcel2: Gave 64 [Enchanted Golden Apple] to nozahz]
-[19:12:35] [Server thread/INFO]: Marcel2 issued server command: /tp Aimee_Ferguson marcel2
-[19:12:35] [Server thread/INFO]: [Marcel2: Teleported Aimee_Ferguson to Marcel2]
-[19:12:55] [Server thread/INFO]: Marcel2 issued server command: /give Aimee_Ferguson minecraft:enchanted_golden_apple 64
-[19:12:55] [Server thread/INFO]: [Marcel2: Gave 64 [Enchanted Golden Apple] to Aimee_Ferguson]
-[19:13:06] [Server thread/INFO]: Marcel2 issued server command: /tp @e marcel2
-[19:13:06] [Server thread/INFO]: [Marcel2: Teleported 1091 entities to Marcel2]
-[19:13:28] [Server thread/INFO]: Aimee_Ferguson lost connection: Disconnected
-[19:13:28] [Server thread/INFO]: Aimee_Ferguson left the game
-[19:13:31] [Server thread/INFO]: Marcel2 issued server command: /kill @e
-[19:13:31] [Server thread/INFO]: nozahz was killed while fighting Witch
-[19:13:31] [Server thread/INFO]: Marcel2 was killed
-[19:13:31] [Server thread/INFO]: [Marcel2: Killed 204 entities]
-[19:13:33] [Server thread/INFO]: nozahz lost connection: Disconnected
-[19:13:34] [Server thread/INFO]: nozahz left the game
-[19:13:35] [Server thread/INFO]: Marcel2 lost connection: Disconnected
-[19:13:35] [Server thread/INFO]: Marcel2 left the game
-[19:17:56] [User Authenticator #5/INFO]: UUID of player Marcel2 is df56c5a1-0082-3c76-903e-15eef46f6b72
-[19:17:57] [Server thread/INFO]: Marcel2 joined the game
-[19:17:57] [Server thread/INFO]: Marcel2[/127.0.0.1:39622] logged in with entity id 24052 at ([world]63.5, 65.0, -59.5)
-[19:18:21] [Server thread/INFO]: Marcel2 issued server command: /give @p minecraft:elder_guardian_spawn_egg 64
-[19:18:21] [Server thread/INFO]: [Marcel2: Gave 64 [Elder Guardian Spawn Egg] to Marcel2]
-[19:18:39] [Server thread/INFO]: Marcel2 issued server command: /gamemode survival
-[19:18:39] [Server thread/INFO]: [Marcel2: Set own game mode to Survival Mode]
-[19:19:03] [Server thread/INFO]: Marcel2 was killed while trying to hurt Elder Guardian
-[19:19:14] [Server thread/INFO]: Marcel2 issued server command: /gamemode creative
-[19:19:14] [Server thread/INFO]: [Marcel2: Set own game mode to Creative Mode]
-[19:19:15] [Server thread/INFO]: Marcel2 lost connection: Disconnected
-[19:19:15] [Server thread/INFO]: Marcel2 left the game
+[14:29:49] [ServerMain/INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[14:29:54] [ServerMain/INFO]: Loaded 1373 recipes
+[14:29:54] [ServerMain/INFO]: Loaded 1484 advancements
+[14:29:54] [Server thread/INFO]: Starting minecraft server version 1.21.5
+[14:29:54] [Server thread/INFO]: Loading properties
+[14:29:54] [Server thread/INFO]: This server is running Paper version 1.21.5-113-main@ba7fb23 (2025-06-10T23:34:22Z) (Implementing API version 1.21.5-R0.1-SNAPSHOT)
+[14:29:54] [Server thread/INFO]: [spark] This server bundles the spark profiler. For more information please visit https://docs.papermc.io/paper/profiling
+[14:29:54] [Server thread/INFO]: Server Ping Player Sample Count: 12
+[14:29:54] [Server thread/INFO]: Using 4 threads for Netty based IO
+[14:29:56] [Server thread/INFO]: [MoonriseCommon] Paper is using 1 worker threads, 1 I/O threads
+[14:29:56] [Server thread/INFO]: [ChunkTaskScheduler] Chunk system is using population gen parallelism: true
+[14:29:57] [Server thread/INFO]: Default game type: SURVIVAL
+[14:29:57] [Server thread/INFO]: Generating keypair
+[14:29:57] [Server thread/INFO]: Starting Minecraft server on *:25565
+[14:29:57] [Server thread/INFO]: Using epoll channel type
+[14:29:57] [Server thread/INFO]: Paper: Using libdeflate (Linux x86_64) compression from Velocity.
+[14:29:57] [Server thread/INFO]: Paper: Using OpenSSL 3.x.x (Linux x86_64) cipher from Velocity.
+[14:29:59] [Server thread/INFO]: [ViaVersion] Loading server plugin ViaVersion v5.12.1
+[14:29:59] [Server thread/INFO]: [ViaVersion] ViaVersion 5.12.1 is now loaded. Registering protocol transformers and injecting...
+[14:30:01] [Server thread/INFO]: [ViaBackwards] Loading translations...
+[14:30:01] [Server thread/INFO]: [ViaBackwards] Registering protocols...
+[14:30:02] [Server thread/INFO]: [ViaRewind] Registering protocols...
+[14:30:02] [Server thread/INFO]: [ViaBackwards] Loading server plugin ViaBackwards v5.12.1
+[14:30:02] [Server thread/INFO]: [ViaRewind] Loading server plugin ViaRewind v4.2.0
+[14:30:02] [Server thread/INFO]: Server permissions file permissions.yml is empty, ignoring it
+[14:30:02] [Server thread/INFO]: [ViaRewind] Enabling ViaRewind v4.2.0
+[14:30:02] [Server thread/WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[14:30:02] [Server thread/WARN]: The server will make no attempt to authenticate usernames. Beware.
+[14:30:02] [Server thread/WARN]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[14:30:02] [Server thread/WARN]: To change this, set "online-mode" to "true" in the server.properties file.
+[14:30:02] [Server thread/INFO]: Preparing level "world"
+[14:30:03] [Server thread/INFO]: Preparing start region for dimension minecraft:overworld
+[14:30:04] [Server thread/INFO]: Preparing spawn area: 0%
+[14:30:04] [Server thread/INFO]: Preparing spawn area: 2%
+[14:30:05] [Server thread/INFO]: Preparing spawn area: 2%
+[14:30:06] [Server thread/INFO]: Preparing spawn area: 61%
+[14:30:06] [Server thread/INFO]: Preparing spawn area: 61%
+[14:30:06] [Server thread/INFO]: Time elapsed: 2212 ms
+[14:30:06] [Server thread/INFO]: Preparing start region for dimension minecraft:the_nether
+[14:30:06] [Server thread/INFO]: Preparing spawn area: 0%
+[14:30:06] [Server thread/INFO]: Time elapsed: 463 ms
+[14:30:06] [Server thread/INFO]: Preparing start region for dimension minecraft:the_end
+[14:30:06] [Server thread/INFO]: Preparing spawn area: 0%
+[14:30:06] [Server thread/INFO]: Time elapsed: 254 ms
+[14:30:06] [Server thread/INFO]: [ViaVersion] Enabling ViaVersion v5.12.1
+[14:30:06] [Server thread/INFO]: [ViaVersion] ViaVersion detected server version: 1.21.5 (770)
+[14:30:07] [Server thread/INFO]: [ViaBackwards] Enabling ViaBackwards v5.12.1
+[14:30:07] [Server thread/INFO]: [spark] Starting background profiler...
+[14:30:09] [Server thread/INFO]: Done preparing level "world" (6.115s)
+[14:30:09] [Server thread/INFO]: Running delayed init tasks
+[14:30:09] [Server thread/INFO]: Done (31.102s)! For help, type "help"
+[14:30:09] [Craft Scheduler Thread - 2 - ViaVersion/INFO]: [ViaVersion] Finished mapping loading, shutting down loader executor.
+[14:30:09] [Server thread/WARN]: [ViaVersion] There is a newer plugin version available: 5.12.2, you're on: 5.12.1
+[14:30:14] [User Authenticator #0/INFO]: UUID of player Marcel2 is df56c5a1-0082-3c76-903e-15eef46f6b72
+[14:30:16] [Server thread/INFO]: Marcel2 joined the game
+[14:30:16] [Server thread/INFO]: Marcel2[/127.0.0.1:48344] logged in with entity id 2 at ([world]-26.10120332247562, 87.63184013710917, 63.27695553294087)
+[14:30:20] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2769ms or 55 ticks behind
+[14:30:52] [User Authenticator #0/INFO]: UUID of player feiner is fbf4b6ab-5b76-30d3-9bee-2daab0c9a0e0
+[14:30:52] [Server thread/INFO]: feiner joined the game
+[14:30:52] [Server thread/INFO]: feiner[/127.0.0.1:56698] logged in with entity id 572 at ([world]-41.95946540775237, 66.49520087700593, 71.02471384026441)
+[14:31:00] [Server thread/INFO]: Marcel2 issued server command: /tp feiner
+[14:31:00] [Server thread/INFO]: [Marcel2: Teleported Marcel2 to feiner]
+[14:31:03] [Server thread/INFO]: [@: Summoned new Falling Block of Redstone]
+[14:31:04] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on feiner with [Netherite Helmet]]
+[14:31:04] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on feiner with [Netherite Chestplate]]
+[14:31:04] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on feiner with [Netherite Leggings]]
+[14:31:04] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on feiner with [Netherite Boots]]
+[14:31:04] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on feiner with [Netherite Sword]]
+[14:31:04] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on feiner with [End Crystal]]
+[14:31:04] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on feiner with [Obsidian]]
+[14:31:04] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on feiner with [Respawn Anchor]]
+[14:31:04] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on feiner with [Glowstone]]
+[14:31:04] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on feiner with [Netherite Pickaxe]]
+[14:31:04] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on feiner with [Golden Apple]]
+[14:31:04] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on feiner with [Bottle o' Enchanting]]
+[14:31:04] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on feiner with [Respawn Anchor]]
+[14:31:04] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on feiner with [Glowstone]]
+[14:31:04] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on feiner with [Glowstone]]
+[14:31:04] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on feiner with [Glowstone]]
+[14:31:04] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on feiner with [End Crystal]]
+[14:31:04] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on feiner with [Obsidian]]
+[14:31:04] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on feiner with [Bottle o' Enchanting]]
+[14:31:04] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on feiner with [Totem of Undying]]
+[14:31:04] [Server thread/INFO]: [Minecart with Command Block: Gave 21 [Totem of Undying] to feiner]
+[14:31:04] [Server thread/INFO]: [Minecart with Command Block: Killed 23 entities]
+[14:31:56] [Server thread/INFO]: [@: Summoned new Area Effect Cloud]
+[14:31:58] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2620ms or 52 ticks behind
+[14:32:22] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 8404ms or 168 ticks behind
+[14:32:35] [Server thread/INFO]: [@: Summoned new Area Effect Cloud]
+[14:32:43] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 6373ms or 127 ticks behind
+[14:33:03] [Server thread/INFO]: Marcel2 issued server command: /tp feiner marcel2
+[14:33:03] [Server thread/INFO]: [Marcel2: Teleported feiner to Marcel2]
+[14:33:45] [Server thread/INFO]: Marcel2 issued server command: /tp @e marcel2
+[14:33:45] [Server thread/INFO]: [Marcel2: Teleported 859 entities to Marcel2]
+[14:33:47] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2609ms or 52 ticks behind
+[14:34:17] [Server thread/INFO]: Marcel2 issued server command: /tp @e marcel2
+[14:34:17] [Server thread/INFO]: [Marcel2: Teleported 430 entities to Marcel2]
+[14:34:26] [Server thread/INFO]: [@: Summoned new Area Effect Cloud]
+[14:34:29] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2540ms or 50 ticks behind
+[14:34:32] [Server thread/INFO]: [@: Summoned new Area Effect Cloud]
+[14:34:51] [Server thread/INFO]: feiner was doomed to fall by Wither
+[14:34:59] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 15410ms or 308 ticks behind
+[14:35:02] [Server thread/INFO]: Marcel2 lost connection: Timed out
+[14:35:02] [Server thread/INFO]: Marcel2 left the game
+[14:35:02] [Server thread/INFO]: feiner lost connection: Timed out
+[14:35:03] [Server thread/INFO]: feiner left the game
+[14:35:32] [User Authenticator #1/INFO]: UUID of player Marcel2 is df56c5a1-0082-3c76-903e-15eef46f6b72
+[14:35:32] [Server thread/INFO]: Marcel2 joined the game
+[14:35:32] [Server thread/INFO]: Marcel2[/127.0.0.1:33082] logged in with entity id 19149 at ([world]-43.42910029449908, 65.0, 63.12495920814422)
+[14:35:39] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2636ms or 52 ticks behind
+[14:36:00] [User Authenticator #1/INFO]: UUID of player feiner is fbf4b6ab-5b76-30d3-9bee-2daab0c9a0e0
+[14:36:00] [Server thread/INFO]: Marcel2 issued server command: /kill @e
+[14:36:00] [Server thread/INFO]: Marcel2 was killed
+[14:36:00] [Server thread/INFO]: [Marcel2: Killed 1216 entities]
+[14:36:01] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 6293ms or 125 ticks behind
+[14:36:01] [Server thread/INFO]: feiner joined the game
+[14:36:01] [Server thread/INFO]: feiner[/127.0.0.1:34338] logged in with entity id 21592 at ([world]6.96901200360865, 65.0, 106.98925761589372)
+[14:36:09] [Server thread/INFO]: feiner tried to swim in lava
+[14:36:20] [Server thread/INFO]: [@: Summoned new Falling Block of Redstone]
+[14:36:22] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on feiner with [Netherite Helmet]]
+[14:36:22] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on feiner with [Netherite Chestplate]]
+[14:36:22] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on feiner with [Netherite Leggings]]
+[14:36:22] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on feiner with [Netherite Boots]]
+[14:36:22] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on feiner with [Netherite Sword]]
+[14:36:22] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on feiner with [End Crystal]]
+[14:36:22] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on feiner with [Obsidian]]
+[14:36:22] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on feiner with [Respawn Anchor]]
+[14:36:22] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on feiner with [Glowstone]]
+[14:36:22] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on feiner with [Netherite Pickaxe]]
+[14:36:22] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on feiner with [Golden Apple]]
+[14:36:22] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on feiner with [Bottle o' Enchanting]]
+[14:36:22] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on feiner with [Respawn Anchor]]
+[14:36:22] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on feiner with [Glowstone]]
+[14:36:22] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on feiner with [Glowstone]]
+[14:36:22] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on feiner with [Glowstone]]
+[14:36:22] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on feiner with [End Crystal]]
+[14:36:22] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on feiner with [Obsidian]]
+[14:36:22] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on feiner with [Bottle o' Enchanting]]
+[14:36:22] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on feiner with [Totem of Undying]]
+[14:36:22] [Server thread/INFO]: [Minecart with Command Block: Gave 21 [Totem of Undying] to feiner]
+[14:36:22] [Server thread/INFO]: [Minecart with Command Block: Killed 23 entities]
+[14:38:34] [Server thread/INFO]: [@: Summoned new Area Effect Cloud]
+[14:38:38] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2564ms or 51 ticks behind
+[14:38:54] [Async Chat Thread - #0/INFO]: [Not Secure] <Marcel2> tp
+[14:39:09] [Server thread/INFO]: [@: Summoned new Area Effect Cloud]
+[14:39:13] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2500ms or 50 ticks behind
+[14:39:32] [Server thread/INFO]: Marcel2 issued server command: /tp feiner marcel2
+[14:39:32] [Server thread/INFO]: [Marcel2: Teleported feiner to Marcel2]
+[14:39:58] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 3568ms or 71 ticks behind
+[14:40:36] [Server thread/INFO]: feiner has made the advancement [Who is Cutting Onions?]
+[14:40:43] [Server thread/INFO]: Marcel2 issued server command: /tp f
+[14:40:48] [Server thread/INFO]: Marcel2 issued server command: /tp feiner marcel2
+[14:40:48] [Server thread/INFO]: [Marcel2: Teleported feiner to Marcel2]
+[14:40:53] [Server thread/WARN]: feiner moved too quickly! -2.141801435236296,0.12129684053920187,9.950565754084018
+[14:40:53] [Server thread/WARN]: Marcel2 moved too quickly! 10.927969706528767,0.0,-12.866591781239656
+[14:40:53] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 4270ms or 85 ticks behind
+[14:40:58] [Server thread/INFO]: Marcel2 issued server command: /tp finer
+[14:41:00] [Server thread/INFO]: Marcel2 issued server command: /tp feiner
+[14:41:00] [Server thread/INFO]: [Marcel2: Teleported Marcel2 to feiner]
+[14:41:28] [Server thread/INFO]: Marcel2 issued server command: /tp feiner marcel2
+[14:41:28] [Server thread/INFO]: [Marcel2: Teleported feiner to Marcel2]
+[14:41:48] [Server thread/INFO]: [@: Summoned new Area Effect Cloud]
+[14:41:51] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2601ms or 52 ticks behind
+[14:42:08] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2566ms or 51 ticks behind
+[14:42:11] [Server thread/INFO]: Marcel2 lost connection: Disconnected
+[14:42:11] [Server thread/INFO]: Marcel2 left the game
+[14:42:34] [User Authenticator #2/INFO]: UUID of player Marcel2 is df56c5a1-0082-3c76-903e-15eef46f6b72
+[14:42:35] [Server thread/INFO]: Marcel2 joined the game
+[14:42:35] [Server thread/INFO]: Marcel2[/127.0.0.1:44558] logged in with entity id 39872 at ([world]-24.469625773986113, 83.0, 64.29585166891088)
+[14:42:41] [Server thread/INFO]: Marcel2 issued server command: /tp feiner marcel2
+[14:42:41] [Server thread/INFO]: [Marcel2: Teleported feiner to Marcel2]
+[14:42:55] [Server thread/INFO]: Marcel2 issued server command: /tp @e feiner
+[14:42:55] [Server thread/INFO]: [Marcel2: Teleported 861 entities to feiner]
+[14:43:02] [Server thread/WARN]: Marcel2 moved too quickly! 6.622738029367561,5.619334184631768,4.993055072710064
+[14:43:02] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 6905ms or 138 ticks behind
+[14:43:13] [Paper Watchdog Thread/ERROR]: --- DO NOT REPORT THIS TO PAPER - THIS IS NOT A BUG OR A CRASH  - 1.21.5-113-ba7fb23 (MC: 1.21.5) ---
+[14:43:13] [Paper Watchdog Thread/ERROR]: The server has not responded for 10 seconds! Creating thread dump
+[14:43:13] [Paper Watchdog Thread/ERROR]: ------------------------------
+[14:43:13] [Paper Watchdog Thread/ERROR]: Server thread dump (Look for plugins here before reporting to Paper!):
+[14:43:13] [Paper Watchdog Thread/ERROR]: ------------------------------
+[14:43:13] [Paper Watchdog Thread/ERROR]: Current Thread: Server thread
+[14:43:13] [Paper Watchdog Thread/ERROR]: 	PID: 41 | Suspended: false | Native: false | State: RUNNABLE
+[14:43:13] [Paper Watchdog Thread/ERROR]: 	Stack:
+[14:43:13] [Paper Watchdog Thread/ERROR]: 		net.minecraft.world.level.ServerExplosion.clipsAnything(ServerExplosion.java:206)
+[14:43:13] [Paper Watchdog Thread/ERROR]: 		net.minecraft.world.level.ServerExplosion.getSeenFraction(ServerExplosion.java:296)
+[14:43:13] [Paper Watchdog Thread/ERROR]: 		net.minecraft.world.level.ServerExplosion.getBlockDensity(ServerExplosion.java:762)
+[14:43:13] [Paper Watchdog Thread/ERROR]: 		net.minecraft.world.level.ServerExplosion.hurtEntities(ServerExplosion.java:498)
+[14:43:13] [Paper Watchdog Thread/ERROR]: 		net.minecraft.world.level.ServerExplosion.explode(ServerExplosion.java:655)
+[14:43:13] [Paper Watchdog Thread/ERROR]: 		net.minecraft.server.level.ServerLevel.explode0(ServerLevel.java:1868)
+[14:43:13] [Paper Watchdog Thread/ERROR]: 		net.minecraft.server.level.ServerLevel.explode0(ServerLevel.java:1837)
+[14:43:13] [Paper Watchdog Thread/ERROR]: 		net.minecraft.server.level.ServerLevel.explode(ServerLevel.java:1820)
+[14:43:13] [Paper Watchdog Thread/ERROR]: 		net.minecraft.world.level.Level.explode(Level.java:1541)
+[14:43:13] [Paper Watchdog Thread/ERROR]: 		net.minecraft.world.entity.projectile.WitherSkull.onHit(WitherSkull.java:98)
+[14:43:13] [Paper Watchdog Thread/ERROR]: 		net.minecraft.world.entity.projectile.Projectile.hitTargetOrDeflectSelf(Projectile.java:352)
+[14:43:13] [Paper Watchdog Thread/ERROR]: 		net.minecraft.world.entity.projectile.Projectile.preHitTargetOrDeflectSelf(Projectile.java:326)
+[14:43:13] [Paper Watchdog Thread/ERROR]: 		net.minecraft.world.entity.projectile.AbstractHurtingProjectile.tick(AbstractHurtingProjectile.java:88)
+[14:43:13] [Paper Watchdog Thread/ERROR]: 		net.minecraft.server.level.ServerLevel.tickNonPassenger(ServerLevel.java:1269)
+[14:43:13] [Paper Watchdog Thread/ERROR]: 		net.minecraft.server.level.ServerLevel$$Lambda/0x0000000035b36000.accept(Unknown Source)
+[14:43:13] [Paper Watchdog Thread/ERROR]: 		net.minecraft.world.level.Level.guardEntityTick(Level.java:1483)
+[14:43:13] [Paper Watchdog Thread/ERROR]: 		net.minecraft.server.level.ServerLevel.lambda$tick$4(ServerLevel.java:807)
+[14:43:13] [Paper Watchdog Thread/ERROR]: 		net.minecraft.server.level.ServerLevel$$Lambda/0x0000000035a17910.accept(Unknown Source)
+[14:43:13] [Paper Watchdog Thread/ERROR]: 		net.minecraft.world.level.entity.EntityTickList.forEach(EntityTickList.java:39)
+[14:43:13] [Paper Watchdog Thread/ERROR]: 		net.minecraft.server.level.ServerLevel.tick(ServerLevel.java:789)
+[14:43:13] [Paper Watchdog Thread/ERROR]: 		net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1722)
+[14:43:13] [Paper Watchdog Thread/ERROR]: 		net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:1527)
+[14:43:13] [Paper Watchdog Thread/ERROR]: 		net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1249)
+[14:43:13] [Paper Watchdog Thread/ERROR]: 		net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:308)
+[14:43:13] [Paper Watchdog Thread/ERROR]: 		net.minecraft.server.MinecraftServer$$Lambda/0x0000000034eb0250.run(Unknown Source)
+[14:43:13] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Thread.runWith(Thread.java:1487)
+[14:43:13] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Thread.run(Thread.java:1474)
+[14:43:13] [Paper Watchdog Thread/ERROR]: ------------------------------
+[14:43:13] [Paper Watchdog Thread/ERROR]: --- DO NOT REPORT THIS TO PAPER - THIS IS NOT A BUG OR A CRASH ---
+[14:43:13] [Paper Watchdog Thread/ERROR]: ------------------------------
+[14:43:14] [spark-async-sampler-worker-thread/WARN]: [spark] Timed out waiting for world statistics
+[14:43:18] [Paper Watchdog Thread/ERROR]: --- DO NOT REPORT THIS TO PAPER - THIS IS NOT A BUG OR A CRASH  - 1.21.5-113-ba7fb23 (MC: 1.21.5) ---
+[14:43:18] [Paper Watchdog Thread/ERROR]: The server has not responded for 15 seconds! Creating thread dump
+[14:43:18] [Paper Watchdog Thread/ERROR]: ------------------------------
+[14:43:18] [Paper Watchdog Thread/ERROR]: Server thread dump (Look for plugins here before reporting to Paper!):
+[14:43:18] [Paper Watchdog Thread/ERROR]: ------------------------------
+[14:43:18] [Paper Watchdog Thread/ERROR]: Current Thread: Server thread
+[14:43:18] [Paper Watchdog Thread/ERROR]: 	PID: 41 | Suspended: false | Native: false | State: RUNNABLE
+[14:43:18] [Paper Watchdog Thread/ERROR]: 	Stack:
+[14:43:18] [Paper Watchdog Thread/ERROR]: 		net.minecraft.world.level.ServerExplosion.getSeenFraction(ServerExplosion.java:296)
+[14:43:18] [Paper Watchdog Thread/ERROR]: 		net.minecraft.world.level.ServerExplosion.getBlockDensity(ServerExplosion.java:762)
+[14:43:18] [Paper Watchdog Thread/ERROR]: 		net.minecraft.world.level.ServerExplosion.hurtEntities(ServerExplosion.java:498)
+[14:43:18] [Paper Watchdog Thread/ERROR]: 		net.minecraft.world.level.ServerExplosion.explode(ServerExplosion.java:655)
+[14:43:18] [Paper Watchdog Thread/ERROR]: 		net.minecraft.server.level.ServerLevel.explode0(ServerLevel.java:1868)
+[14:43:18] [Paper Watchdog Thread/ERROR]: 		net.minecraft.server.level.ServerLevel.explode0(ServerLevel.java:1837)
+[14:43:18] [Paper Watchdog Thread/ERROR]: 		net.minecraft.server.level.ServerLevel.explode(ServerLevel.java:1820)
+[14:43:18] [Paper Watchdog Thread/ERROR]: 		net.minecraft.world.level.Level.explode(Level.java:1541)
+[14:43:18] [Paper Watchdog Thread/ERROR]: 		net.minecraft.world.entity.projectile.WitherSkull.onHit(WitherSkull.java:98)
+[14:43:18] [Paper Watchdog Thread/ERROR]: 		net.minecraft.world.entity.projectile.Projectile.hitTargetOrDeflectSelf(Projectile.java:352)
+[14:43:18] [Paper Watchdog Thread/ERROR]: 		net.minecraft.world.entity.projectile.Projectile.preHitTargetOrDeflectSelf(Projectile.java:326)
+[14:43:18] [Paper Watchdog Thread/ERROR]: 		net.minecraft.world.entity.projectile.AbstractHurtingProjectile.tick(AbstractHurtingProjectile.java:88)
+[14:43:18] [Paper Watchdog Thread/ERROR]: 		net.minecraft.server.level.ServerLevel.tickNonPassenger(ServerLevel.java:1269)
+[14:43:18] [Paper Watchdog Thread/ERROR]: 		net.minecraft.server.level.ServerLevel$$Lambda/0x0000000035b36000.accept(Unknown Source)
+[14:43:18] [Paper Watchdog Thread/ERROR]: 		net.minecraft.world.level.Level.guardEntityTick(Level.java:1483)
+[14:43:18] [Paper Watchdog Thread/ERROR]: 		net.minecraft.server.level.ServerLevel.lambda$tick$4(ServerLevel.java:807)
+[14:43:18] [Paper Watchdog Thread/ERROR]: 		net.minecraft.server.level.ServerLevel$$Lambda/0x0000000035a17910.accept(Unknown Source)
+[14:43:18] [Paper Watchdog Thread/ERROR]: 		net.minecraft.world.level.entity.EntityTickList.forEach(EntityTickList.java:39)
+[14:43:18] [Paper Watchdog Thread/ERROR]: 		net.minecraft.server.level.ServerLevel.tick(ServerLevel.java:789)
+[14:43:18] [Paper Watchdog Thread/ERROR]: 		net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1722)
+[14:43:18] [Paper Watchdog Thread/ERROR]: 		net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:1527)
+[14:43:18] [Paper Watchdog Thread/ERROR]: 		net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1249)
+[14:43:18] [Paper Watchdog Thread/ERROR]: 		net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:308)
+[14:43:18] [Paper Watchdog Thread/ERROR]: 		net.minecraft.server.MinecraftServer$$Lambda/0x0000000034eb0250.run(Unknown Source)
+[14:43:18] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Thread.runWith(Thread.java:1487)
+[14:43:18] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Thread.run(Thread.java:1474)
+[14:43:18] [Paper Watchdog Thread/ERROR]: ------------------------------
+[14:43:18] [Paper Watchdog Thread/ERROR]: --- DO NOT REPORT THIS TO PAPER - THIS IS NOT A BUG OR A CRASH ---
+[14:43:18] [Paper Watchdog Thread/ERROR]: ------------------------------
+[14:43:23] [Server thread/WARN]: Marcel2 moved too quickly! 8.188491613953115,0.0,-5.998567964588105
+[14:43:23] [Server thread/INFO]: Marcel2 issued server command: /tp feiner marcel2
+[14:43:23] [Server thread/INFO]: [Marcel2: Teleported feiner to Marcel2]
+[14:43:24] [Server thread/INFO]: feiner has made the advancement [Sneak 100]
+[14:43:27] [Server thread/INFO]: Marcel2 issued server command: /tp @e feiner
+[14:43:27] [Server thread/INFO]: [Marcel2: Teleported 466 entities to feiner]
+[14:43:41] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 24182ms or 483 ticks behind
+[14:43:59] [Server thread/INFO]: Marcel2 issued server command: /kill @e
+[14:43:59] [Server thread/INFO]: feiner was killed while fighting Wither
+[14:43:59] [Server thread/INFO]: Marcel2 was killed
+[14:43:59] [Server thread/INFO]: [Marcel2: Killed 434 entities]
+[14:44:10] [Server thread/INFO]: feiner lost connection: Disconnected
+[14:44:10] [Server thread/INFO]: feiner left the game
+[14:44:14] [Server thread/INFO]: Marcel2 issued server command: /give @p minecraft:obsidian
+[14:44:14] [Server thread/INFO]: [Marcel2: Gave 1 [Obsidian] to Marcel2]
+[14:44:46] [User Authenticator #3/INFO]: UUID of player feiner is fbf4b6ab-5b76-30d3-9bee-2daab0c9a0e0
+[14:44:47] [Server thread/INFO]: feiner joined the game
+[14:44:47] [Server thread/INFO]: feiner[/127.0.0.1:46302] logged in with entity id 44297 at ([world]12.533293552394138, 65.0, 42.592718352802166)
+[14:45:00] [Server thread/INFO]: Marcel2 issued server command: /tp feiner
+[14:45:00] [Server thread/INFO]: [Marcel2: Teleported Marcel2 to feiner]
+[14:45:04] [Server thread/INFO]: Marcel2 issued server command: /time set day
+[14:45:04] [Server thread/INFO]: [Marcel2: Set the time to 1000]
+[14:45:10] [Server thread/INFO]: Marcel2 issued server command: /tp feiner marcel2
+[14:45:10] [Server thread/INFO]: [Marcel2: Teleported feiner to Marcel2]
+[14:45:18] [Server thread/INFO]: [@: Summoned new Falling Block of Redstone]
+[14:45:19] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on feiner with [Netherite Helmet]]
+[14:45:19] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on feiner with [Netherite Chestplate]]
+[14:45:19] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on feiner with [Netherite Leggings]]
+[14:45:19] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on feiner with [Netherite Boots]]
+[14:45:19] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on feiner with [Netherite Sword]]
+[14:45:19] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on feiner with [End Crystal]]
+[14:45:19] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on feiner with [Obsidian]]
+[14:45:19] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on feiner with [Respawn Anchor]]
+[14:45:19] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on feiner with [Glowstone]]
+[14:45:19] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on feiner with [Netherite Pickaxe]]
+[14:45:19] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on feiner with [Golden Apple]]
+[14:45:19] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on feiner with [Bottle o' Enchanting]]
+[14:45:19] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on feiner with [Respawn Anchor]]
+[14:45:19] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on feiner with [Glowstone]]
+[14:45:19] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on feiner with [Glowstone]]
+[14:45:19] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on feiner with [Glowstone]]
+[14:45:19] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on feiner with [End Crystal]]
+[14:45:19] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on feiner with [Obsidian]]
+[14:45:19] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on feiner with [Bottle o' Enchanting]]
+[14:45:19] [Server thread/INFO]: [Minecart with Command Block: Replaced a slot on feiner with [Totem of Undying]]
+[14:45:19] [Server thread/INFO]: [Minecart with Command Block: Gave 21 [Totem of Undying] to feiner]
+[14:45:19] [Server thread/INFO]: [Minecart with Command Block: Killed 23 entities]
+[14:49:04] [Server thread/INFO]: Marcel2 issued server command: /tp feiner
+[14:49:04] [Server thread/INFO]: [Marcel2: Teleported Marcel2 to feiner]
+[14:49:23] [Server thread/INFO]: Marcel2 issued server command: /tp feiner marcel2
+[14:49:23] [Server thread/INFO]: [Marcel2: Teleported feiner to Marcel2]
+[14:50:27] [Server thread/INFO]: Marcel2 issued server command: /tp feiner marcel2
+[14:50:27] [Server thread/INFO]: [Marcel2: Teleported feiner to Marcel2]
+[14:50:36] [Server thread/INFO]: feiner lost connection: Disconnected
+[14:50:36] [Server thread/INFO]: feiner left the game
+[14:50:40] [Server thread/INFO]: Marcel2 issued server command: /give @p barrier
+[14:50:40] [Server thread/INFO]: [Marcel2: Gave 1 [Barrier] to Marcel2]
+[14:54:15] [Server thread/INFO]: CONSOLE: Are you sure you wish to reload your server? Doing so may cause bugs and memory leaks. It is recommended to restart instead of using /reload. To confirm, please type /reload confirm
+[14:54:21] [Server thread/INFO]: CONSOLE: Please note that this command is not supported and may cause issues when using some plugins.
+[14:54:21] [Server thread/INFO]: CONSOLE: If you encounter any issues please use the /stop command to restart your server.
+[14:54:21] [Server thread/INFO]: Server Ping Player Sample Count: 12
+[14:54:21] [Server thread/INFO]: Using 4 threads for Netty based IO
+[14:54:21] [Server thread/INFO]: [MoonriseCommon] Paper is using 1 worker threads, 1 I/O threads
+[14:54:21] [Server thread/INFO]: [ChunkTaskScheduler] Chunk system is using population gen parallelism: true
+[14:54:22] [Server thread/INFO]: [ViaRewind] Disabling ViaRewind v4.2.0
+[14:54:22] [Server thread/INFO]: [ViaBackwards] Disabling ViaBackwards v5.12.1
+[14:54:22] [Server thread/INFO]: [ViaVersion] Disabling ViaVersion v5.12.1
+[14:54:22] [Server thread/INFO]: [ViaVersion] ViaVersion is disabling. If this is a reload and you experience issues, please reboot instead.
+[14:54:22] [Server thread/INFO]: [ViaVersion] ViaVersion has been disabled; uninjected the platform and shut down the scheduler.
+[14:54:23] [Server thread/INFO]: Loaded 1373 recipes
+[14:54:23] [Server thread/ERROR]: Failed to load function eaglercraft:load
+java.util.concurrent.CompletionException: java.lang.IllegalArgumentException: Whilst parsing command on line 1: Incorrect argument for command at position 44: ... gamerule <--[HERE]
+	at java.base/java.util.concurrent.CompletableFuture.wrapInCompletionException(CompletableFuture.java:323) ~[?:?]
+	at java.base/java.util.concurrent.CompletableFuture.encodeThrowable(CompletableFuture.java:359) ~[?:?]
+	at java.base/java.util.concurrent.CompletableFuture.completeThrowable(CompletableFuture.java:364) ~[?:?]
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1791) ~[?:?]
+	at net.minecraft.server.packs.resources.SimpleReloadInstance.lambda$prepareTasks$0(SimpleReloadInstance.java:69) ~[paper-1.21.5.jar:1.21.5-113-ba7fb23]
+	at java.base/java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute(ForkJoinTask.java:1753) ~[?:?]
+	at java.base/java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute(ForkJoinTask.java:1745) ~[?:?]
+	at java.base/java.util.concurrent.ForkJoinTask$InterruptibleTask.exec(ForkJoinTask.java:1662) ~[?:?]
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:511) ~[?:?]
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1450) ~[?:?]
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:2019) ~[?:?]
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:187) ~[?:?]
+Caused by: java.lang.IllegalArgumentException: Whilst parsing command on line 1: Incorrect argument for command at position 44: ... gamerule <--[HERE]
+	at net.minecraft.commands.functions.CommandFunction.fromLines(CommandFunction.java:86) ~[paper-1.21.5.jar:1.21.5-113-ba7fb23]
+	at net.minecraft.server.ServerFunctionLibrary.lambda$reload$3(ServerFunctionLibrary.java:92) ~[paper-1.21.5.jar:1.21.5-113-ba7fb23]
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1789) ~[?:?]
+	... 8 more
+[14:54:23] [Server thread/ERROR]: Couldn't load tag minecraft:load as it is missing following references: eaglercraft:load (from file/entity-cramming)
+[14:54:23] [Server thread/INFO]: Loaded 1484 advancements
+[14:54:23] [Server thread/INFO]: [PluginInitializerManager] Initializing plugins...
+[14:54:23] [Server thread/INFO]: [PluginInitializerManager] Initialized 3 plugins
+[14:54:23] [Server thread/INFO]: [PluginInitializerManager] Bukkit plugins (3):
+ - ViaBackwards (5.12.1), ViaRewind (4.2.0), ViaVersion (5.12.1)
+[14:54:24] [Server thread/INFO]: [ViaVersion] Loading server plugin ViaVersion v5.12.1
+[14:54:24] [Server thread/INFO]: [ViaVersion] ViaVersion 5.12.1 is now loaded. Registering protocol transformers and injecting...
+[14:54:24] [Server thread/ERROR]: [ViaVersion] ViaVersion is already loaded, this should work fine. If you get any console errors, try rebooting.
+[14:54:25] [Server thread/INFO]: [ViaBackwards] Loading translations...
+[14:54:25] [Server thread/INFO]: [ViaBackwards] Registering protocols...
+[14:54:26] [Server thread/INFO]: [ViaRewind] Registering protocols...
+[14:54:26] [Server thread/INFO]: [ViaBackwards] Loading server plugin ViaBackwards v5.12.1
+[14:54:26] [Server thread/INFO]: [ViaRewind] Loading server plugin ViaRewind v4.2.0
+[14:54:26] [Server thread/INFO]: Server permissions file permissions.yml is empty, ignoring it
+[14:54:26] [Server thread/INFO]: [ViaRewind] Enabling ViaRewind v4.2.0
+[14:54:26] [Server thread/INFO]: [ViaVersion] Enabling ViaVersion v5.12.1
+[14:54:26] [Server thread/INFO]: [ViaVersion] ViaVersion detected server version: 1.21.5 (770)
+[14:54:26] [Server thread/INFO]: [ViaBackwards] Enabling ViaBackwards v5.12.1
+[14:54:26] [Server thread/INFO]: CONSOLE: Reload complete.
+[14:54:26] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 5251ms or 105 ticks behind
+[14:54:26] [Craft Scheduler Thread - 7 - ViaVersion/INFO]: [ViaVersion] Finished mapping loading, shutting down loader executor.
+[14:54:26] [Server thread/WARN]: [ViaVersion] There is a newer plugin version available: 5.12.2, you're on: 5.12.1
+[14:54:28] [Server thread/INFO]: Marcel2 lost connection: Timed out
+[14:54:28] [Server thread/INFO]: Marcel2 left the game
+[14:54:39] [User Authenticator #4/INFO]: UUID of player Marcel2 is df56c5a1-0082-3c76-903e-15eef46f6b72
+[14:54:39] [Server thread/INFO]: Marcel2 joined the game
+[14:54:39] [Server thread/INFO]: Marcel2[/127.0.0.1:47174] logged in with entity id 48204 at ([world]21.384781500643914, 72.0, 85.8317478064744)
+[14:55:12] [Server thread/INFO]: Marcel2 issued server command: /give @p minecraft:acacia_button
+[14:55:12] [Server thread/INFO]: [Marcel2: Gave 1 [Acacia Button] to Marcel2]
+[14:55:19] [Server thread/INFO]: [@: Summoned new Area Effect Cloud]
+[14:55:23] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2539ms or 50 ticks behind
+[14:57:08] [Server thread/INFO]: Marcel2 issued server command: /give @p minecraft:command_block
+[14:57:08] [Server thread/INFO]: [Marcel2: Gave 1 [Command Block] to Marcel2]
+[14:59:01] [Server thread/INFO]: CONSOLE: Please note that this command is not supported and may cause issues when using some plugins.
+[14:59:01] [Server thread/INFO]: CONSOLE: If you encounter any issues please use the /stop command to restart your server.
+[14:59:01] [Server thread/INFO]: Server Ping Player Sample Count: 12
+[14:59:01] [Server thread/INFO]: Using 4 threads for Netty based IO
+[14:59:01] [Server thread/INFO]: [MoonriseCommon] Paper is using 1 worker threads, 1 I/O threads
+[14:59:01] [Server thread/INFO]: [ChunkTaskScheduler] Chunk system is using population gen parallelism: true
+[14:59:01] [Server thread/INFO]: [ViaRewind] Disabling ViaRewind v4.2.0
+[14:59:01] [Server thread/INFO]: [ViaBackwards] Disabling ViaBackwards v5.12.1
+[14:59:01] [Server thread/INFO]: [ViaVersion] Disabling ViaVersion v5.12.1
+[14:59:01] [Server thread/INFO]: [ViaVersion] ViaVersion is disabling. If this is a reload and you experience issues, please reboot instead.
+[14:59:01] [Server thread/INFO]: [ViaVersion] ViaVersion has been disabled; uninjected the platform and shut down the scheduler.
+[14:59:02] [Server thread/INFO]: Loaded 1373 recipes
+[14:59:02] [Server thread/INFO]: Loaded 1484 advancements
+[14:59:02] [Server thread/INFO]: [PluginInitializerManager] Initializing plugins...
+[14:59:02] [Paper Async Command Builder Thread Pool - 1/ERROR]: Caught previously unhandled exception :
+[14:59:02] [Paper Async Command Builder Thread Pool - 1/ERROR]: Paper Async Command Builder Thread Pool - 1
+java.util.ConcurrentModificationException: null
+	at java.base/java.util.LinkedHashMap$LinkedHashIterator.nextNode(LinkedHashMap.java:1024) ~[?:?]
+	at java.base/java.util.LinkedHashMap$LinkedEntryIterator.next(LinkedHashMap.java:1059) ~[?:?]
+	at java.base/java.util.LinkedHashMap$LinkedEntryIterator.next(LinkedHashMap.java:1056) ~[?:?]
+	at java.base/java.util.AbstractMap.hashCode(AbstractMap.java:499) ~[?:?]
+	at com.mojang.brigadier.tree.CommandNode.hashCode(CommandNode.java:155) ~[paper-1.21.5.jar:1.21.5-113-ba7fb23]
+	at java.base/java.util.HashMap.hash(HashMap.java:338) ~[?:?]
+	at java.base/java.util.HashMap.put(HashMap.java:619) ~[?:?]
+	at net.minecraft.commands.Commands.sendAsync(Commands.java:488) ~[paper-1.21.5.jar:1.21.5-113-ba7fb23]
+	at net.minecraft.commands.Commands.lambda$sendCommands$6(Commands.java:470) ~[paper-1.21.5.jar:1.21.5-113-ba7fb23]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090) ~[?:?]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614) ~[?:?]
+	at java.base/java.lang.Thread.run(Thread.java:1474) ~[?:?]
+[14:59:03] [Server thread/INFO]: [PluginInitializerManager] Initialized 3 plugins
+[14:59:03] [Server thread/INFO]: [PluginInitializerManager] Bukkit plugins (3):
+ - ViaBackwards (5.12.1), ViaRewind (4.2.0), ViaVersion (5.12.1)
+[14:59:03] [Server thread/INFO]: [ViaVersion] Loading server plugin ViaVersion v5.12.1
+[14:59:03] [Server thread/INFO]: [ViaVersion] ViaVersion 5.12.1 is now loaded. Registering protocol transformers and injecting...
+[14:59:03] [Server thread/ERROR]: [ViaVersion] ViaVersion is already loaded, this should work fine. If you get any console errors, try rebooting.
+[14:59:05] [Server thread/INFO]: [ViaBackwards] Loading translations...
+[14:59:05] [Server thread/INFO]: [ViaBackwards] Registering protocols...
+[14:59:06] [Server thread/INFO]: [ViaRewind] Registering protocols...
+[14:59:06] [Server thread/INFO]: [ViaBackwards] Loading server plugin ViaBackwards v5.12.1
+[14:59:06] [Server thread/INFO]: [ViaRewind] Loading server plugin ViaRewind v4.2.0
+[14:59:06] [Server thread/INFO]: Server permissions file permissions.yml is empty, ignoring it
+[14:59:06] [Server thread/INFO]: [ViaRewind] Enabling ViaRewind v4.2.0
+[14:59:06] [Server thread/INFO]: [ViaVersion] Enabling ViaVersion v5.12.1
+[14:59:06] [Server thread/INFO]: [ViaVersion] ViaVersion detected server version: 1.21.5 (770)
+[14:59:06] [Server thread/INFO]: [ViaBackwards] Enabling ViaBackwards v5.12.1
+[14:59:06] [Server thread/INFO]: CONSOLE: Reload complete.
+[14:59:06] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 5105ms or 102 ticks behind
+[14:59:06] [Craft Scheduler Thread - 10 - ViaVersion/INFO]: [ViaVersion] Finished mapping loading, shutting down loader executor.
+[14:59:06] [Server thread/WARN]: [ViaVersion] There is a newer plugin version available: 5.12.2, you're on: 5.12.1
+[15:00:05] [Server thread/INFO]: Gamerule maxEntityCramming is currently set to: 0
+[15:00:19] [Server thread/INFO]: [@: Summoned new Area Effect Cloud]
+[15:01:03] [Server thread/INFO]: [@: Summoned new Area Effect Cloud]
+[15:01:07] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2514ms or 50 ticks behind
+[15:01:33] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 10898ms or 217 ticks behind
+[15:01:37] [Server thread/INFO]: Marcel2 issued server command: /kill @e
+[15:01:37] [Server thread/INFO]: Marcel2 was killed
+[15:01:37] [Server thread/INFO]: [Marcel2: Killed 1752 entities]
+[15:02:14] [Server thread/INFO]: Marcel2 issued server command: //wand
+[15:04:42] [Server thread/INFO]: Marcel2 lost connection: Disconnected
+[15:04:42] [Server thread/INFO]: Marcel2 left the game
+[15:05:14] [User Authenticator #5/INFO]: UUID of player Marcel2 is df56c5a1-0082-3c76-903e-15eef46f6b72
+[15:05:14] [Server thread/INFO]: Marcel2 joined the game
+[15:05:14] [Server thread/INFO]: Marcel2[/127.0.0.1:39524] logged in with entity id 56904 at ([world]37.22036153735845, 85.8507697575733, 73.66811091038423)
+[15:07:18] [Server thread/INFO]: Marcel2 issued server command: /give @p minecraft:acacia_button
+[15:07:18] [Server thread/INFO]: [Marcel2: Gave 1 [Acacia Button] to Marcel2]
+[15:08:31] [Server thread/INFO]: [@: Summoned new Falling Block of Redstone]
+[15:08:32] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 3967 block(s)]
+[15:08:32] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 2050 block(s)]
+[15:08:32] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 1187 block(s)]
+[15:08:32] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 1055 block(s)]
+[15:08:32] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 1267 block(s)]
+[15:08:32] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 1238 block(s)]
+[15:08:32] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 7634 block(s)]
+[15:08:32] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 8625 block(s)]
+[15:08:32] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 2861 block(s)]
+[15:08:32] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 2097 block(s)]
+[15:08:32] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 1427 block(s)]
+[15:08:32] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 1546 block(s)]
+[15:08:32] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 1350 block(s)]
+[15:08:32] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 1490 block(s)]
+[15:08:32] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 1793 block(s)]
+[15:08:32] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 2170 block(s)]
+[15:08:33] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 9558 block(s)]
+[15:08:33] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 2890 block(s)]
+[15:08:33] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 1905 block(s)]
+[15:08:33] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 1223 block(s)]
+[15:08:33] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 1333 block(s)]
+[15:08:33] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 1329 block(s)]
+[15:08:33] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 1522 block(s)]
+[15:08:33] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 1687 block(s)]
+[15:08:33] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 1821 block(s)]
+[15:08:33] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 16233 block(s)]
+[15:08:33] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 6399 block(s)]
+[15:08:33] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 1911 block(s)]
+[15:08:33] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 121 block(s)]
+[15:08:33] [Server thread/INFO]: [Minecart with Command Block: Killed 30 entities]
+[15:10:57] [Server thread/INFO]: [@: Summoned new Falling Block of Redstone]
+[15:10:57] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 27932 block(s)]
+[15:10:57] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 28146 block(s)]
+[15:10:58] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 27960 block(s)]
+[15:10:58] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 27989 block(s)]
+[15:10:58] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 27852 block(s)]
+[15:10:58] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 27512 block(s)]
+[15:10:58] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 27499 block(s)]
+[15:10:58] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 28247 block(s)]
+[15:10:58] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 28566 block(s)]
+[15:10:58] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 28245 block(s)]
+[15:10:59] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 27818 block(s)]
+[15:10:59] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 27886 block(s)]
+[15:10:59] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 28334 block(s)]
+[15:10:59] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 28726 block(s)]
+[15:10:59] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 28809 block(s)]
+[15:10:59] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 28599 block(s)]
+[15:11:00] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 28479 block(s)]
+[15:11:00] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 28260 block(s)]
+[15:11:00] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 28569 block(s)]
+[15:11:00] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 28620 block(s)]
+[15:11:00] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 28637 block(s)]
+[15:11:00] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 28751 block(s)]
+[15:11:00] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 28865 block(s)]
+[15:11:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 27032 block(s)]
+[15:11:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 15220 block(s)]
+[15:11:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 3136 block(s)]
+[15:11:01] [Server thread/INFO]: [Minecart with Command Block: Killed 27 entities]
+[15:11:01] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 3590ms or 71 ticks behind
+[15:13:30] [Server thread/INFO]: [@: Summoned new Falling Block of Redstone]
+[15:13:30] [Server thread/INFO]: [@: Summoned new Falling Block of Redstone]
+[15:13:30] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 29524 block(s)]
+[15:13:31] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 29524 block(s)]
+[15:13:31] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 29524 block(s)]
+[15:13:31] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 29524 block(s)]
+[15:13:31] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 29524 block(s)]
+[15:13:31] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 29524 block(s)]
+[15:13:31] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 29524 block(s)]
+[15:13:31] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 29524 block(s)]
+[15:13:32] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 29524 block(s)]
+[15:13:32] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 29524 block(s)]
+[15:13:32] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 29524 block(s)]
+[15:13:32] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 29524 block(s)]
+[15:13:32] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 29524 block(s)]
+[15:13:33] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 29524 block(s)]
+[15:13:33] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 29524 block(s)]
+[15:13:33] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 29524 block(s)]
+[15:13:33] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 29524 block(s)]
+[15:13:33] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 29524 block(s)]
+[15:13:33] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 29524 block(s)]
+[15:13:33] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 29524 block(s)]
+[15:13:33] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 29524 block(s)]
+[15:13:34] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 29524 block(s)]
+[15:13:34] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 29524 block(s)]
+[15:13:34] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 29524 block(s)]
+[15:13:34] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 29524 block(s)]
+[15:13:34] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 14762 block(s)]
+[15:13:34] [Server thread/INFO]: [Minecart with Command Block: Killed 54 entities]
+[15:13:34] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 3787ms or 75 ticks behind
+[15:14:03] [Server thread/INFO]: [@: Summoned new Falling Block of Redstone]
+[15:14:03] [Server thread/INFO]: [@: Summoned new Falling Block of Redstone]
+[15:14:04] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 4650 block(s)]
+[15:14:04] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 4418 block(s)]
+[15:14:04] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 1430 block(s)]
+[15:14:04] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 950 block(s)]
+[15:14:04] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 1094 block(s)]
+[15:14:04] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 844 block(s)]
+[15:14:04] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 702 block(s)]
+[15:14:04] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 696 block(s)]
+[15:14:04] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 724 block(s)]
+[15:14:04] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 1072 block(s)]
+[15:14:04] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 846 block(s)]
+[15:14:04] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 951 block(s)]
+[15:14:04] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 2936 block(s)]
+[15:14:04] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 568 block(s)]
+[15:14:04] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 649 block(s)]
+[15:14:04] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 722 block(s)]
+[15:14:04] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 549 block(s)]
+[15:14:04] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 630 block(s)]
+[15:14:04] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 621 block(s)]
+[15:14:04] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 480 block(s)]
+[15:14:04] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 456 block(s)]
+[15:14:04] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 456 block(s)]
+[15:14:04] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 637 block(s)]
+[15:14:04] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 619 block(s)]
+[15:14:04] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 568 block(s)]
+[15:14:04] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 724 block(s)]
+[15:14:04] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 1315 block(s)]
+[15:14:04] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 488 block(s)]
+[15:14:04] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 535 block(s)]
+[15:14:04] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 676 block(s)]
+[15:14:04] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 469 block(s)]
+[15:14:04] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 626 block(s)]
+[15:14:04] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 488 block(s)]
+[15:14:04] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 376 block(s)]
+[15:14:04] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 376 block(s)]
+[15:14:04] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 514 block(s)]
+[15:14:04] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 626 block(s)]
+[15:14:04] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 528 block(s)]
+[15:14:04] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 582 block(s)]
+[15:14:04] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 941 block(s)]
+[15:14:04] [Server thread/INFO]: [Minecart with Command Block: Killed 73 entities]
+[15:18:17] [Server thread/INFO]: [@: Summoned new Falling Block of Redstone]
+[15:18:24] [Server thread/INFO]: [@: Summoned new Falling Block of Redstone]
+[15:18:44] [Server thread/INFO]: Marcel2 issued server command: /weather clear
+[15:18:44] [Server thread/INFO]: [Marcel2: Set the weather to clear]
+[15:18:48] [Server thread/INFO]: Marcel2 issued server command: /time set day
+[15:18:48] [Server thread/INFO]: [Marcel2: Set the time to 1000]
+[15:19:00] [Server thread/INFO]: [@: Summoned new Falling Block of Redstone]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 106 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 244 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 276 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 308 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 340 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 5301 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 340 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 308 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 276 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 244 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 106 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 177 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 177 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 169 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 169 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 171 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 171 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 171 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 171 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 165 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 165 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 165 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 165 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 159 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 159 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 159 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 159 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 153 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 153 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 153 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 153 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 147 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 147 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 147 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 147 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 1482 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 1482 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 1378 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 1378 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 26 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 26 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 104 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 104 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 104 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 104 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 104 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 104 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 104 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 104 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 104 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 104 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 104 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 104 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 104 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 104 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 104 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 104 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 26 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 26 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 78 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 78 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 78 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 78 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 78 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 78 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 78 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 78 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 78 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 78 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 78 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 78 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 78 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 78 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 78 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 78 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 78 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 78 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 78 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 78 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 1378 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 1378 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 1378 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 1378 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 1482 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 1482 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 1378 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 1378 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 52 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 52 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 104 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 104 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 104 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 104 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 104 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 104 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 104 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 104 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 104 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 104 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 104 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 104 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 104 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 104 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 104 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 104 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 52 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 52 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 78 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 78 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 78 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 78 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 78 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 78 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 78 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 78 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 78 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 78 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 78 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 78 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 78 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 78 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 78 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 78 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 78 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 78 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 78 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 78 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 1378 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 1378 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 1378 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 1378 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 126 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 126 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 126 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 126 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 126 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 126 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 126 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 126 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 126 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 126 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 126 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 126 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 126 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 126 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 126 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 126 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 126 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 126 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 126 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 126 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 126 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 126 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 126 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 126 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 126 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 126 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 126 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 126 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 126 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 126 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 126 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 126 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 53 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 53 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 53 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 53 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 53 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 53 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 53 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 53 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 53 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 53 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 53 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 53 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 106 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 244 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 276 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 308 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 340 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 5301 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 340 block(s)]
+[15:19:01] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 308 block(s)]
+[15:19:02] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 276 block(s)]
+[15:19:02] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 244 block(s)]
+[15:19:02] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 106 block(s)]
+[15:19:02] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 392 block(s)]
+[15:19:02] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 456 block(s)]
+[15:19:02] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 7314 block(s)]
+[15:19:02] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 456 block(s)]
+[15:19:02] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 392 block(s)]
+[15:19:02] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 396 block(s)]
+[15:19:02] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 5499 block(s)]
+[15:19:02] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 396 block(s)]
+[15:19:02] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 1875 block(s)]
+[15:19:02] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 242 block(s)]
+[15:19:02] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 45 block(s)]
+[15:19:02] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 45 block(s)]
+[15:19:02] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 45 block(s)]
+[15:19:02] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 45 block(s)]
+[15:19:02] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 4 block(s)]
+[15:19:02] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 4 block(s)]
+[15:19:02] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 4 block(s)]
+[15:19:02] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 4 block(s)]
+[15:19:02] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 106 block(s)]
+[15:19:02] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 244 block(s)]
+[15:19:02] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 276 block(s)]
+[15:19:02] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 308 block(s)]
+[15:19:02] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 340 block(s)]
+[15:19:02] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 5301 block(s)]
+[15:19:02] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 340 block(s)]
+[15:19:02] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 308 block(s)]
+[15:19:02] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 276 block(s)]
+[15:19:02] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 244 block(s)]
+[15:19:02] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 106 block(s)]
+[15:19:02] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 106 block(s)]
+[15:19:02] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 244 block(s)]
+[15:19:02] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 276 block(s)]
+[15:19:02] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 308 block(s)]
+[15:19:02] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 340 block(s)]
+[15:19:02] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 5301 block(s)]
+[15:19:02] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 340 block(s)]
+[15:19:02] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 308 block(s)]
+[15:19:02] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 276 block(s)]
+[15:19:02] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 244 block(s)]
+[15:19:02] [Server thread/INFO]: [Minecart with Command Block: Successfully filled 106 block(s)]
+[15:19:02] [Server thread/INFO]: [Minecart with Command Block: Killed 240 entities]
+[15:21:04] [Server thread/INFO]: Marcel2 lost connection: Disconnected
+[15:21:04] [Server thread/INFO]: Marcel2 left the game

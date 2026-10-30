@@ -1,140 +1,151 @@
-[18:54:29] [main/INFO] [com.velocitypowered.proxy.VelocityServer]: Booting up Velocity 3.5.1...
-[18:54:29] [main/INFO] [com.velocitypowered.proxy.network.ConnectionManager]: Connections will use epoll channels, libdeflate (Linux x86_64) compression, OpenSSL 3.x.x (Linux x86_64) ciphers
-[18:54:30] [main/WARN] [com.velocitypowered.proxy.config.VelocityConfiguration]: The proxy is running in offline mode! This is a security risk and you will NOT receive any support!
-[18:54:30] [main/WARN] [com.velocitypowered.proxy.config.VelocityConfiguration]: Player info forwarding is disabled! All players will appear to be connecting from the proxy and will have offline-mode UUIDs.
-[18:54:31] [main/INFO] [com.velocitypowered.proxy.VelocityServer]: Loading localizations...
-[18:54:31] [main/INFO] [com.velocitypowered.proxy.VelocityServer]: Loading plugins...
-[18:54:34] [main/INFO] [eaglerxserver]: Loading EaglercraftXServer 1.1.1...
-[18:54:34] [main/INFO] [eaglerxserver]: (Platform: Velocity)
-[18:54:34] [main/INFO] [eaglerxserver]: Server Name: "EaglercraftXServer"
-[18:54:34] [main/INFO] [com.velocitypowered.proxy.plugin.VelocityPluginManager]: Loaded plugin eaglerxserver 1.1.1 by lax1dude
-[18:54:34] [main/INFO] [com.velocitypowered.proxy.plugin.VelocityPluginManager]: Loaded plugin eaglerxrewind-1-5 1.0.3 by lax1dude, ayunami2000
-[18:54:35] [main/INFO] [com.velocitypowered.proxy.plugin.VelocityPluginManager]: Loaded plugin nlogin 10.4.23 by NickUC
-[18:54:35] [main/INFO] [com.velocitypowered.proxy.VelocityServer]: Loaded 4 plugins
-[18:54:35] [EaglercraftXServer - Task Executor #0/WARN] [com.velocitypowered.proxy.network.ConnectionManager]: The server channel initializer has been replaced by java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
-[18:54:35] [EaglercraftXServer - Task Executor #0/INFO] [eaglerxserver]: Enabling EaglercraftXServer 1.1.1...
-[18:54:35] [EaglercraftXServer - Task Executor #0/INFO] [eaglerxserver]: Connecting to skin cache database "jdbc:sqlite:eagler_skins_cache.db"...
-[18:54:36] [EaglercraftXServer - Task Executor #0/INFO] [eaglerxserver]: Connected to skin cache database successfully!
-[18:54:36] [EaglercraftXServer - Task Executor #1/INFO] [eaglerxserver]: Reloaded certificate: /workspaces/eaglercraft-26.2-server/velocity/plugins/eaglerxserver/eagcert/$dl.34268c6e7b2a2336a2821b0171d290d6dd455cba.cert
-[18:54:36] [EaglercraftXServer - Task Executor #1/WARN] [eaglerxserver]: Update certificate was loaded: $dl.34268c6e7b2a2336a2821b0171d290d6dd455cba.cert
-[18:54:36] [EaglercraftXServer - Task Executor #0/INFO] [eaglerxrewind-1-5]: EaglerXRewind protocol for Eaglercraft 1.5.2 has been registered
-[18:54:39] [Netty epoll Worker #0/INFO] [eaglerxserver]: You are running the latest version of EaglerXServer
-[18:54:41] [EaglercraftXServer - Task Executor #0/INFO] [nlogin]: Successful plugin core start (took 1.30s)
-[18:54:41] [EaglercraftXServer - Task Executor #0/INFO] [com.velocitypowered.proxy.console.VelocityConsole]:           __             _       
-[18:54:41] [EaglercraftXServer - Task Executor #0/INFO] [com.velocitypowered.proxy.console.VelocityConsole]:   _ __   / /  ___   __ _(_)_ __  
-[18:54:41] [EaglercraftXServer - Task Executor #0/INFO] [com.velocitypowered.proxy.console.VelocityConsole]:  | '_ \ / /  / _ \ / _` | | '_ \ 
-[18:54:41] [EaglercraftXServer - Task Executor #0/INFO] [com.velocitypowered.proxy.console.VelocityConsole]:  | | | / /__| (_) | (_| | | | | |
-[18:54:41] [EaglercraftXServer - Task Executor #0/INFO] [com.velocitypowered.proxy.console.VelocityConsole]:  |_| |_\____/\___/ \__, |_|_| |_|
-[18:54:41] [EaglercraftXServer - Task Executor #0/INFO] [com.velocitypowered.proxy.console.VelocityConsole]:                   |___/            
-[18:54:41] [EaglercraftXServer - Task Executor #0/INFO] [com.velocitypowered.proxy.console.VelocityConsole]:  By: www.nickuc.com - V 10.4.23
-[18:54:41] [EaglercraftXServer - Task Executor #0/INFO] [com.velocitypowered.proxy.console.VelocityConsole]:  
-[18:54:44] [Netty epoll Boss #0/INFO] [eaglerxserver]: Listener "listener0" injected into channel [id: 0xd3d73dc6, L:/[0:0:0:0:0:0:0:0]:25567] successfully (Velocity method)
-[18:54:44] [Netty epoll Boss #0/INFO] [com.velocitypowered.proxy.network.ConnectionManager]: Listening on /[0:0:0:0:0:0:0:0]:25567
-[18:54:44] [main/INFO] [com.velocitypowered.proxy.Velocity]: Done (16.99s)!
-[18:54:49] [nLogin - Task Executor #0/INFO] [com.velocitypowered.proxy.console.VelocityConsole]: 
-[18:54:49] [nLogin - Task Executor #0/INFO] [com.velocitypowered.proxy.console.VelocityConsole]:  Thank you so much for choosing nLogin! <3
-[18:54:49] [nLogin - Task Executor #0/INFO] [com.velocitypowered.proxy.console.VelocityConsole]: 
-[18:54:49] [nLogin - Task Executor #0/INFO] [com.velocitypowered.proxy.console.VelocityConsole]:  For your safety, please read the message below:
-[18:54:49] [nLogin - Task Executor #0/INFO] [com.velocitypowered.proxy.console.VelocityConsole]:   Never download nLogin from unknown sources.
-[18:54:49] [nLogin - Task Executor #0/INFO] [com.velocitypowered.proxy.console.VelocityConsole]:   A modified version may contain malicious software.
-[18:54:49] [nLogin - Task Executor #0/INFO] [com.velocitypowered.proxy.console.VelocityConsole]: 
-[18:54:49] [nLogin - Task Executor #0/INFO] [com.velocitypowered.proxy.console.VelocityConsole]:  Trusted sources:
-[18:54:49] [nLogin - Task Executor #0/INFO] [com.velocitypowered.proxy.console.VelocityConsole]:   www.nickuc.com
-[18:54:49] [nLogin - Task Executor #0/INFO] [com.velocitypowered.proxy.console.VelocityConsole]:   www.github.com/nickuc
-[18:54:49] [nLogin - Task Executor #0/INFO] [com.velocitypowered.proxy.console.VelocityConsole]:   OpeNLogin installer (from Spigot or GitHub)
-[18:54:49] [nLogin - Task Executor #0/INFO] [com.velocitypowered.proxy.console.VelocityConsole]: 
-[18:54:49] [nLogin - Task Executor #0/INFO] [com.velocitypowered.proxy.console.VelocityConsole]:  Official support channels:
-[18:54:49] [nLogin - Task Executor #0/INFO] [com.velocitypowered.proxy.console.VelocityConsole]:   Discord group: www.nickuc.com/discord
-[18:54:49] [nLogin - Task Executor #0/INFO] [com.velocitypowered.proxy.console.VelocityConsole]:   Documentation: docs.nickuc.com/nlogin/
-[18:54:49] [nLogin - Task Executor #0/INFO] [com.velocitypowered.proxy.console.VelocityConsole]:   Email: support@nickuc.com
-[18:54:49] [nLogin - Task Executor #0/INFO] [com.velocitypowered.proxy.console.VelocityConsole]:   YouTube: youtube.com/nickuc
-[18:54:49] [nLogin - Task Executor #0/INFO] [com.velocitypowered.proxy.console.VelocityConsole]: 
-[18:54:49] [nLogin - Task Executor #0/INFO] [com.velocitypowered.proxy.console.VelocityConsole]:  To remove this warning, log in with "nlogin.admin" permission on the server
-[18:54:49] [nLogin - Task Executor #0/INFO] [com.velocitypowered.proxy.console.VelocityConsole]:  and click the "Setup plugin" button to configure your plugin.
-[18:54:49] [nLogin - Task Executor #0/INFO] [com.velocitypowered.proxy.console.VelocityConsole]: 
-[18:54:54] [Netty epoll Worker #2/INFO] [com.velocitypowered.proxy.connection.client.AuthSessionHandler]: [connected player] Marcel2 (/[0:0:0:0:0:0:0:1]:42962) has connected
-[18:54:54] [Netty epoll Worker #2/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Marcel2 -> auth has connected
-[18:55:00] [nLogin - Task Executor #2/INFO] [nlogin]: The user Marcel2 has successfully logged in.
-[18:55:01] [Netty epoll Worker #2/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Marcel2 -> survival has connected
-[18:55:01] [Netty epoll Worker #0/INFO] [com.velocitypowered.proxy.connection.client.AuthSessionHandler]: [connected player] Aimee_Ferguson (/[0:0:0:0:0:0:0:1]:42984) has connected
-[18:55:01] [Netty epoll Worker #0/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Aimee_Ferguson -> auth has connected
-[18:55:07] [Netty epoll Worker #2/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Marcel2 -> auth has disconnected
-[18:55:10] [Netty epoll Worker #2/INFO] [com.velocitypowered.proxy.connection.client.AuthSessionHandler]: [connected player] nozahz (/[0:0:0:0:0:0:0:1]:49782) has connected
-[18:55:10] [Netty epoll Worker #2/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] nozahz -> auth has connected
-[18:55:34] [nLogin - Task Executor #2/INFO] [nlogin]: The user nozahz has successfully registered.
-[18:55:34] [nLogin - Task Executor #1/INFO] [nlogin]: The user Aimee_Ferguson has successfully registered.
-[18:55:34] [Netty epoll Worker #2/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] nozahz -> survival has connected
-[18:55:34] [Netty epoll Worker #0/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Aimee_Ferguson -> survival has connected
-[18:55:35] [Netty epoll Worker #2/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] nozahz -> auth has disconnected
-[18:55:35] [Netty epoll Worker #0/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Aimee_Ferguson -> auth has disconnected
-[18:58:24] [Netty epoll Worker #2/INFO] [com.velocitypowered.proxy.connection.client.ConnectedPlayer]: [connected player] Marcel2 (/[0:0:0:0:0:0:0:1]:42962): kicked from server survival: disconnect.timeout
-[18:58:24] [Netty epoll Worker #2/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Marcel2 -> survival has disconnected
-[18:58:24] [Netty epoll Worker #2/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Marcel2 -> auth has connected
-[18:58:54] [Netty epoll Worker #2/ERROR] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Marcel2 -> auth: read timed out
-[18:58:54] [Netty epoll Worker #2/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Marcel2 -> auth has disconnected
-[18:58:54] [Netty epoll Worker #2/ERROR] [com.velocitypowered.proxy.connection.client.ConnectedPlayer]: [connected player] Marcel2 (/[0:0:0:0:0:0:0:1]:42962): disconnected while connecting to auth: An internal server connection error occurred.
-[18:58:54] [Netty epoll Worker #2/INFO] [com.velocitypowered.proxy.connection.client.ConnectedPlayer]: [connected player] Marcel2 (/[0:0:0:0:0:0:0:1]:42962) has disconnected: Unable to connect to auth: An internal server connection error occurred.
-[18:59:00] [Netty epoll Worker #3/INFO] [com.velocitypowered.proxy.connection.client.AuthSessionHandler]: [connected player] Marcel2 (/[0:0:0:0:0:0:0:1]:39288) has connected
-[18:59:00] [Netty epoll Worker #3/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Marcel2 -> auth has connected
-[18:59:04] [nLogin - Task Executor #1/INFO] [nlogin]: The user Marcel2 has successfully logged in.
-[18:59:04] [Netty epoll Worker #3/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Marcel2 -> survival has connected
-[18:59:04] [Netty epoll Worker #3/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Marcel2 -> auth has disconnected
-[19:00:28] [Netty epoll Worker #0/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [connected player] Aimee_Ferguson (/[0:0:0:0:0:0:0:1]:42984) has disconnected
-[19:00:28] [Netty epoll Worker #0/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Aimee_Ferguson -> survival has disconnected
-[19:00:53] [Netty epoll Worker #1/INFO] [com.velocitypowered.proxy.connection.client.AuthSessionHandler]: [connected player] Aimee_Ferguson (/[0:0:0:0:0:0:0:1]:49458) has connected
-[19:00:54] [Netty epoll Worker #1/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Aimee_Ferguson -> auth has connected
-[19:00:59] [nLogin - Task Executor #0/INFO] [nlogin]: The user Aimee_Ferguson has successfully logged in.
-[19:00:59] [Netty epoll Worker #1/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Aimee_Ferguson -> survival has connected
-[19:00:59] [Netty epoll Worker #1/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Aimee_Ferguson -> auth has disconnected
-[19:08:14] [Netty epoll Worker #2/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [connected player] nozahz (/[0:0:0:0:0:0:0:1]:49782) has disconnected
-[19:08:14] [Netty epoll Worker #2/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] nozahz -> survival has disconnected
-[19:08:37] [Netty epoll Worker #3/INFO] [com.velocitypowered.proxy.connection.client.AuthSessionHandler]: [connected player] nozahz (/[0:0:0:0:0:0:0:1]:55576) has connected
-[19:08:37] [Netty epoll Worker #3/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] nozahz -> auth has connected
-[19:08:46] [nLogin - Task Executor #6/INFO] [nlogin]: The user nozahz has successfully logged in.
-[19:08:47] [Netty epoll Worker #3/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] nozahz -> survival has connected
-[19:08:47] [Netty epoll Worker #3/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] nozahz -> auth has disconnected
-[19:11:14] [Netty epoll Worker #3/INFO] [com.velocitypowered.proxy.connection.client.ConnectedPlayer]: [connected player] Marcel2 (/[0:0:0:0:0:0:0:1]:39288): kicked from server survival: disconnect.timeout
-[19:11:14] [Netty epoll Worker #3/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Marcel2 -> survival has disconnected
-[19:11:14] [Netty epoll Worker #3/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Marcel2 -> auth has connected
-[19:11:17] [Netty epoll Worker #1/INFO] [com.velocitypowered.proxy.connection.client.ConnectedPlayer]: [connected player] Aimee_Ferguson (/[0:0:0:0:0:0:0:1]:49458): kicked from server survival: disconnect.timeout
-[19:11:17] [Netty epoll Worker #1/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Aimee_Ferguson -> survival has disconnected
-[19:11:17] [Netty epoll Worker #1/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Aimee_Ferguson -> auth has connected
-[19:11:18] [Netty epoll Worker #3/INFO] [com.velocitypowered.proxy.connection.client.ConnectedPlayer]: [connected player] nozahz (/[0:0:0:0:0:0:0:1]:55576): kicked from server survival: disconnect.timeout
-[19:11:18] [Netty epoll Worker #3/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] nozahz -> survival has disconnected
-[19:11:18] [Netty epoll Worker #3/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] nozahz -> auth has connected
-[19:11:41] [Netty epoll Worker #3/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [connected player] nozahz (/[0:0:0:0:0:0:0:1]:55576) has disconnected
-[19:11:41] [Netty epoll Worker #3/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] nozahz -> auth has disconnected
-[19:11:42] [Netty epoll Worker #1/INFO] [com.velocitypowered.proxy.connection.client.AuthSessionHandler]: [connected player] nozahz (/[0:0:0:0:0:0:0:1]:59462) has connected
-[19:11:42] [Netty epoll Worker #1/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] nozahz -> auth has connected
-[19:11:43] [Netty epoll Worker #1/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [connected player] Aimee_Ferguson (/[0:0:0:0:0:0:0:1]:49458) has disconnected
-[19:11:43] [Netty epoll Worker #1/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Aimee_Ferguson -> auth has disconnected
-[19:11:44] [Netty epoll Worker #3/ERROR] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Marcel2 -> auth: read timed out
-[19:11:44] [Netty epoll Worker #3/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Marcel2 -> auth has disconnected
-[19:11:44] [Netty epoll Worker #3/ERROR] [com.velocitypowered.proxy.connection.client.ConnectedPlayer]: [connected player] Marcel2 (/[0:0:0:0:0:0:0:1]:39288): disconnected while connecting to auth: An internal server connection error occurred.
-[19:11:44] [Netty epoll Worker #3/INFO] [com.velocitypowered.proxy.connection.client.ConnectedPlayer]: [connected player] Marcel2 (/[0:0:0:0:0:0:0:1]:39288) has disconnected: Unable to connect to auth: An internal server connection error occurred.
-[19:11:48] [Netty epoll Worker #0/INFO] [com.velocitypowered.proxy.connection.client.AuthSessionHandler]: [connected player] Marcel2 (/[0:0:0:0:0:0:0:1]:34972) has connected
-[19:11:48] [Netty epoll Worker #0/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Marcel2 -> auth has connected
-[19:11:49] [nLogin - Task Executor #6/INFO] [nlogin]: The user nozahz has successfully logged in.
-[19:11:50] [Netty epoll Worker #1/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] nozahz -> survival has connected
-[19:11:50] [Netty epoll Worker #1/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] nozahz -> auth has disconnected
-[19:11:51] [nLogin - Task Executor #6/INFO] [nlogin]: The user Marcel2 has successfully logged in.
-[19:11:51] [Netty epoll Worker #0/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Marcel2 -> survival has connected
-[19:11:51] [Netty epoll Worker #0/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Marcel2 -> auth has disconnected
-[19:12:03] [Netty epoll Worker #3/INFO] [com.velocitypowered.proxy.connection.client.AuthSessionHandler]: [connected player] Aimee_Ferguson (/[0:0:0:0:0:0:0:1]:50054) has connected
-[19:12:03] [Netty epoll Worker #3/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Aimee_Ferguson -> auth has connected
-[19:12:11] [nLogin - Task Executor #8/INFO] [nlogin]: The user Aimee_Ferguson has successfully logged in.
-[19:12:12] [Netty epoll Worker #3/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Aimee_Ferguson -> survival has connected
-[19:12:12] [Netty epoll Worker #3/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Aimee_Ferguson -> auth has disconnected
-[19:13:28] [Netty epoll Worker #3/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [connected player] Aimee_Ferguson (/[0:0:0:0:0:0:0:1]:50054) has disconnected
-[19:13:28] [Netty epoll Worker #3/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Aimee_Ferguson -> survival has disconnected
-[19:13:33] [Netty epoll Worker #1/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [connected player] nozahz (/[0:0:0:0:0:0:0:1]:59462) has disconnected
-[19:13:33] [Netty epoll Worker #1/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] nozahz -> survival has disconnected
-[19:13:35] [Netty epoll Worker #0/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [connected player] Marcel2 (/[0:0:0:0:0:0:0:1]:34972) has disconnected
-[19:13:35] [Netty epoll Worker #0/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Marcel2 -> survival has disconnected
-[19:17:50] [Netty epoll Worker #0/INFO] [com.velocitypowered.proxy.connection.client.AuthSessionHandler]: [connected player] Marcel2 (/[0:0:0:0:0:0:0:1]:52860) has connected
-[19:17:50] [Netty epoll Worker #0/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Marcel2 -> auth has connected
-[19:17:55] [nLogin - Task Executor #8/INFO] [nlogin]: The user Marcel2 has successfully logged in.
-[19:17:56] [Netty epoll Worker #0/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Marcel2 -> survival has connected
-[19:17:56] [Netty epoll Worker #0/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Marcel2 -> auth has disconnected
-[19:19:15] [Netty epoll Worker #0/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [connected player] Marcel2 (/[0:0:0:0:0:0:0:1]:52860) has disconnected
-[19:19:15] [Netty epoll Worker #0/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Marcel2 -> survival has disconnected
+[14:29:21] [main/INFO] [com.velocitypowered.proxy.VelocityServer]: Booting up Velocity 3.5.1...
+[14:29:21] [main/INFO] [com.velocitypowered.proxy.network.ConnectionManager]: Connections will use epoll channels, libdeflate (Linux x86_64) compression, OpenSSL 3.x.x (Linux x86_64) ciphers
+[14:29:21] [main/WARN] [com.velocitypowered.proxy.config.VelocityConfiguration]: The proxy is running in offline mode! This is a security risk and you will NOT receive any support!
+[14:29:21] [main/WARN] [com.velocitypowered.proxy.config.VelocityConfiguration]: Player info forwarding is disabled! All players will appear to be connecting from the proxy and will have offline-mode UUIDs.
+[14:29:22] [main/INFO] [com.velocitypowered.proxy.VelocityServer]: Loading localizations...
+[14:29:22] [main/INFO] [com.velocitypowered.proxy.VelocityServer]: Loading plugins...
+[14:29:22] [main/INFO] [eaglerxserver]: Loading EaglercraftXServer 1.1.1...
+[14:29:22] [main/INFO] [eaglerxserver]: (Platform: Velocity)
+[14:29:22] [main/INFO] [eaglerxserver]: Server Name: "EaglercraftXServer"
+[14:29:23] [main/INFO] [com.velocitypowered.proxy.plugin.VelocityPluginManager]: Loaded plugin eaglerxserver 1.1.1 by lax1dude
+[14:29:23] [main/INFO] [com.velocitypowered.proxy.plugin.VelocityPluginManager]: Loaded plugin eaglerxrewind-1-5 1.0.3 by lax1dude, ayunami2000
+[14:29:23] [main/INFO] [com.velocitypowered.proxy.plugin.VelocityPluginManager]: Loaded plugin nlogin 10.4.23 by NickUC
+[14:29:23] [main/INFO] [com.velocitypowered.proxy.VelocityServer]: Loaded 4 plugins
+[14:29:23] [EaglercraftXServer - Task Executor #0/WARN] [com.velocitypowered.proxy.network.ConnectionManager]: The server channel initializer has been replaced by java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+[14:29:23] [EaglercraftXServer - Task Executor #0/INFO] [eaglerxserver]: Enabling EaglercraftXServer 1.1.1...
+[14:29:23] [EaglercraftXServer - Task Executor #0/INFO] [eaglerxserver]: Connecting to skin cache database "jdbc:sqlite:eagler_skins_cache.db"...
+[14:29:23] [EaglercraftXServer - Task Executor #0/INFO] [eaglerxserver]: Connected to skin cache database successfully!
+[14:29:23] [EaglercraftXServer - Task Executor #1/INFO] [eaglerxserver]: Reloaded certificate: /workspaces/eaglercraft-26.2-server/velocity/plugins/eaglerxserver/eagcert/$dl.34268c6e7b2a2336a2821b0171d290d6dd455cba.cert
+[14:29:23] [EaglercraftXServer - Task Executor #1/WARN] [eaglerxserver]: Update certificate was loaded: $dl.34268c6e7b2a2336a2821b0171d290d6dd455cba.cert
+[14:29:23] [EaglercraftXServer - Task Executor #0/INFO] [eaglerxrewind-1-5]: EaglerXRewind protocol for Eaglercraft 1.5.2 has been registered
+[14:29:25] [Netty epoll Worker #0/INFO] [eaglerxserver]: You are running the latest version of EaglerXServer
+[14:29:25] [EaglercraftXServer - Task Executor #0/INFO] [nlogin]: Successful plugin core start (took 0.84s)
+[14:29:25] [EaglercraftXServer - Task Executor #0/INFO] [com.velocitypowered.proxy.console.VelocityConsole]:           __             _       
+[14:29:25] [EaglercraftXServer - Task Executor #0/INFO] [com.velocitypowered.proxy.console.VelocityConsole]:   _ __   / /  ___   __ _(_)_ __  
+[14:29:25] [EaglercraftXServer - Task Executor #0/INFO] [com.velocitypowered.proxy.console.VelocityConsole]:  | '_ \ / /  / _ \ / _` | | '_ \ 
+[14:29:25] [EaglercraftXServer - Task Executor #0/INFO] [com.velocitypowered.proxy.console.VelocityConsole]:  | | | / /__| (_) | (_| | | | | |
+[14:29:25] [EaglercraftXServer - Task Executor #0/INFO] [com.velocitypowered.proxy.console.VelocityConsole]:  |_| |_\____/\___/ \__, |_|_| |_|
+[14:29:25] [EaglercraftXServer - Task Executor #0/INFO] [com.velocitypowered.proxy.console.VelocityConsole]:                   |___/            
+[14:29:25] [EaglercraftXServer - Task Executor #0/INFO] [com.velocitypowered.proxy.console.VelocityConsole]:  By: www.nickuc.com - V 10.4.23
+[14:29:25] [EaglercraftXServer - Task Executor #0/INFO] [com.velocitypowered.proxy.console.VelocityConsole]:  
+[14:29:26] [Netty epoll Boss #0/INFO] [eaglerxserver]: Listener "listener0" injected into channel [id: 0xc364f7ea, L:/[0:0:0:0:0:0:0:0]:25567] successfully (Velocity method)
+[14:29:26] [Netty epoll Boss #0/INFO] [com.velocitypowered.proxy.network.ConnectionManager]: Listening on /[0:0:0:0:0:0:0:0]:25567
+[14:29:26] [main/INFO] [com.velocitypowered.proxy.Velocity]: Done (6.48s)!
+[14:29:31] [nLogin - Task Executor #0/INFO] [com.velocitypowered.proxy.console.VelocityConsole]: 
+[14:29:31] [nLogin - Task Executor #0/INFO] [com.velocitypowered.proxy.console.VelocityConsole]:  Thank you so much for choosing nLogin! <3
+[14:29:31] [nLogin - Task Executor #0/INFO] [com.velocitypowered.proxy.console.VelocityConsole]: 
+[14:29:31] [nLogin - Task Executor #0/INFO] [com.velocitypowered.proxy.console.VelocityConsole]:  For your safety, please read the message below:
+[14:29:31] [nLogin - Task Executor #0/INFO] [com.velocitypowered.proxy.console.VelocityConsole]:   Never download nLogin from unknown sources.
+[14:29:31] [nLogin - Task Executor #0/INFO] [com.velocitypowered.proxy.console.VelocityConsole]:   A modified version may contain malicious software.
+[14:29:31] [nLogin - Task Executor #0/INFO] [com.velocitypowered.proxy.console.VelocityConsole]: 
+[14:29:31] [nLogin - Task Executor #0/INFO] [com.velocitypowered.proxy.console.VelocityConsole]:  Trusted sources:
+[14:29:31] [nLogin - Task Executor #0/INFO] [com.velocitypowered.proxy.console.VelocityConsole]:   www.nickuc.com
+[14:29:31] [nLogin - Task Executor #0/INFO] [com.velocitypowered.proxy.console.VelocityConsole]:   www.github.com/nickuc
+[14:29:31] [nLogin - Task Executor #0/INFO] [com.velocitypowered.proxy.console.VelocityConsole]:   OpeNLogin installer (from Spigot or GitHub)
+[14:29:31] [nLogin - Task Executor #0/INFO] [com.velocitypowered.proxy.console.VelocityConsole]: 
+[14:29:31] [nLogin - Task Executor #0/INFO] [com.velocitypowered.proxy.console.VelocityConsole]:  Official support channels:
+[14:29:31] [nLogin - Task Executor #0/INFO] [com.velocitypowered.proxy.console.VelocityConsole]:   Discord group: www.nickuc.com/discord
+[14:29:31] [nLogin - Task Executor #0/INFO] [com.velocitypowered.proxy.console.VelocityConsole]:   Documentation: docs.nickuc.com/nlogin/
+[14:29:31] [nLogin - Task Executor #0/INFO] [com.velocitypowered.proxy.console.VelocityConsole]:   Email: support@nickuc.com
+[14:29:31] [nLogin - Task Executor #0/INFO] [com.velocitypowered.proxy.console.VelocityConsole]:   YouTube: youtube.com/nickuc
+[14:29:31] [nLogin - Task Executor #0/INFO] [com.velocitypowered.proxy.console.VelocityConsole]: 
+[14:29:31] [nLogin - Task Executor #0/INFO] [com.velocitypowered.proxy.console.VelocityConsole]:  To remove this warning, log in with "nlogin.admin" permission on the server
+[14:29:31] [nLogin - Task Executor #0/INFO] [com.velocitypowered.proxy.console.VelocityConsole]:  and click the "Setup plugin" button to configure your plugin.
+[14:29:31] [nLogin - Task Executor #0/INFO] [com.velocitypowered.proxy.console.VelocityConsole]: 
+[14:29:46] [Netty epoll Worker #1/INFO] [com.velocitypowered.proxy.connection.client.AuthSessionHandler]: [connected player] Marcel2 (/[0:0:0:0:0:0:0:1]:55202) has connected
+[14:29:46] [Netty epoll Worker #1/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Marcel2 -> auth has connected
+[14:29:49] [Netty epoll Worker #1/INFO] [com.velocitypowered.proxy.connection.client.ConnectedPlayer]: [connected player] Marcel2 (/[0:0:0:0:0:0:0:1]:55202) has disconnected: You entered the incorrect password.
+[14:29:49] [Netty epoll Worker #1/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Marcel2 -> auth has disconnected
+[14:29:53] [Netty epoll Worker #2/INFO] [com.velocitypowered.proxy.connection.client.AuthSessionHandler]: [connected player] Marcel2 (/[0:0:0:0:0:0:0:1]:46848) has connected
+[14:29:53] [Netty epoll Worker #2/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Marcel2 -> auth has connected
+[14:29:55] [nLogin - Task Executor #0/INFO] [nlogin]: The user Marcel2 has successfully logged in.
+[14:29:56] [Netty epoll Worker #2/ERROR] [com.velocitypowered.proxy.connection.client.ConnectedPlayer]: [connected player] Marcel2 (/[0:0:0:0:0:0:0:1]:46848): unable to connect to server survival
+io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: /127.0.0.1:25565
+Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+	at io.netty.channel.unix.Errors.newConnectException0(Errors.java:166)
+	at io.netty.channel.unix.Errors.handleConnectErrno(Errors.java:131)
+	at io.netty.channel.unix.Socket.finishConnect(Socket.java:361)
+	at io.netty.channel.epoll.AbstractEpollChannel$AbstractEpollUnsafe.doFinishConnect(AbstractEpollChannel.java:772)
+	at io.netty.channel.epoll.AbstractEpollChannel$AbstractEpollUnsafe.finishConnect(AbstractEpollChannel.java:749)
+	at io.netty.channel.epoll.AbstractEpollChannel$AbstractEpollUnsafe.epollOutReady(AbstractEpollChannel.java:616)
+	at io.netty.channel.epoll.AbstractEpollChannel$AbstractEpollUnsafe.handle(AbstractEpollChannel.java:477)
+	at io.netty.channel.epoll.EpollIoHandler$DefaultEpollIoRegistration.handle(EpollIoHandler.java:349)
+	at io.netty.channel.epoll.EpollIoHandler.processReady(EpollIoHandler.java:546)
+	at io.netty.channel.epoll.EpollIoHandler.run(EpollIoHandler.java:491)
+	at io.netty.channel.SingleThreadIoEventLoop.runIo(SingleThreadIoEventLoop.java:225)
+	at io.netty.channel.SingleThreadIoEventLoop.run(SingleThreadIoEventLoop.java:196)
+	at io.netty.util.concurrent.SingleThreadEventExecutor$5.run(SingleThreadEventExecutor.java:1195)
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+[14:30:00] [Netty epoll Worker #2/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [connected player] Marcel2 (/[0:0:0:0:0:0:0:1]:46848) has disconnected
+[14:30:00] [Netty epoll Worker #2/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Marcel2 -> auth has disconnected
+[14:30:10] [Netty epoll Worker #0/INFO] [com.velocitypowered.proxy.connection.client.AuthSessionHandler]: [connected player] Marcel2 (/[0:0:0:0:0:0:0:1]:43344) has connected
+[14:30:10] [Netty epoll Worker #0/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Marcel2 -> auth has connected
+[14:30:13] [nLogin - Task Executor #0/INFO] [nlogin]: The user Marcel2 has successfully logged in.
+[14:30:14] [Netty epoll Worker #0/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Marcel2 -> survival has connected
+[14:30:14] [Netty epoll Worker #0/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Marcel2 -> auth has disconnected
+[14:30:43] [Netty epoll Worker #2/INFO] [com.velocitypowered.proxy.connection.client.AuthSessionHandler]: [connected player] feiner (/[0:0:0:0:0:0:0:1]:53802) has connected
+[14:30:44] [Netty epoll Worker #2/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] feiner -> auth has connected
+[14:30:51] [nLogin - Task Executor #0/INFO] [nlogin]: The user feiner has successfully logged in.
+[14:30:52] [Netty epoll Worker #2/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] feiner -> survival has connected
+[14:30:52] [Netty epoll Worker #2/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] feiner -> auth has disconnected
+[14:35:02] [Netty epoll Worker #0/INFO] [com.velocitypowered.proxy.connection.client.ConnectedPlayer]: [connected player] Marcel2 (/[0:0:0:0:0:0:0:1]:43344): kicked from server survival: disconnect.timeout
+[14:35:02] [Netty epoll Worker #0/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Marcel2 -> survival has disconnected
+[14:35:02] [Netty epoll Worker #0/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Marcel2 -> auth has connected
+[14:35:02] [Netty epoll Worker #2/INFO] [com.velocitypowered.proxy.connection.client.ConnectedPlayer]: [connected player] feiner (/[0:0:0:0:0:0:0:1]:53802): kicked from server survival: disconnect.timeout
+[14:35:02] [Netty epoll Worker #2/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] feiner -> survival has disconnected
+[14:35:02] [Netty epoll Worker #2/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] feiner -> auth has connected
+[14:35:25] [Netty epoll Worker #0/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [connected player] Marcel2 (/[0:0:0:0:0:0:0:1]:43344) has disconnected
+[14:35:25] [Netty epoll Worker #0/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Marcel2 -> auth has disconnected
+[14:35:27] [Netty epoll Worker #0/INFO] [com.velocitypowered.proxy.connection.client.AuthSessionHandler]: [connected player] Marcel2 (/[0:0:0:0:0:0:0:1]:34718) has connected
+[14:35:27] [Netty epoll Worker #0/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Marcel2 -> auth has connected
+[14:35:31] [nLogin - Task Executor #0/INFO] [nlogin]: The user Marcel2 has successfully logged in.
+[14:35:32] [Netty epoll Worker #0/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Marcel2 -> survival has connected
+[14:35:32] [Netty epoll Worker #0/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Marcel2 -> auth has disconnected
+[14:35:53] [Netty epoll Worker #2/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [connected player] feiner (/[0:0:0:0:0:0:0:1]:53802) has disconnected
+[14:35:53] [Netty epoll Worker #2/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] feiner -> auth has disconnected
+[14:35:54] [Netty epoll Worker #2/INFO] [com.velocitypowered.proxy.connection.client.AuthSessionHandler]: [connected player] feiner (/[0:0:0:0:0:0:0:1]:48192) has connected
+[14:35:54] [Netty epoll Worker #2/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] feiner -> auth has connected
+[14:35:59] [nLogin - Task Executor #0/INFO] [nlogin]: The user feiner has successfully logged in.
+[14:36:00] [Netty epoll Worker #2/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] feiner -> survival has connected
+[14:36:00] [Netty epoll Worker #2/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] feiner -> auth has disconnected
+[14:42:11] [Netty epoll Worker #0/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [connected player] Marcel2 (/[0:0:0:0:0:0:0:1]:34718) has disconnected
+[14:42:11] [Netty epoll Worker #0/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Marcel2 -> survival has disconnected
+[14:42:31] [Netty epoll Worker #0/INFO] [com.velocitypowered.proxy.connection.client.AuthSessionHandler]: [connected player] Marcel2 (/[0:0:0:0:0:0:0:1]:33814) has connected
+[14:42:31] [Netty epoll Worker #0/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Marcel2 -> auth has connected
+[14:42:34] [nLogin - Task Executor #4/INFO] [nlogin]: The user Marcel2 has successfully logged in.
+[14:42:34] [Netty epoll Worker #0/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Marcel2 -> survival has connected
+[14:42:35] [Netty epoll Worker #0/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Marcel2 -> auth has disconnected
+[14:44:10] [Netty epoll Worker #2/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [connected player] feiner (/[0:0:0:0:0:0:0:1]:48192) has disconnected
+[14:44:10] [Netty epoll Worker #2/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] feiner -> survival has disconnected
+[14:44:37] [Netty epoll Worker #2/INFO] [com.velocitypowered.proxy.connection.client.AuthSessionHandler]: [connected player] feiner (/[0:0:0:0:0:0:0:1]:40996) has connected
+[14:44:37] [Netty epoll Worker #2/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] feiner -> auth has connected
+[14:44:46] [nLogin - Task Executor #4/INFO] [nlogin]: The user feiner has successfully logged in.
+[14:44:46] [Netty epoll Worker #2/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] feiner -> survival has connected
+[14:44:46] [Netty epoll Worker #2/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] feiner -> auth has disconnected
+[14:46:52] [main/INFO] [com.velocitypowered.proxy.console.VelocityConsole]: This command does not exist.
+[14:50:36] [Netty epoll Worker #2/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [connected player] feiner (/[0:0:0:0:0:0:0:1]:40996) has disconnected
+[14:50:36] [Netty epoll Worker #2/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] feiner -> survival has disconnected
+[14:54:08] [main/INFO] [com.velocitypowered.proxy.console.VelocityConsole]: This command does not exist.
+[14:54:28] [Netty epoll Worker #0/INFO] [com.velocitypowered.proxy.connection.client.ConnectedPlayer]: [connected player] Marcel2 (/[0:0:0:0:0:0:0:1]:33814) has disconnected: An internal error occurred in your connection.
+[14:54:28] [Netty epoll Worker #0/ERROR] [com.velocitypowered.proxy.connection.MinecraftConnection]: [connected player] Marcel2 (/[0:0:0:0:0:0:0:1]:33814): read timed out
+[14:54:28] [Netty epoll Worker #0/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Marcel2 -> survival has disconnected
+[14:54:35] [Netty epoll Worker #3/INFO] [com.velocitypowered.proxy.connection.client.AuthSessionHandler]: [connected player] Marcel2 (/[0:0:0:0:0:0:0:1]:45356) has connected
+[14:54:35] [Netty epoll Worker #3/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Marcel2 -> auth has connected
+[14:54:38] [nLogin - Task Executor #9/INFO] [nlogin]: The user Marcel2 has successfully logged in.
+[14:54:39] [Netty epoll Worker #3/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Marcel2 -> survival has connected
+[14:54:39] [Netty epoll Worker #3/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Marcel2 -> auth has disconnected
+[15:04:42] [Netty epoll Worker #3/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [connected player] Marcel2 (/[0:0:0:0:0:0:0:1]:45356) has disconnected
+[15:04:42] [Netty epoll Worker #3/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Marcel2 -> survival has disconnected
+[15:05:04] [Netty epoll Worker #1/INFO] [com.velocitypowered.proxy.connection.client.AuthSessionHandler]: [connected player] Marcel2 (/[0:0:0:0:0:0:0:1]:49266) has connected
+[15:05:04] [Netty epoll Worker #1/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Marcel2 -> auth has connected
+[15:05:07] [Netty epoll Worker #1/INFO] [com.velocitypowered.proxy.connection.client.ConnectedPlayer]: [connected player] Marcel2 (/[0:0:0:0:0:0:0:1]:49266) has disconnected: You entered the incorrect password.
+[15:05:07] [Netty epoll Worker #1/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Marcel2 -> auth has disconnected
+[15:05:10] [Netty epoll Worker #2/INFO] [com.velocitypowered.proxy.connection.client.AuthSessionHandler]: [connected player] Marcel2 (/[0:0:0:0:0:0:0:1]:49280) has connected
+[15:05:10] [Netty epoll Worker #2/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Marcel2 -> auth has connected
+[15:05:13] [nLogin - Task Executor #12/INFO] [nlogin]: The user Marcel2 has successfully logged in.
+[15:05:14] [Netty epoll Worker #2/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Marcel2 -> survival has connected
+[15:05:14] [Netty epoll Worker #2/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Marcel2 -> auth has disconnected
+[15:21:04] [Netty epoll Worker #2/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [connected player] Marcel2 (/[0:0:0:0:0:0:0:1]:49280) has disconnected
+[15:21:04] [Netty epoll Worker #2/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] Marcel2 -> survival has disconnected

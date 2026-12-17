@@ -1,0 +1,133 @@
+# ============================================================================
+#  LuckyBlocksPlus - Rewards
+# ============================================================================
+# Each reward is a node under "rewards:". When a Lucky Block is broken, ONE
+# reward is chosen using weighted random selection (higher weight = more
+# likely). The chosen reward then runs ALL of its actions in order.
+#
+# Reward fields:
+#   enabled     : true/false           - disabled rewards are never selected.
+#   display-name: text (MiniMessage)   - shown in the editor / messages.
+#   weight      : number > 0           - relative chance.
+#   permission  : "" or node           - if set, player needs it to roll it.
+#   cooldown    : seconds (0 = none)   - per-player cooldown for this reward.
+#   preview     : MATERIAL             - icon shown in the GUI editor.
+#   actions     : list of actions (see below).
+#
+# Action format (a list; "type" is required, other keys depend on type):
+#   - type: GIVE_ITEM          material: DIAMOND   amount: 5
+#   - type: RUN_COMMAND_CONSOLE command: "say {player} got lucky!"
+#   - type: RUN_COMMAND_PLAYER  command: "spawn"
+#   - type: MESSAGE            text: "<green>You won!</green>"
+#   - type: TITLE             title: "<gold>Lucky!</gold>"  subtitle: "..."
+#                             fade-in: 10  stay: 40  fade-out: 10
+#   - type: SOUND             sound: ENTITY_PLAYER_LEVELUP  volume: 1.0  pitch: 1.0
+#   - type: EXPLOSION         power: 2.0  fire: false  break-blocks: false
+#   - type: SPAWN_MOB         entity: ZOMBIE  amount: 3
+#   - type: POTION_EFFECT     effect: SPEED  duration: 200  amplifier: 1
+#   - type: FIREWORK          power: 1
+#   - type: RANDOM_TELEPORT   radius: 50
+#   - type: GIVE_MONEY        amount: 100.0
+#   - type: CUSTOM_EVENT      id: my_custom_id   (fires LuckyBlockCustomEvent)
+#   - type: HOLOGRAM          text: "line1|line2"  duration: 5  y-offset: 1.5
+# ----------------------------------------------------------------------------
+
+rewards:
+  jackpot:
+    enabled: true
+    display-name: "<gold><bold>Jackpot!</bold></gold>"
+    weight: 5.0
+    permission: ""
+    cooldown: 0
+    preview: DIAMOND_BLOCK
+    actions:
+      - type: GIVE_ITEM
+        material: DIAMOND
+        amount: 10
+      - type: GIVE_MONEY
+        amount: 500.0
+      - type: TITLE
+        title: "<gold><bold>JACKPOT!</bold></gold>"
+        subtitle: "<yellow>You hit the big one!</yellow>"
+        fade-in: 10
+        stay: 50
+        fade-out: 10
+      - type: SOUND
+        sound: UI_TOAST_CHALLENGE_COMPLETE
+        volume: 1.0
+        pitch: 1.0
+      - type: FIREWORK
+        power: 2
+      - type: HOLOGRAM
+        # Use | to separate multiple lines. Supports the {player}/{reward} placeholders.
+        text: "<gold><bold>JACKPOT</bold></gold>|<yellow>{player}</yellow>"
+        duration: 6
+        y-offset: 1.5
+
+  common_loot:
+    enabled: true
+    display-name: "<green>Common Loot</green>"
+    weight: 50.0
+    permission: ""
+    cooldown: 0
+    preview: IRON_INGOT
+    actions:
+      - type: GIVE_ITEM
+        material: IRON_INGOT
+        amount: 8
+      - type: MESSAGE
+        text: "<green>You found some iron!</green>"
+      - type: SOUND
+        sound: ENTITY_EXPERIENCE_ORB_PICKUP
+        volume: 1.0
+        pitch: 1.2
+
+  buff:
+    enabled: true
+    display-name: "<aqua>Lucky Buff</aqua>"
+    weight: 25.0
+    permission: ""
+    cooldown: 0
+    preview: POTION
+    actions:
+      - type: POTION_EFFECT
+        effect: SPEED
+        duration: 600
+        amplifier: 1
+      - type: POTION_EFFECT
+        effect: REGENERATION
+        duration: 200
+        amplifier: 0
+      - type: MESSAGE
+        text: "<aqua>You feel empowered!</aqua>"
+
+  trap:
+    enabled: true
+    display-name: "<red>Trap!</red>"
+    weight: 15.0
+    permission: ""
+    cooldown: 0
+    preview: TNT
+    actions:
+      - type: MESSAGE
+        text: "<red>Bad luck...</red>"
+      - type: SPAWN_MOB
+        entity: ZOMBIE
+        amount: 3
+      - type: SOUND
+        sound: ENTITY_CREEPER_PRIMED
+        volume: 1.0
+        pitch: 1.0
+
+  teleport_surprise:
+    enabled: true
+    display-name: "<light_purple>Teleport Surprise</light_purple>"
+    weight: 10.0
+    permission: ""
+    cooldown: 30
+    preview: ENDER_PEARL
+    actions:
+      - type: RANDOM_TELEPORT
+        radius: 40
+      - type: MESSAGE
+        text: "<light_purple>Whoosh! Where are you now?</light_purple>"

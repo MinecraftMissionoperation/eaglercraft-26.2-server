@@ -1,0 +1,35 @@
+[2026/11/24 16:50:49]: §9          __             _       
+[2026/11/24 16:50:49]: §9  _ __   / /  ___   __ _(_)_ __  
+[2026/11/24 16:50:49]: §9 | '_ \ / /  / _ \ / _` | | '_ \ 
+[2026/11/24 16:50:49]: §9 | | | / /__| (_) | (_| | | | | |
+[2026/11/24 16:50:49]: §9 |_| |_\____/\___/ \__, |_|_| |_|
+[2026/11/24 16:50:49]: §9                  |___/            
+[2026/11/24 16:50:49]: §9 By: www.nickuc.com - V 10.4.23
+[2026/11/24 16:50:49]: §9 
+[2026/11/24 16:50:50]: §3[nLogin] [DEBUG] All settings were loaded in 882 ms.
+[2026/11/24 16:50:50]: §3[nLogin] [DEBUG] Loading the messages_en.yml message file...
+[2026/11/24 16:50:50]: §3[nLogin] [DEBUG] All plugin messages were loaded in 325 ms (languageByClient=false).
+[2026/11/24 16:50:50]: §3[nLogin] [DEBUG] All proxy settings were loaded in 51 ms.
+[2026/11/24 16:50:50]: §3[nLogin] [DEBUG] Loading database...
+[2026/11/24 16:50:52]: §3[nLogin] [DEBUG] Starting logger filter...
+[2026/11/24 16:50:57]: 
+[2026/11/24 16:50:57]:  §bThank you so much for choosing nLogin! §4<3
+[2026/11/24 16:50:57]: 
+[2026/11/24 16:50:57]:  §4For your safety, please read the message below:
+[2026/11/24 16:50:57]:   §cNever download nLogin from unknown sources.
+[2026/11/24 16:50:57]:   §cA modified version may contain malicious software.
+[2026/11/24 16:50:57]: 
+[2026/11/24 16:50:57]:  §3Trusted sources:
+[2026/11/24 16:50:57]:   §bwww.nickuc.com
+[2026/11/24 16:50:57]:   §bwww.github.com/nickuc
+[2026/11/24 16:50:57]:   §bOpeNLogin installer (from Spigot or GitHub)
+[2026/11/24 16:50:57]: 
+[2026/11/24 16:50:57]:  §3Official support channels:
+[2026/11/24 16:50:57]:   §bDiscord group: §fwww.nickuc.com/discord
+[2026/11/24 16:50:57]:   §bDocumentation: §fdocs.nickuc.com/nlogin/
+[2026/11/24 16:50:57]:   §bEmail: §fsupport@nickuc.com
+[2026/11/24 16:50:57]:   §bYouTube: §fyoutube.com/nickuc
+[2026/11/24 16:50:57]: 
+[2026/11/24 16:50:57]:  §eTo remove this warning, log in with "nlogin.admin" permission on the server
+[2026/11/24 16:50:57]:  §eand click the "Setup plugin" button to configure your plugin.
+[2026/11/24 16:50:57]: 

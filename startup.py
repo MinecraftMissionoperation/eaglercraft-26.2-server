@@ -1,0 +1,398 @@
+#!/usr/bin/env python3
+"""Start and supervise the limbo, Velocity, and Minecraft servers."""
+
+import argparse
+import os
+import shutil
+import signal
+import socket
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parent
+SERVERS = ("limbo", "velocity", "server")
+START_DELAY_SECONDS = 1
+INITIAL_RESTART_DELAY_SECONDS = 5
+MAX_RESTART_DELAY_SECONDS = 60
+SHUTDOWN_TIMEOUT_SECONDS = 10
+BACKEND_READY_TIMEOUT_SECONDS = 180
+BACKEND_PORT_FAILURE_LIMIT = 3
+RUNTIME_DIR = ROOT / ".server-runtime"
+PID_FILE = RUNTIME_DIR / "supervisor.pid"
+STOP_FILE = RUNTIME_DIR / "stop.request"
+LOG_FILE = RUNTIME_DIR / "supervisor.log"
+stop_requested = False
+
+
+def stop_requested_now():
+    global stop_requested
+    if STOP_FILE.exists():
+        stop_requested = True
+    return stop_requested
+
+
+def stop_processes(processes):
+    for process in reversed(processes):
+        if process.poll() is None:
+            try:
+                process.terminate()
+            except ProcessLookupError:
+                pass
+
+    for process in reversed(processes):
+        if process.poll() is None:
+            try:
+                process.wait(timeout=SHUTDOWN_TIMEOUT_SECONDS)
+            except subprocess.TimeoutExpired:
+                try:
+                    process.kill()
+                except ProcessLookupError:
+                    pass
+                process.wait()
+
+
+def request_stop(signum, frame):
+    global stop_requested
+    stop_requested = True
+
+
+def process_exit(processes):
+    for name, process in processes:
+        return_code = process.poll()
+        if return_code is not None:
+            return name, return_code
+    return None
+
+
+def backend_listening(port):
+    try:
+        with socket.create_connection(("127.0.0.1", port), timeout=1):
+            return True
+    except OSError:
+        return False
+
+
+def monitor_servers(processes, backend_port):
+    started_at = time.monotonic()
+    backend_ready = False
+    consecutive_failures = 0
+
+    while not stop_requested_now():
+        exited = process_exit(processes)
+        if exited is not None:
+            return exited
+
+        if backend_listening(backend_port):
+            if not backend_ready:
+                print("Paper backend is accepting connections.", flush=True)
+            backend_ready = True
+            consecutive_failures = 0
+        elif backend_ready:
+            consecutive_failures += 1
+            if consecutive_failures >= BACKEND_PORT_FAILURE_LIMIT:
+                return ("Paper backend listener", 1)
+        elif time.monotonic() - started_at >= BACKEND_READY_TIMEOUT_SECONDS:
+            return ("Paper backend startup", 1)
+
+        time.sleep(1)
+    return None
+
+
+def wait_for_processes(processes, seconds):
+    deadline = time.monotonic() + seconds
+    while not stop_requested_now():
+        exited = process_exit(processes)
+        if exited is not None:
+            return exited
+
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            return None
+        time.sleep(min(0.25, remaining))
+    return None
+
+
+def run_servers(java):
+    processes = []
+    try:
+        for name in SERVERS:
+            if stop_requested_now():
+                break
+
+            print(f"Starting {name}...", flush=True)
+            process = subprocess.Popen(
+                [java, "-jar", "server.jar"],
+                cwd=ROOT / name,
+            )
+            processes.append((name, process))
+
+            if name != SERVERS[-1]:
+                exited = wait_for_processes(processes, START_DELAY_SECONDS)
+                if exited is not None:
+                    return processes, exited
+
+        return processes, None
+    except OSError:
+        stop_processes([process for _, process in processes])
+        raise
+
+
+def supervise(java, backend_port):
+    global stop_requested
+    stop_requested = False
+    previous_handlers = {}
+    for signum in (signal.SIGINT, signal.SIGTERM):
+        previous_handlers[signum] = signal.signal(signum, request_stop)
+    if hasattr(signal, "SIGHUP"):
+        previous_handlers[signal.SIGHUP] = signal.signal(
+            signal.SIGHUP, request_stop
+        )
+
+    restart_delay = INITIAL_RESTART_DELAY_SECONDS
+    try:
+        while not stop_requested_now():
+            started_at = time.monotonic()
+            try:
+                processes, exited = run_servers(java)
+            except OSError as error:
+                print(f"Error: Could not start a server: {error}", file=sys.stderr)
+                processes = []
+                exited = ("server process", 1)
+
+            if exited is None and not stop_requested_now():
+                exited = monitor_servers(processes, backend_port)
+
+            stop_processes([process for _, process in processes])
+            if stop_requested_now():
+                break
+
+            name, return_code = exited or ("server startup", 1)
+            print(
+                f"Error: The {name} process exited "
+                f"(exit code {return_code}); restarting all servers.",
+                file=sys.stderr,
+                flush=True,
+            )
+            if time.monotonic() - started_at >= 60:
+                restart_delay = INITIAL_RESTART_DELAY_SECONDS
+            print(f"Retrying in {restart_delay} seconds...", flush=True)
+            if not wait_for_stop(restart_delay):
+                restart_delay = min(restart_delay * 2, MAX_RESTART_DELAY_SECONDS)
+    finally:
+        for signum, handler in previous_handlers.items():
+            signal.signal(signum, handler)
+        print("Stopping servers...", flush=True)
+
+
+def wait_for_stop(seconds):
+    deadline = time.monotonic() + seconds
+    while not stop_requested_now():
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            return False
+        time.sleep(min(0.25, remaining))
+    return True
+
+
+def is_supervisor_running(pid):
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+
+    if sys.platform.startswith("linux"):
+        try:
+            command_line = Path(f"/proc/{pid}/cmdline").read_bytes().split(b"\0")
+        except FileNotFoundError:
+            return False
+        return any(
+            Path(arg.decode(errors="ignore")).name == Path(__file__).name
+            for arg in command_line
+            if arg
+        )
+    return True
+
+
+def read_supervisor_pid():
+    try:
+        return int(PID_FILE.read_text(encoding="ascii").strip())
+    except (OSError, ValueError):
+        return None
+
+
+def read_backend_port():
+    properties = ROOT / "server" / "server.properties"
+    for line in properties.read_text(encoding="utf-8").splitlines():
+        key, separator, value = line.partition("=")
+        if separator and key.strip() == "server-port":
+            port = int(value.strip())
+            if not 1 <= port <= 65535:
+                raise ValueError(f"Invalid server-port value in {properties}: {port}")
+            return port
+    raise ValueError(f"server-port is missing from {properties}")
+
+
+def claim_supervisor(pid):
+    RUNTIME_DIR.mkdir(exist_ok=True)
+    if PID_FILE.exists():
+        existing_pid = read_supervisor_pid()
+        if existing_pid is not None and is_supervisor_running(existing_pid):
+            print(f"Server supervisor is already running (PID {existing_pid}).")
+            return False
+        if existing_pid is None:
+            age = time.time() - PID_FILE.stat().st_mtime
+            if age < 10:
+                print("Another server supervisor is starting.")
+                return False
+        PID_FILE.unlink()
+
+    try:
+        descriptor = os.open(PID_FILE, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+    except FileExistsError:
+        print("Another server supervisor is starting.")
+        return False
+
+    with os.fdopen(descriptor, "w", encoding="ascii") as pid_file:
+        pid_file.write(f"{pid}\n")
+    return True
+
+
+def release_supervisor(pid):
+    if read_supervisor_pid() == pid:
+        PID_FILE.unlink(missing_ok=True)
+        STOP_FILE.unlink(missing_ok=True)
+
+
+def start_background():
+    if not claim_supervisor(os.getpid()):
+        return 1
+    STOP_FILE.unlink(missing_ok=True)
+
+    try:
+        with LOG_FILE.open("a", encoding="utf-8") as log_file:
+            options = {
+                "cwd": ROOT,
+                "stdin": subprocess.DEVNULL,
+                "stdout": log_file,
+                "stderr": subprocess.STDOUT,
+            }
+            if os.name == "nt":
+                options["creationflags"] = (
+                    subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP
+                )
+            else:
+                options["start_new_session"] = True
+            process = subprocess.Popen(
+                [sys.executable, str(Path(__file__).resolve()), "--_supervise"],
+                **options,
+            )
+    except OSError:
+        release_supervisor(os.getpid())
+        raise
+
+    PID_FILE.write_text(f"{process.pid}\n", encoding="ascii")
+    print(
+        f"Server supervisor started in the background (PID {process.pid}). "
+        f"Logs: {LOG_FILE}"
+    )
+    return 0
+
+
+def stop_background():
+    pid = read_supervisor_pid()
+    if pid is None or not is_supervisor_running(pid):
+        if PID_FILE.exists():
+            PID_FILE.unlink()
+        print("No background server supervisor is running.")
+        return 1
+
+    STOP_FILE.write_text("stop\n", encoding="ascii")
+    print(f"Stop requested for server supervisor (PID {pid}).")
+    return 0
+
+
+def run_background_supervisor():
+    try:
+        java = shutil.which("java")
+        if java is None:
+            print("Error: Java was not found on PATH.", file=sys.stderr)
+            return 1
+
+        for name in SERVERS:
+            jar = ROOT / name / "server.jar"
+            if not jar.is_file():
+                print(f"Error: Required JAR not found: {jar}", file=sys.stderr)
+                return 1
+
+        backend_port = read_backend_port()
+        supervise(java, backend_port)
+        return 0
+    except (OSError, ValueError) as error:
+        print(
+            f"Error: Could not configure the server supervisor: {error}",
+            file=sys.stderr,
+        )
+        return 1
+    finally:
+        release_supervisor(os.getpid())
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--background",
+        action="store_true",
+        help="run the supervisor detached from this terminal",
+    )
+    mode.add_argument(
+        "--stop",
+        action="store_true",
+        help="stop the managed server supervisor",
+    )
+    mode.add_argument("--_supervise", action="store_true", help=argparse.SUPPRESS)
+    args = parser.parse_args()
+
+    if args.background:
+        return start_background()
+    if args.stop:
+        return stop_background()
+    if args._supervise:
+        return run_background_supervisor()
+
+    java = shutil.which("java")
+    if java is None:
+        print("Error: Java was not found on PATH.", file=sys.stderr)
+        return 1
+
+    for name in SERVERS:
+        jar = ROOT / name / "server.jar"
+        if not jar.is_file():
+            print(f"Error: Required JAR not found: {jar}", file=sys.stderr)
+            return 1
+
+    try:
+        backend_port = read_backend_port()
+    except (OSError, ValueError) as error:
+        print(
+            f"Error: Could not configure the server supervisor: {error}",
+            file=sys.stderr,
+        )
+        return 1
+
+    if not claim_supervisor(os.getpid()):
+        return 1
+    try:
+        supervise(java, backend_port)
+    finally:
+        release_supervisor(os.getpid())
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

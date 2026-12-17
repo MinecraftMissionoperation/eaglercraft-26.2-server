@@ -1,0 +1,18 @@
+world: world
+
+spawn:
+  interval-ticks: 1200
+  max-per-world: 8
+  min-distance: 10
+  max-distance: 28
+  name-visible: true
+
+names:
+  - Aiko
+  - Hana
+  - Yuki
+  - Sakura
+  - Mei
+  - Rin
+  - Sora
+  - Kiko

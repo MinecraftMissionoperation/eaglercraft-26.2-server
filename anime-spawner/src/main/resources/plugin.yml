@@ -1,0 +1,19 @@
+name: AnimeSpawner
+version: 1.0.0
+main: local.server.animespawner.AnimeSpawnerPlugin
+api-version: '1.21.5'
+depend:
+  - NpcPlugin-Paper
+commands:
+  anime100:
+    description: Create 100 randomly named, textured wandering NPCs.
+    usage: /anime100 [clear]
+    permission: animespawner.use
+  anime:
+    description: Teleport to a named anime NPC.
+    usage: /anime tp <name>
+    permission: animespawner.use
+permissions:
+  animespawner.use:
+    description: Create and remove the /anime100 NPC batch.
+    default: op

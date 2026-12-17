@@ -10,26 +10,92 @@ this repository is a 1.21.5 server, I am currently working to get it to 26.2!
 
 # 🚀 Quick Start
 
-## 1. **Open Three Terminals**
-You need to run three separate servers: `limbo`, `server`, and `velocity`.
+## 1. **Start the Servers**
+Make sure Java and Python 3 are installed, then run this from the repository folder:
 
-## 2. **Start Each Server**
-In each terminal, navigate to the respective directory and start the server:
-
-
-### Terminal 1: Limbo Server
 ```bash
-cd limbo && java -jar server.jar
-```
-### Terminal 2: Main Server
-```bash
-cd server && java -jar server.jar
+python3 startup.py --background
 ```
 
-### Terminal 3: Velocity Proxy
+This starts a detached supervisor, which restarts all three servers if a process
+exits or the Paper backend stops accepting connections. It retries failed starts
+with a delay and remains running after the terminal closes. To stop it
+intentionally, run:
+
 ```bash
-cd velocity && java -jar server.jar
+python3 startup.py --stop
 ```
+
+On Windows, use `py startup.py --background` and `py startup.py --stop`. For
+foreground operation, run `python3 startup.py`; press `Ctrl+C` to stop it.
+
+## Unsafe Enchantment Levels
+The Paper server includes an operator-only `/unsafeenchant` command for levels
+above Minecraft's normal limits. Hold the item in your main hand and run, for
+example:
+
+```mcfunction
+/unsafeenchant knockback 32767
+```
+
+The command accepts levels up to `2147483647` (the maximum signed integer).
+This changes the held item through the server plugin API; vanilla `/give`
+commands still enforce their own level parsing limits. Very high enchantment
+levels can cause extreme gameplay effects.
+
+## Wandering NPCs
+The Paper backend includes the premade **NpcPlugin** for Minecraft 1.21.5. It
+supports player-like NPCs, custom skins, paths, and a built-in Wander AI goal.
+This is a server plugin, not a Forge/Fabric or Eaglercraft client mod. Jenny
+does not have a compatible Paper/Eaglercraft build for this server. The
+operator-only `/anime100` and `/anime100 clear` commands are provided by
+`server/plugins/AnimeSpawner.jar`, which uses NpcPlugin's API.
+
+Operators can run `/anime100` in-game to create 100 NPCs around their current
+location. The command gives them random anime-inspired names, randomly assigns
+signed versions of the PNG textures in
+`server/plugins/AnimeSpawner/skins/`, and saves them with a Wander goal. Skin
+PNGs are read from disk and converted to signed Minecraft textures by
+NpcPlugin's MineSkin integration when the batch starts. NPCs spawn one every
+five ticks (about 25 seconds total), and no NPCs are created if no signed skin
+can be loaded. The included textures were downloaded from public entries in
+the [MineSkin gallery](https://mineskin.org/skins), tagged anime, girl, female,
+or cute; the local filenames describe each selected entry. Add or remove PNG
+files in that directory to change the random skin pool. Run `/anime100 clear`
+to remove the batch, or `/anime tp <name>` in-game to teleport to one of its
+NPCs (name matching ignores case). Use `/anime100` in an area with enough safe,
+already-loaded terrain within 32 blocks. One hundred player-like NPCs can
+increase server and client load; test in an area where that many NPCs are
+acceptable.
+
+NpcPlugin's editor can also set custom skins: install skin PNGs under
+`server/plugins/NpcPlugin/skins/`, then select their server-relative paths in
+the NPC editor.
+
+NpcPlugin references:
+[Modrinth project](https://modrinth.com/plugin/npc-plugin),
+[commands](https://github.com/Eisi05/NpcApi-Spigot/wiki/PLUGIN-Commands),
+[goals](https://github.com/Eisi05/NpcApi-Spigot/wiki/PLUGIN-Goals), and
+[skins](https://github.com/Eisi05/NpcApi-Spigot/wiki/PLUGIN-Skins).
+
+## Horror Ambience and Lucky Blocks
+The Paper backend includes two server-side plugins for Minecraft 1.21.5:
+[AmbientEvents](https://modrinth.com/plugin/ambientevents) adds randomized
+horror ambience, and [LuckBlocksPlus](https://modrinth.com/plugin/luckblocksplus)
+adds lucky blocks. No client modpack is installed.
+
+LuckBlocksPlus is configured to give players in the `world` a 1% chance to
+find a lucky block while mining stone, deepslate, and common stone variants.
+Operators can use `/lb give <player> [amount]` to give lucky blocks or
+`/lb editor` to adjust rewards and settings. The plugins load the next time
+the Paper server starts; restart the server to activate them.
+
+## Operator Command Feedback
+The world datapack disables `sendCommandFeedback` in the Overworld, Nether, and
+End. Successful command results such as `/summon` are still shown to the
+operator who ran the command, but are no longer broadcast to other operators.
+Run `/reload` or restart the Paper server to apply the setting. Server log
+entries are unchanged.
 
 ## 3. **Joining the Server**
 In the ports tab set port 25567 to public and copy its https address

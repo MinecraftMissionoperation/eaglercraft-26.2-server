@@ -1,0 +1,149 @@
+# ============================================================================
+#  LuckyBlocksPlus - English (en_US)
+# ============================================================================
+# All text supports MiniMessage formatting. Placeholders available depending
+# on context: {player} {reward} {amount} {chance} {cooldown} {prefix}
+# ----------------------------------------------------------------------------
+
+# --- General messages ---
+no-permission: "{prefix}<red>You do not have permission to do that.</red>"
+player-only: "{prefix}<red>This command can only be used by a player.</red>"
+unknown-command: "{prefix}<red>Unknown subcommand. Use <yellow>/lb help</yellow>.</red>"
+reload-success: "{prefix}<green>Configuration reloaded.</green>"
+config-reloaded-stats: "{prefix}<gray>Loaded <white>{amount}</white> rewards.</gray>"
+
+# --- Help ---
+help-header: "<gradient:#f9d423:#ff4e50><bold>LuckyBlocksPlus</bold></gradient> <dark_gray>- commands</dark_gray>"
+help-give: "<yellow>/lb give <player> [amount]</yellow> <gray>- give Lucky Blocks.</gray>"
+help-editor: "<yellow>/lb editor</yellow> <gray>- open the admin editor.</gray>"
+help-reload: "<yellow>/lb reload</yellow> <gray>- reload configuration.</gray>"
+help-list: "<yellow>/lb list</yellow> <gray>- list all rewards.</gray>"
+help-debug: "<yellow>/lb debug</yellow> <gray>- toggle debug info.</gray>"
+
+# --- Give command ---
+give-usage: "{prefix}<red>Usage: /lb give <player> [amount]</red>"
+give-invalid-amount: "{prefix}<red>'{amount}' is not a valid amount.</red>"
+give-target-not-found: "{prefix}<red>Player <yellow>{player}</yellow> was not found.</red>"
+give-success: "{prefix}<green>Gave <white>{amount}</white> Lucky Block(s) to <white>{player}</white>.</green>"
+give-received: "{prefix}<green>You received <white>{amount}</white> Lucky Block(s)!</green>"
+give-inventory-full: "{prefix}<yellow>Some Lucky Blocks were dropped (inventory full).</yellow>"
+
+# --- Lucky block events ---
+reward-on-cooldown: "{prefix}<red>That reward is on cooldown for <yellow>{cooldown}s</yellow>.</red>"
+reward-no-permission: "{prefix}<red>You lack permission for this reward.</red>"
+no-rewards-available: "{prefix}<red>No rewards are currently available.</red>"
+reward-hologram-text: "<gold>{player}</gold> <gray>won</gray> {reward}"
+block-placed: "{prefix}<gray>Lucky Block placed.</gray>"
+mining-spawn-found: "{prefix}<gold>A Lucky Block appeared! Break it for a reward.</gold>"
+
+# --- List command ---
+list-header: "<gold><bold>Rewards</bold></gold> <gray>({amount})</gray>"
+list-entry: "<gray>- </gray>{reward} <dark_gray>(weight: {chance}, enabled: {amount})</dark_gray>"
+list-empty: "{prefix}<yellow>No rewards configured yet.</yellow>"
+
+# --- Debug ---
+debug-enabled: "{prefix}<green>Debug mode enabled.</green>"
+debug-disabled: "{prefix}<yellow>Debug mode disabled.</yellow>"
+debug-info: "{prefix}<gray>Tracked blocks: <white>{amount}</white></gray>"
+
+# --- GUI: titles ---
+gui:
+  admin-title: "LuckyBlocksPlus"
+  reward-list-title: "Rewards"
+  reward-editor-title: "Edit: {reward}"
+  action-editor-title: "Actions: {reward}"
+  action-type-title: "Choose action type"
+
+  # --- GUI: buttons / items ---
+  button-rewards-name: "<green><bold>Rewards</bold></green>"
+  button-rewards-lore: "<gray>View, create and edit rewards.</gray>"
+  button-settings-name: "<aqua><bold>Settings</bold></aqua>"
+  button-settings-lore: "<gray>View plugin settings.</gray>"
+  button-reload-name: "<yellow><bold>Reload</bold></yellow>"
+  button-reload-lore: "<gray>Reload configuration from disk.</gray>"
+  button-stats-name: "<gold><bold>Statistics</bold></gold>"
+  button-stats-lore:
+    - "<gray>Total rewards: <white>{amount}</white></gray>"
+    - "<gray>Tracked blocks: <white>{chance}</white></gray>"
+
+  button-back-name: "<red>Back</red>"
+  button-next-page-name: "<green>Next page</green>"
+  button-prev-page-name: "<green>Previous page</green>"
+  button-create-reward-name: "<green><bold>Create reward</bold></green>"
+  button-create-reward-lore: "<gray>Click to create a new reward.</gray>"
+  button-search-name: "<aqua>Search</aqua>"
+  button-search-lore: "<gray>Click to search by name/id.</gray>"
+  button-search-clear-lore: "<gray>Current filter: <white>{reward}</white>. Shift-click to clear.</gray>"
+
+  reward-icon-lore:
+    - "<gray>ID: <white>{reward}</white></gray>"
+    - "<gray>Weight: <white>{chance}</white></gray>"
+    - "<gray>Enabled: <white>{amount}</white></gray>"
+    - ""
+    - "<yellow>Left-click</yellow> <gray>to edit.</gray>"
+    - "<red>Shift-right-click</red> <gray>to delete.</gray>"
+
+  # Reward editor buttons
+  edit-name-name: "<green>Display name</green>"
+  edit-name-lore: "<gray>Current: {reward}</gray>"
+  edit-weight-name: "<green>Weight</green>"
+  edit-weight-lore: "<gray>Current: <white>{chance}</white></gray>"
+  edit-enabled-name: "<green>Enabled</green>"
+  edit-enabled-lore: "<gray>Current: <white>{amount}</white>. Click to toggle.</gray>"
+  edit-preview-name: "<green>Preview item</green>"
+  edit-preview-lore: "<gray>Click with an item, or type a material name.</gray>"
+  edit-permission-name: "<green>Permission</green>"
+  edit-permission-lore: "<gray>Current: <white>{reward}</white></gray>"
+  edit-cooldown-name: "<green>Cooldown (seconds)</green>"
+  edit-cooldown-lore: "<gray>Current: <white>{cooldown}</white></gray>"
+  edit-actions-name: "<gold>Edit actions</gold>"
+  edit-actions-lore: "<gray>Actions: <white>{amount}</white></gray>"
+
+  # Action editor buttons
+  action-icon-lore:
+    - "<gray>{reward}</gray>"
+    - ""
+    - "<yellow>Left-click</yellow> <gray>to edit values.</gray>"
+    - "<green>Shift-left</green> <gray>move up. </gray><green>Shift-right</green> <gray>move down.</gray>"
+    - "<red>Drop key (Q)</red> <gray>to remove.</gray>"
+  add-action-name: "<green><bold>Add action</bold></green>"
+  add-action-lore: "<gray>Click to add a new action.</gray>"
+  action-field-edit-lore: "<gray>Click to edit <white>{reward}</white> (current: <white>{amount}</white>).</gray>"
+
+  button-mining-name: "<gold><bold>Mining spawn</bold></gold>"
+  button-mining-lore: "<gray>Configure natural Lucky Block spawning while mining.</gray>"
+  mining-title: "Mining spawn settings"
+  mining-enabled-name: "<green>Enabled</green>"
+  mining-enabled-lore: "<gray>Current: <white>{amount}</white>. Click to toggle.</gray>"
+  mining-notify-name: "<green>Notify player</green>"
+  mining-notify-lore: "<gray>Current: <white>{amount}</white>. Click to toggle.</gray>"
+  mining-chance-name: "<green>Chance</green>"
+  mining-chance-lore: "<gray>Current: <white>{chance}</white> (0.0 - 1.0). Click to edit.</gray>"
+  mining-miny-name: "<green>Min Y</green>"
+  mining-miny-lore: "<gray>Current: <white>{amount}</white>. Click to edit.</gray>"
+  mining-maxy-name: "<green>Max Y</green>"
+  mining-maxy-lore: "<gray>Current: <white>{amount}</white>. Click to edit.</gray>"
+  mining-worlds-name: "<green>Worlds</green>"
+  mining-worlds-lore: "<gray>Current: <white>{reward}</white>. Click to set (comma-separated, 'all').</gray>"
+  mining-triggers-name: "<green>Trigger blocks</green>"
+  mining-triggers-lore: "<gray>Current: <white>{reward}</white>. Click to set (comma-separated, 'any').</gray>"
+
+# --- Chat input prompts ---
+input:
+  prompt-name: "{prefix}<yellow>Type the new display name in chat. Type <white>cancel</white> to abort.</yellow>"
+  prompt-weight: "{prefix}<yellow>Type the new weight (number > 0). Type <white>cancel</white> to abort.</yellow>"
+  prompt-permission: "{prefix}<yellow>Type the permission node (or <white>none</white>). Type <white>cancel</white> to abort.</yellow>"
+  prompt-cooldown: "{prefix}<yellow>Type the cooldown in seconds. Type <white>cancel</white> to abort.</yellow>"
+  prompt-preview: "{prefix}<yellow>Type a material name for the preview. Type <white>cancel</white> to abort.</yellow>"
+  prompt-reward-id: "{prefix}<yellow>Type an id for the new reward. Type <white>cancel</white> to abort.</yellow>"
+  prompt-search: "{prefix}<yellow>Type a search term. Type <white>clear</white> to reset or <white>cancel</white> to abort.</yellow>"
+  prompt-action-field: "{prefix}<yellow>Type a new value for <white>{reward}</white>. Type <white>cancel</white> to abort.</yellow>"
+  cancelled: "{prefix}<yellow>Cancelled.</yellow>"
+  invalid-number: "{prefix}<red>That is not a valid number.</red>"
+  invalid-material: "{prefix}<red>That is not a valid material.</red>"
+  id-taken: "{prefix}<red>A reward with that id already exists.</red>"
+  saved: "{prefix}<green>Saved.</green>"
+  prompt-mining-chance: "{prefix}<yellow>Type the chance (0.0 - 1.0). Type <white>cancel</white> to abort.</yellow>"
+  prompt-mining-y: "{prefix}<yellow>Type the Y value. Type <white>cancel</white> to abort.</yellow>"
+  prompt-mining-worlds: "{prefix}<yellow>Type worlds comma-separated, or <white>all</white>. Type <white>cancel</white> to abort.</yellow>"
+  prompt-mining-triggers: "{prefix}<yellow>Type block names comma-separated, or <white>any</white>. Type <white>cancel</white> to abort.</yellow>"

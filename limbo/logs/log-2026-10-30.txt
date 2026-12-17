@@ -43,3 +43,15 @@ io.netty.channel.unix.Errors$NativeIoException: recvAddress(..) failed with erro
 15:05:07.448 INFO  Limbo -- Player Marcel2 disconnected
 15:05:10.382 INFO  Limbo -- Player Marcel2 connected (/127.0.0.1:56430) [V26_2]
 15:05:14.483 INFO  Limbo -- Player Marcel2 disconnected
+18:27:51.662 INFO  Limbo -- Starting server...
+18:27:53.129 INFO  Limbo -- Server started on localhost/127.0.0.1:25566
+18:30:12.167 INFO  Limbo -- Player Marcel2 connected (/127.0.0.1:41200) [V26_2]
+18:30:19.961 INFO  Limbo -- Player Aimee_Ferguson connected (/127.0.0.1:52244) [V26_2]
+18:30:20.717 INFO  Limbo -- Player Marcel2 disconnected
+18:30:34.759 INFO  Limbo -- Player Aimee_Ferguson disconnected
+18:38:07.178 INFO  Limbo -- Player Marcel2 connected (/127.0.0.1:59076) [V26_2]
+18:38:10.713 INFO  Limbo -- Player Marcel2 disconnected
+18:55:09.018 INFO  Limbo -- Player Marcel2 connected (/127.0.0.1:57338) [V26_2]
+18:55:12.590 INFO  Limbo -- Player Marcel2 disconnected
+18:57:13.711 INFO  Limbo -- Player Marcel2 connected (/127.0.0.1:34366) [V26_2]
+18:57:17.734 INFO  Limbo -- Player Marcel2 disconnected

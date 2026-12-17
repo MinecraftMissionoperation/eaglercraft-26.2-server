@@ -25,6 +25,17 @@ PID_FILE = RUNTIME_DIR / "supervisor.pid"
 STOP_FILE = RUNTIME_DIR / "stop.request"
 LOG_FILE = RUNTIME_DIR / "supervisor.log"
 stop_requested = False
+# Without -Xmx the JVM takes 1/4 of RAM; G1 tuning follows Aikar's flags (subset valid on Java 21-25).
+PAPER_MEMORY = os.environ.get("PAPER_MEMORY", "4G")
+PAPER_JVM_FLAGS = [
+    f"-Xms{PAPER_MEMORY}", f"-Xmx{PAPER_MEMORY}",
+    "-XX:+UseG1GC", "-XX:+ParallelRefProcEnabled", "-XX:MaxGCPauseMillis=200",
+    "-XX:+UnlockExperimentalVMOptions", "-XX:+DisableExplicitGC",
+    "-XX:G1NewSizePercent=30", "-XX:G1MaxNewSizePercent=40",
+    "-XX:G1HeapRegionSize=8M", "-XX:G1ReservePercent=20",
+    "-XX:InitiatingHeapOccupancyPercent=15", "-XX:G1MixedGCLiveThresholdPercent=90",
+    "-XX:SurvivorRatio=32", "-XX:MaxTenuringThreshold=1", "-XX:+PerfDisableSharedMem",
+]
 
 
 def stop_requested_now():
@@ -123,8 +134,9 @@ def run_servers(java):
                 break
 
             print(f"Starting {name}...", flush=True)
+            flags = PAPER_JVM_FLAGS if name == "server" else []
             process = subprocess.Popen(
-                [java, "-jar", "server.jar"],
+                [java, *flags, "-jar", "server.jar"],
                 cwd=ROOT / name,
             )
             processes.append((name, process))

@@ -11,9 +11,11 @@ import sys
 import time
 from pathlib import Path
 
+import fetch_content
+
 
 ROOT = Path(__file__).resolve().parent
-SERVERS = ("limbo", "velocity", "server")
+SERVERS = ("limbo", "velocity", "server", "modded")
 START_DELAY_SECONDS = 1
 INITIAL_RESTART_DELAY_SECONDS = 5
 MAX_RESTART_DELAY_SECONDS = 60
@@ -25,17 +27,53 @@ PID_FILE = RUNTIME_DIR / "supervisor.pid"
 STOP_FILE = RUNTIME_DIR / "stop.request"
 LOG_FILE = RUNTIME_DIR / "supervisor.log"
 stop_requested = False
-# Without -Xmx the JVM takes 1/4 of RAM; G1 tuning follows Aikar's flags (subset valid on Java 21-25).
-PAPER_MEMORY = os.environ.get("PAPER_MEMORY", "4G")
-PAPER_JVM_FLAGS = [
-    f"-Xms{PAPER_MEMORY}", f"-Xmx{PAPER_MEMORY}",
+# Paper's recommended G1 flags for 26.2 (valid on Java 21-25); without -Xmx the JVM takes 1/4 of RAM.
+G1_FLAGS = [
     "-XX:+UseG1GC", "-XX:+ParallelRefProcEnabled", "-XX:MaxGCPauseMillis=200",
     "-XX:+UnlockExperimentalVMOptions", "-XX:+DisableExplicitGC",
-    "-XX:G1NewSizePercent=30", "-XX:G1MaxNewSizePercent=40",
-    "-XX:G1HeapRegionSize=8M", "-XX:G1ReservePercent=20",
+    "-XX:G1NewSizePercent=30", "-XX:G1MaxNewSizePercent=40", "-XX:G1HeapRegionSize=8M",
+    "-XX:G1ReservePercent=20", "-XX:G1HeapWastePercent=5", "-XX:G1MixedGCCountTarget=4",
     "-XX:InitiatingHeapOccupancyPercent=15", "-XX:G1MixedGCLiveThresholdPercent=90",
-    "-XX:SurvivorRatio=32", "-XX:MaxTenuringThreshold=1", "-XX:+PerfDisableSharedMem",
+    "-XX:G1RSetUpdatingPauseTimePercent=5", "-XX:SurvivorRatio=32",
+    "-XX:MaxTenuringThreshold=1", "-XX:+PerfDisableSharedMem",
 ]
+PAPER_BACKENDS = ("server", "modded")
+RESERVED_MB = 2048  # OS + Velocity (512M) + limbo (256M) + headroom
+
+
+def total_memory_mb():
+    """Host RAM, or the container limit when that is smaller; None if unknown."""
+    limits = []
+    try:
+        for line in Path("/proc/meminfo").read_text().splitlines():
+            if line.startswith("MemTotal:"):
+                limits.append(int(line.split()[1]) // 1024)
+    except OSError:
+        pass
+    try:
+        value = Path("/sys/fs/cgroup/memory.max").read_text().strip()
+        if value.isdigit():
+            limits.append(int(value) // (1024 * 1024))
+    except OSError:
+        pass
+    return min(limits) if limits else None
+
+
+def paper_memory():
+    if os.environ.get("PAPER_MEMORY"):
+        return os.environ["PAPER_MEMORY"]
+    total = total_memory_mb()
+    if total is None:
+        return "2G"
+    share = (total - RESERVED_MB) // len(PAPER_BACKENDS)
+    return f"{max(1024, min(share, 8192))}M"
+
+
+def jvm_flags(name):
+    if name in PAPER_BACKENDS:
+        memory = paper_memory()
+        return [f"-Xms{memory}", f"-Xmx{memory}", *G1_FLAGS]
+    return {"velocity": ["-Xmx512M"], "limbo": ["-Xmx256M"]}.get(name, [])
 
 
 def stop_requested_now():
@@ -134,9 +172,8 @@ def run_servers(java):
                 break
 
             print(f"Starting {name}...", flush=True)
-            flags = PAPER_JVM_FLAGS if name == "server" else []
             process = subprocess.Popen(
-                [java, *flags, "-jar", "server.jar"],
+                [java, *jvm_flags(name), "-jar", "server.jar"],
                 cwd=ROOT / name,
             )
             processes.append((name, process))
@@ -335,6 +372,9 @@ def run_background_supervisor():
             print("Error: Java was not found on PATH.", file=sys.stderr)
             return 1
 
+        if not fetch_content.ensure():
+            return 1
+
         for name in SERVERS:
             jar = ROOT / name / "server.jar"
             if not jar.is_file():
@@ -380,6 +420,9 @@ def main():
     java = shutil.which("java")
     if java is None:
         print("Error: Java was not found on PATH.", file=sys.stderr)
+        return 1
+
+    if not fetch_content.ensure():
         return 1
 
     for name in SERVERS:

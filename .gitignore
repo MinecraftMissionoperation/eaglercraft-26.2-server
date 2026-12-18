@@ -17,3 +17,6 @@ modded/plugins/.paper-remapped/
 modded/plugins/bStats/
 survival-plus/.gradle/
 survival-plus/build/
+# JVM crash dumps
+hs_err_pid*.log
+core.[0-9]*

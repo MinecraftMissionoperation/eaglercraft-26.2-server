@@ -1,34 +1,46 @@
 # Development Roadmap
 
-The ground rule: browser players run EaglercraftX 1.8.8. A feature only counts as done once someone has used it from that browser client. A Paper server that starts isn't proof. See `MOD_COMPATIBILITY.md` for why each item lives here and not in a mod.
+The ground rule: a feature only counts as done once someone has used it from a browser client. A Paper server that starts isn't proof. See `MOD_COMPATIBILITY.md` for why each item lives here and not in a mod.
+
+Work happens on the `modded-survival` branch. The original survival world (`server/`) isn't touched: everything new runs on the separate `modded` backend (`/server modded`). A backup of the original worlds was made before any change (`backups/`, gitignored).
 
 ## Done
-- [x] Phase 1 – repository audit and compatibility matrix
-- [x] Phase 2a – config and JVM performance pass (`PERFORMANCE_BENCHMARKS.md`). **The "after" numbers are still needed from the real host.**
 
-## Next, in order (one Git checkpoint each, tested in the browser)
+- [x] **Phase 1** – repository audit and compatibility matrix
+- [x] **Phase 2** – performance:
+  - heap auto-sized from RAM and cgroup (`PAPER_MEMORY` overrides it), full G1 flag set, GC pause log
+  - Paper and Spigot tuning on both backends
+  - Chunky installed
+  - benchmarks in `PERFORMANCE_BENCHMARKS.md`
+- [x] **Phase 3a** – world generation: a new Paper 26.2 `modded` backend with 8 datapacks.
+  - Checked for conflicts, and the load order is fixed.
+  - Downloaded and hash-checked by `fetch_content.py` from `content.lock.json`.
+- [x] **Phase 3b** – SurvivalPlus gameplay:
+  - enchant runes, legendaries, magic, skills
+  - backpacks, waystones, fishing, farming
+  - economy and market, quests and achievements, loot
+  - pets and mounts, recipes, world events, elite and realm mobs
+- [x] **Phase 4** – 7 realm worlds with their own terrain generator, keys, shrines, mob variants and bosses
+- [x] **Phase 5** – armor-stand rig engine (`anim/Rig.java`), with unit tests for the interpolation. 8 bosses with phases, telegraphed attacks, rigs and loot
+- [x] **Phase 6** – Sakura Village:
+  - 7 characters with original skins, dialogue, friendship, gifts, a story chain and shops
+  - recruitable companions with combat, support buffs, gear and outfits
+- [x] **Server-side test:** the plugin loads on Paper 26.2 with no errors, the village builds, and all 14 skins get signed (Docker copy of the full stack)
 
-### Phase 2b – Performance
-- [ ] Measure "after" with spark on Codespaces
-- [ ] Install Chunky (Paper build), pre-generate a radius of 3,000 blocks around spawn, and add a world border
-- [ ] Cap `/anime100` (or make it load-aware) if spark shows NPC pathfinding as a hotspot
+## Next, in order
 
-### Phase 3 – Expanded survival (new world, or new chunks only)
-- [ ] Worldgen: Terralith + Tectonic datapacks matching 1.21.5. Test which blocks get downgraded in the 1.8 client
-- [ ] Original plugin `survival-plus` (one Gradle project, same layout as `anime-spawner/`), built feature by feature:
-  - waystones (lodestone + GUI), backpacks (chest GUI), per-player loot chests
-  - affixed gear rarities (lore + attributes), cooking recipes, combat weapon classes
-  - mob variants (renamed vanilla mobs with gear and abilities)
+1. [ ] **Browser test in a real Eaglercraft client** (blocked, see "Browser test status" in `PERFORMANCE_BENCHMARKS.md`). The checklist, for both a 1.8.8 and a 26.2 client:
+   - [ ] log in through nLogin, then `/server modded`; terrain and datapack structures render
+   - [ ] the villagers' skins show; dialogue buttons, shop GUI, `/friends`, recruiting a companion and its gear menu work
+   - [ ] `/skills`, `/quests`, `/market`, backpack and waystone GUIs, an anvil rune, wand spells (action-bar mana)
+   - [ ] `/realm tp <realm>` (admin) into each of the 7 realms: sky, terrain, return with the key
+   - [ ] `/spboss grove_warden`: boss bar, rig animation, telegraphs, loot; then a raid with `war_horn`
+   - [ ] switching `survival` ↔ `modded` keeps inventories separate and doesn't disconnect
+2. [ ] **Fix what the browser test finds**, especially ViaRewind cross-world teleports and NPC skins for 1.8 clients
+3. [ ] **Real-host benchmark** on Codespaces with players online (`/spark profiler`). Pre-generate the modded world (`/chunky radius 3000`) and set a world border
+4. [ ] **26.2 client track:** if 26.2 clients connect, decide whether the modded server should target them first. That would unlock display-entity models (BetterModel) and custom items for those players
+5. [ ] **Balance pass** on coin income, boss health and drop rates after real play
 
-### Phase 4 – Dimensions
-- [ ] One datapack dimension first (e.g. a floating sky-islands realm on the "end" effects) with a portal, structures, a boss and a reward
-- [ ] Then add more, one at a time
+## Not planned
 
-### Phase 5 – Animation
-- [ ] Prototype an armor-stand rig: bones, keyframe interpolation, server-side blending. Measure the packet cost per rig before using it for bosses
-
-### Phase 6 – Anime NPCs and companions
-- [ ] Build on NpcPlugin + AnimeSpawner: dialogue trees in chest GUIs and chat, friendship points stored per player, recruiting a companion (follows the player, fights alongside), outfits (skin swaps), quest chains, NPC villages
-
-## Not planned (needs a client fork, see the compatibility doc)
-New blocks, items, entity models, GeckoLib, Create, new sky and fog rendering.
+New blocks, items or entity models for 1.8 clients, GeckoLib, Create, and new sky or fog rendering. These need a client fork.

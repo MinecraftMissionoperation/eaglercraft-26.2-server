@@ -36,6 +36,9 @@ G1_FLAGS = [
     "-XX:InitiatingHeapOccupancyPercent=15", "-XX:G1MixedGCLiveThresholdPercent=90",
     "-XX:G1RSetUpdatingPauseTimePercent=5", "-XX:SurvivorRatio=32",
     "-XX:MaxTenuringThreshold=1", "-XX:+PerfDisableSharedMem",
+    # GC pause log (logs/gc.log, 5 x 5 MB rotation): the only way to read pause times,
+    # since PerfDisableSharedMem blocks jstat and attaching jcmd crashed a live JVM in testing.
+    "-Xlog:gc:file=logs/gc.log:uptime:filecount=5,filesize=5M",
 ]
 PAPER_BACKENDS = ("server", "modded")
 RESERVED_MB = 2048  # OS + Velocity (512M) + limbo (256M) + headroom
@@ -290,7 +293,8 @@ def claim_supervisor(pid):
     RUNTIME_DIR.mkdir(exist_ok=True)
     if PID_FILE.exists():
         existing_pid = read_supervisor_pid()
-        if existing_pid is not None and is_supervisor_running(existing_pid):
+        # Our own PID in the file is a leftover from before a container restart (PIDs get reused).
+        if existing_pid is not None and existing_pid != pid and is_supervisor_running(existing_pid):
             print(f"Server supervisor is already running (PID {existing_pid}).")
             return False
         if existing_pid is None:

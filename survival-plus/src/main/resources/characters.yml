@@ -1,0 +1,306 @@
+# Sakura Village characters. Edit freely; reload by restarting the server.
+# Items: "sp:<id>" is a SurvivalPlus item, anything else is a vanilla material name.
+# Quest types: have (item in inventory), kill (hostile mobs or an entity type), boss (defeated ever),
+#              realm (visited), skill (level), friendship (with another character).
+# Dialogue options: goto <node>, or action quest | shop | recruit | outfit | guide | close.
+#                   "min" hides an option or node until friendship reaches that value.
+
+hana:
+  name: Hana
+  title: Village Guide
+  color: "&d"
+  outfits: [hana.png, hana_festival.png]
+  home: -1
+  recruitable: false
+  likes: [POPPY, DANDELION, CORNFLOWER, CAKE, COOKIE]
+  loves: [sp:golden_pie, DIAMOND]
+  shop: []
+  quests:
+    - {id: logs, type: have, target: OAK_LOG, amount: 16, take: true,
+       text: "Our village needs timber for the new lanterns. Could you bring 16 oak logs?",
+       done: "Wonderful! Here, a backpack, so you can carry more on your travels.",
+       reward: {coins: 50, friendship: 60, items: ["sp:backpack"]}}
+    - {id: waystone, type: have, target: "sp:waystone", amount: 1, take: false,
+       text: "Travellers here use waystones to find their way home. Craft one and show me!",
+       done: "Now you can always come back to us. Place it somewhere special.",
+       reward: {coins: 150, friendship: 60}}
+    - {id: training, type: skill, target: COMBAT, amount: 5,
+       text: "The realms are dangerous. Please train until your Combat skill reaches level 5.",
+       done: "You've grown so strong! Take this rune; Rin can tell you about anvils.",
+       reward: {coins: 120, friendship: 60, items: ["sp:rune_lifesteal_1"]}}
+    - {id: forest, type: realm, target: enchanted_forest, amount: 1,
+       text: "Long ago seven guardians sealed their realms. Craft the Verdant Key and visit the Enchanted Forest.",
+       done: "You've seen it! The flowers there glow at night, just like the old stories.",
+       reward: {coins: 200, friendship: 80}}
+    - {id: warden, type: boss, target: grove_warden, amount: 1,
+       text: "The Grove Warden has gone wild. Make a sigil from essence shards and calm it, please.",
+       done: "The forest is at peace again. Its essence will open the Frozen Wilds.",
+       reward: {coins: 400, friendship: 100}}
+    - {id: monarch, type: boss, target: frost_monarch, amount: 1,
+       text: "Next is the Frost Monarch in the Frozen Wilds. Wrap up warm!",
+       done: "You're shivering! Mika will make you a hearty stew.",
+       reward: {coins: 450, friendship: 100, items: ["sp:hearty_stew", "sp:hearty_stew"]}}
+    - {id: pharaoh, type: boss, target: sand_pharaoh, amount: 1,
+       text: "The Sand Pharaoh guards the Desert Ruins. Watch out for his curses.",
+       done: "Three guardians at peace! The village is so proud of you.",
+       reward: {coins: 500, friendship: 100}}
+    - {id: seraph, type: boss, target: tempest_seraph, amount: 1,
+       text: "High above the clouds, the Tempest Seraph rides the storms of the Skylands.",
+       done: "You touched the sky! Yuki says the storms have calmed.",
+       reward: {coins: 550, friendship: 100}}
+    - {id: titan, type: boss, target: inferno_titan, amount: 1,
+       text: "The Inferno Titan stirs in the Volcanic Wastes. Take fire protection!",
+       done: "You came back without a single burn. Amazing!",
+       reward: {coins: 600, friendship: 100}}
+    - {id: king, type: boss, target: deep_king, amount: 1,
+       text: "Beneath the world lies a forgotten kingdom, and its king still sits on the throne.",
+       done: "The Deep King rests at last. Only one guardian remains...",
+       reward: {coins: 700, friendship: 120}}
+    - {id: sovereign, type: boss, target: void_sovereign, amount: 1,
+       text: "The Void Sovereign corrupted the last realm. You're the only one who can face it.",
+       done: "You did it... all seven realms are free. Thank you, hero of Sakura Village!",
+       reward: {coins: 5000, friendship: 200, achievement: SAVIOR}}
+  dialogue:
+    start:
+      text: "Welcome to Sakura Village, {player}! I'm Hana. Is there anything I can do for you?"
+      options:
+        - {text: "Tell me about this place.", goto: village}
+        - {text: "Do you need any help?", action: quest}
+        - {text: "How do I get stronger?", action: guide}
+        - {text: "You seem happy today.", goto: personal, min: 250}
+        - {text: "See you later!", action: close}
+    village:
+      text: "We grow cherry trees and help travellers. Rin forges, Yuki studies magic, Mika cooks, Sora explores, Akari trains, and Kaito fishes by the river."
+      options:
+        - {text: "What are the realms?", goto: realms}
+        - {text: "Back", goto: start}
+    realms:
+      text: "Seven realms lie beyond this world, each sealed by a guardian. Their keys need essence from the realm before. Start with the Verdant Key!"
+      options:
+        - {text: "Back", goto: start}
+    personal:
+      text: "Every spring I make flower crowns for the whole village. Maybe next year you'll help me?"
+      options:
+        - {text: "I'd love to.", goto: start}
+
+rin:
+  name: Rin
+  title: Blacksmith
+  color: "&6"
+  outfits: [rin.png, rin_festival.png]
+  home: 0
+  recruitable: false
+  likes: [IRON_INGOT, COAL, GOLD_INGOT]
+  loves: [DIAMOND, sp:essence_shard]
+  shop:
+    - {item: IRON_SWORD, price: 60}
+    - {item: IRON_PICKAXE, price: 70}
+    - {item: IRON_CHESTPLATE, price: 120}
+    - {item: "sp:backpack", price: 250}
+    - {item: "sp:waystone", price: 600}
+    - {item: "sp:rune_lifesteal_1", price: 400}
+  quests:
+    - {id: iron, type: have, target: IRON_INGOT, amount: 20, take: true,
+       text: "My forge is hungry. Bring me 20 iron ingots and I'll teach you a trick.",
+       done: "Here's the trick: put a rune and your gear in an anvil. Try this one.",
+       reward: {coins: 120, friendship: 80, items: ["sp:rune_thunderstrike_1"]}}
+    - {id: slayer, type: kill, target: ANY_HOSTILE, amount: 30,
+       text: "Test the steel. Defeat 30 monsters and come back.",
+       done: "Not a single notch on the blade! You're a natural.",
+       reward: {coins: 200, friendship: 80}}
+    - {id: shards, type: have, target: "sp:essence_shard", amount: 3, take: true,
+       text: "Elite monsters drop essence shards. Bring three and I'll forge a sigil.",
+       done: "A Grove Warden sigil. Use it in the Enchanted Forest!",
+       reward: {coins: 100, friendship: 100, items: ["sp:sigil_grove_warden"]}}
+  dialogue:
+    start:
+      text: "Hm? Oh, a customer! Rin's forge is the best in town. Mind the sparks."
+      options:
+        - {text: "Show me your wares.", action: shop}
+        - {text: "Any work for me?", action: quest}
+        - {text: "What makes a good blade?", goto: craft, min: 100}
+        - {text: "Bye, Rin.", action: close}
+    craft:
+      text: "Patience and a good anvil. Runes bind to gear at the anvil; two runes of the same level make a stronger one."
+      options:
+        - {text: "Thanks for the tip!", goto: start}
+
+yuki:
+  name: Yuki
+  title: Apprentice Mage
+  color: "&b"
+  outfits: [yuki.png, yuki_festival.png]
+  home: 1
+  recruitable: true
+  likes: [LAPIS_LAZULI, BOOK, ENDER_PEARL]
+  loves: [sp:essence_shard, ENCHANTED_BOOK]
+  shop:
+    - {item: "sp:arcane_wand", price: 500}
+    - {item: "sp:rune_wisdom_1", price: 350}
+    - {item: EXPERIENCE_BOTTLE, amount: 4, price: 80}
+    - {item: ENDER_PEARL, price: 40}
+  quests:
+    - {id: magic, type: skill, target: MAGIC, amount: 3,
+       text: "Magic grows with practice. Cast spells until your Magic skill reaches level 3!",
+       done: "You can heal now! Magic is about helping people, you know.",
+       reward: {coins: 150, friendship: 80}}
+    - {id: pearls, type: have, target: ENDER_PEARL, amount: 8, take: true,
+       text: "I'm researching Blink. Could you bring 8 ender pearls?",
+       done: "Perfect! Here's a rune of wisdom for your helmet.",
+       reward: {coins: 120, friendship: 80, items: ["sp:rune_wisdom_1"]}}
+    - {id: seraph, type: boss, target: tempest_seraph, amount: 1,
+       text: "The Tempest Seraph's storms scramble my spells. Can you stop it?",
+       done: "The sky is quiet again. I'll name my next spell after you!",
+       reward: {coins: 400, friendship: 120}}
+  dialogue:
+    start:
+      text: "Ah! Sorry, I was reading. I'm Yuki. Do you like magic too?"
+      options:
+        - {text: "Can I buy a wand?", action: shop}
+        - {text: "Need an assistant?", action: quest}
+        - {text: "Want to adventure together?", action: recruit, min: 500}
+        - {text: "Try on your festival outfit?", action: outfit, min: 250}
+        - {text: "Good luck with your studies!", action: close}
+
+mika:
+  name: Mika
+  title: Village Cook
+  color: "&a"
+  outfits: [mika.png, mika_festival.png]
+  home: 2
+  recruitable: false
+  likes: [WHEAT, CARROT, POTATO, APPLE, SUGAR]
+  loves: [sp:golden_koi, sp:starfruit]
+  shop:
+    - {item: BREAD, amount: 8, price: 30}
+    - {item: WHEAT_SEEDS, amount: 16, price: 10}
+    - {item: "sp:hearty_stew", price: 40}
+    - {item: "sp:miners_ration", price: 40}
+    - {item: "sp:golden_pie", price: 90}
+  quests:
+    - {id: wheat, type: have, target: WHEAT, amount: 32, take: true,
+       text: "The festival is soon and I'm out of flour! Could you bring 32 wheat?",
+       done: "Thank you! Have some stew, fresh from the pot.",
+       reward: {coins: 80, friendship: 80, items: ["sp:hearty_stew", "sp:hearty_stew", "sp:hearty_stew"]}}
+    - {id: koi, type: have, target: "sp:golden_koi", amount: 1, take: true,
+       text: "There's a legend about a golden koi... Kaito says it's real. Can you catch one?",
+       done: "It's beautiful! I'll put it in the village pond. Here, golden pies!",
+       reward: {coins: 150, friendship: 120, items: ["sp:golden_pie", "sp:golden_pie"]}}
+  dialogue:
+    start:
+      text: "Welcome, welcome! Something smells good, right? That's my stew!"
+      options:
+        - {text: "I'm hungry. What's on the menu?", action: shop}
+        - {text: "Can I help in the kitchen?", action: quest}
+        - {text: "What's your favourite recipe?", goto: recipe, min: 100}
+        - {text: "Thanks, Mika!", action: close}
+    recipe:
+      text: "Golden pie! Pumpkin pie and a golden carrot. It makes you feel like you could take on anything."
+      options:
+        - {text: "I'll try it!", goto: start}
+
+sora:
+  name: Sora
+  title: Explorer
+  color: "&e"
+  outfits: [sora.png, sora_festival.png]
+  home: 3
+  recruitable: true
+  likes: [MAP, COMPASS, FEATHER]
+  loves: [sp:treasure_crate, EMERALD]
+  shop:
+    - {item: MAP, price: 20}
+    - {item: COMPASS, price: 30}
+    - {item: "sp:mount_whistle", price: 400}
+    - {item: "sp:large_backpack", price: 900}
+    - {item: "sp:pet_charm_kitten", price: 600}
+  quests:
+    - {id: desert, type: realm, target: desert_ruins, amount: 1,
+       text: "I've drawn maps of every realm except the Desert Ruins. Will you go and tell me what you see?",
+       done: "Pyramids AND pillars? I need to update my map right away!",
+       reward: {coins: 250, friendship: 100}}
+    - {id: crate, type: have, target: "sp:treasure_crate", amount: 1, take: true,
+       text: "Fishermen sometimes pull up treasure crates. Bring me one and I'll trade you something great.",
+       done: "A deal's a deal: my spare large backpack!",
+       reward: {coins: 50, friendship: 100, items: ["sp:large_backpack"]}}
+  dialogue:
+    start:
+      text: "Yo! Sora, explorer extraordinaire. Every horizon is a promise!"
+      options:
+        - {text: "What gear do you have?", action: shop}
+        - {text: "Got an expedition for me?", action: quest}
+        - {text: "Let's explore together!", action: recruit, min: 500}
+        - {text: "Show me your festival outfit!", action: outfit, min: 250}
+        - {text: "Safe travels!", action: close}
+
+akari:
+  name: Akari
+  title: Swordswoman
+  color: "&c"
+  outfits: [akari.png, akari_festival.png]
+  home: 4
+  recruitable: true
+  likes: [IRON_SWORD, BONE, COOKED_BEEF]
+  loves: [DIAMOND_SWORD, sp:essence_shard]
+  shop:
+    - {item: DIAMOND_SWORD, price: 450}
+    - {item: BOW, price: 80}
+    - {item: ARROW, amount: 32, price: 30}
+    - {item: "sp:essence_shard", price: 120}
+    - {item: "sp:war_horn", price: 1500}
+  quests:
+    - {id: hunt, type: kill, target: ANY_HOSTILE, amount: 50,
+       text: "Want to train with me? Defeat 50 monsters. No slacking!",
+       done: "Not bad at all. You might even keep up with me.",
+       reward: {coins: 250, friendship: 120}}
+    - {id: grakk, type: boss, target: warlord_grakk, amount: 1,
+       text: "Warlord Grakk's raiders burned my old dojo. Blow a War Horn and defeat him.",
+       done: "...Thank you. My teacher can rest easy now. I'll fight by your side any time.",
+       reward: {coins: 600, friendship: 200, items: ["sp:rune_lifesteal_2"]}}
+  dialogue:
+    start:
+      text: "Hah! You've got a warrior's eyes. I'm Akari. Want to spar?"
+      options:
+        - {text: "Show me your weapons.", action: shop}
+        - {text: "Train me!", action: quest}
+        - {text: "Fight alongside me!", action: recruit, min: 500}
+        - {text: "Why do you train so hard?", goto: past, min: 250}
+        - {text: "Wear your festival outfit?", action: outfit, min: 250}
+        - {text: "Later, Akari.", action: close}
+    past:
+      text: "I want to protect this village the way my teacher protected me. That's all."
+      options:
+        - {text: "We'll protect it together.", goto: start}
+
+kaito:
+  name: Kaito
+  title: River Ranger
+  color: "&3"
+  outfits: [kaito.png, kaito_festival.png]
+  home: 5
+  recruitable: true
+  likes: [COD, SALMON, STRING]
+  loves: [sp:moonscale_bass, sp:golden_koi]
+  shop:
+    - {item: FISHING_ROD, price: 40}
+    - {item: BOW, price: 80}
+    - {item: "sp:pet_charm_pup", price: 600}
+    - {item: "sp:fishermans_platter", price: 45}
+  quests:
+    - {id: fish, type: have, target: COD, amount: 10, take: true,
+       text: "The river's been generous. Catch 10 cod and we'll share a meal.",
+       done: "Nicely done! Here's a whistle; my horses love the open road.",
+       reward: {coins: 100, friendship: 100, items: ["sp:mount_whistle"]}}
+    - {id: bass, type: have, target: "sp:moonscale_bass", amount: 1, take: true,
+       text: "Moonscale bass only bite at night. Catch one for me?",
+       done: "What a beauty. You're a real angler now.",
+       reward: {coins: 180, friendship: 120}}
+  dialogue:
+    start:
+      text: "Shh... the fish are listening. I'm Kaito. Need something?"
+      options:
+        - {text: "Fishing supplies?", action: shop}
+        - {text: "Any requests?", action: quest}
+        - {text: "Want to come along?", action: recruit, min: 500}
+        - {text: "Try on your festival outfit?", action: outfit, min: 250}
+        - {text: "I'll let you fish.", action: close}

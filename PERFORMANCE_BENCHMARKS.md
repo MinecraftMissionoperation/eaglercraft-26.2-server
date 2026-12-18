@@ -82,3 +82,11 @@ The full stack (Velocity + EaglerXServer + nLogin + limbo + both backends) runs 
 - A local TLS forwarder (`localhost:443` → `25567`) was confirmed working: EaglerXServer answers `101 Switching Protocols` through it. But the browser won't trust a self-signed certificate unless the person approves it in the browser.
 - The EaglerX proxy logged no connection attempts, so nothing past the WebSocket was tested in the browser yet.
 - On Codespaces this doesn't come up, because the forwarded port already has a valid HTTPS certificate (`wss://<codespace>-25567.app.github.dev`). That's the recommended place for the browser test.
+
+### Browser test results (2026-12-18, Eaglercraft 26.2 0.4-dev client, local wss)
+
+- OK: connected over `wss://` through Velocity and EaglerXServer, registered with nLogin, and played on `survival` (1.21.5).
+- OK: `/server modded` works. Terralith/Terratonic terrain renders, the SurvivalPlus "First Steps" achievement fires, `/village` teleports, and the village blocks render.
+- Fixed: nLogin showed a "proxy setup error" to every player because `check-ack-message` was on while the auth server is NanoLimbo. It's now `false` in `velocity/plugins/nlogin/proxy/config.yml`.
+- Problem: **villager skins show as vanilla default skins on 26.x clients.** The client asks EaglerXServer for textures by UUID, and EaglerXServer 1.1.1 only answers for players connected to the proxy (or through a supervisor). The signed textures themselves are valid (checked against Mojang's keys). Fixing this needs a client change: use the profile's texture URL, which the browser can download from textures.minecraft.net. It can't be fixed in SurvivalPlus. Untested on 1.8 clients.
+- Not yet tested in the browser: dialogue, shop and companion GUIs, skills/quests/market GUIs, realms, bosses.

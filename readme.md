@@ -23,6 +23,33 @@ the source worlds and configuration into `.production/`. Paper may pause for
 it contains the live world and account data. The source worlds remain in place.
 Connect through Velocity on port `25567`.
 
+### Recover terrain after an accidental block placement
+
+Stop the entire server first. Press `Ctrl+C` and wait for shutdown, or use
+`python3 startup.py --stop` for a background supervisor and wait for it to exit.
+For Docker, run `docker compose stop`. Do not start it during recovery.
+
+Preview a known **pre-incident** backup, then repeat the command with `--apply`.
+Replace the path below with your actual backup archive. A repository checkout
+can also be used as the source with `--source .` if the original `server/world`
+has not been changed. That older snapshot will discard subsequent terrain and
+entity changes in the selected dimension.
+
+```bash
+python3 tools/restore_terrain.py --source /path/to/pre-tnt-backup.tar.gz
+python3 tools/restore_terrain.py --source /path/to/pre-tnt-backup.tar.gz --apply
+```
+
+The default is the Overworld. Add `--dimension nether` or `--dimension end` to
+include those dimensions, or specify any dimension repeatedly. The tool saves a
+full runtime backup in `recovery-backups/` before changing terrain and retains
+the displaced terrain under `.production/.terrain-restore-*/previous/`. Allow
+enough disk space and time for the backup. Keep these files private because the
+runtime contains account data. Plugins, datapacks, custom realms, player records
+and balances remain in the live runtime. Player positions are retained, so check
+that players have safe footing after the rollback. Restart with the usual
+startup command once the restore succeeds.
+
 ### Startup troubleshooting
 
 The default Paper heap is capped at 4G and starts at up to 512M. On a small

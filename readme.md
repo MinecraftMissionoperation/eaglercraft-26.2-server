@@ -29,6 +29,34 @@ python3 startup.py --stop
 On Windows, use `py startup.py --background` and `py startup.py --stop`. For
 foreground operation, run `python3 startup.py`; press `Ctrl+C` to stop it.
 
+## Modded Survival server (Paper 26.2)
+A second backend in `modded/` runs **Paper 26.2** with new world generation
+(Terralith, Terratonic, Incendium, Nullscape, Structory, Dungeons and Taverns,
+Explorify, Towns and Towers) and the **SurvivalPlus** plugin from
+`survival-plus/`. That plugin adds skills, magic, runes, legendaries,
+backpacks, waystones, an economy, quests, pets, 7 realm worlds, bosses, and
+Sakura Village with villagers and companions. The original survival world is
+not touched. In game, type `/server modded` to go there and `/server survival`
+to come back.
+
+- `startup.py` downloads the server jar, plugins and datapacks on first start
+  (`fetch_content.py`, pinned and hash-checked in `content.lock.json`). Some
+  datapack licenses don't allow them to be committed.
+- Each Paper server's heap is sized from the machine's RAM automatically. Set
+  `PAPER_MEMORY=4G` (for example) to override it. GC pauses are logged to
+  `<server>/logs/gc.log`.
+- To rebuild the plugin: `cd survival-plus && gradle build` (Java 25), then copy
+  `build/libs/SurvivalPlus.jar` into `modded/plugins/`.
+- Player commands: `/skills /quests /achievements /bal /sell /market /realm
+  /village /friends /factions /companion`. Sora offers directions through
+  `/companion guide`. Admin: `/spboss <id>`, `/spevent <event>`,
+  `/realm tp <realm>`, `/village rebuild`.
+- Optional village scenes are stored in `plugins/SurvivalPlus/village-scenes.yml`.
+  NPC skins use the signed-profile integration in `proxy-npc-skins/README.md`.
+  Paper and Velocity need access to the shared NPC profile directory.
+- See `MOD_COMPATIBILITY.md`, `DEVELOPMENT_ROADMAP.md` and
+  `PERFORMANCE_BENCHMARKS.md` for what works on which client.
+
 ## Unsafe Enchantment Levels
 The Paper server includes an operator-only `/unsafeenchant` command for levels
 above Minecraft's normal limits. Hold the item in your main hand and run, for

@@ -1,0 +1,145 @@
+# Optional village scenes and quests. Existing characters.yml entries take precedence.
+# Set enabled to false to disable these additions. Restart after editing.
+# Scene nodes and quests use scene_ IDs to avoid collisions with existing content.
+enabled: true
+
+hana:
+  label: "Any news from the village?"
+  entry: scene_start
+  dialogue:
+    scene_start:
+      text: "The lantern keepers are planning our first festival since the roads reopened. Every traveller has a story to share."
+      options:
+        - {text: "How can I help?", action: scene_quest}
+        - {text: "Tell me about the keepers.", goto: scene_keepers}
+        - {text: "Back", goto: start}
+    scene_keepers:
+      text: "We keep a light in the window for anyone who needs a place to rest. Bring a little of that spirit on your travels."
+      options:
+        - {text: "I'll remember.", goto: scene_start}
+  quests:
+    - {id: scene_lanterns, type: have, target: GLOWSTONE_DUST, amount: 12, take: true,
+       text: "The lantern keepers need 12 glowstone dust for the festival. Can you bring some?",
+       done: "These will light the path for everyone. Thank you for remembering us.",
+       reward: {coins: 180, friendship: 60}}
+
+rin:
+  label: "How is the forge hall?"
+  entry: scene_start
+  dialogue:
+    scene_start:
+      text: "The forge hall keeps a record of every tool made here. One day I'd like a page with your name on it."
+      options:
+        - {text: "Any work at the forge?", action: scene_quest}
+        - {text: "What do you need for the hall?", goto: scene_hall}
+        - {text: "Back", goto: start}
+    scene_hall:
+      text: "A little copper for the roof and a lot of patience. The best work starts with a sound foundation."
+      options:
+        - {text: "I can help.", action: scene_quest}
+        - {text: "Back", goto: scene_start}
+  quests:
+    - {id: scene_roof, type: have, target: COPPER_INGOT, amount: 24, take: true,
+       text: "Bring 24 copper ingots for the forge hall roof.",
+       done: "That roof will shine for years. Here's something from my workbench.",
+       reward: {coins: 180, friendship: 60, items: ["sp:rune_vitality_1"]}}
+
+yuki:
+  label: "What are you studying?"
+  entry: scene_start
+  dialogue:
+    scene_start:
+      text: "I'm comparing the way magic feels in different realms. The notes keep drifting off the page!"
+      options:
+        - {text: "What have you learned?", goto: scene_notes}
+        - {text: "Can I help?", action: scene_quest}
+        - {text: "Back", goto: start}
+    scene_notes:
+      text: "The forest is gentle, and the skylands are restless. I wonder how much practice changes what we feel."
+      options:
+        - {text: "Back", goto: scene_start}
+  quests:
+    - {id: scene_research, type: skill, target: MAGIC, amount: 6,
+       text: "Could you practice magic until your Magic skill reaches level 6? I'd love to compare notes.",
+       done: "Your observations match mine. Thank you for helping with the research.",
+       reward: {coins: 220, friendship: 60, items: ["sp:rune_wisdom_1"]}}
+
+mika:
+  label: "Tell me about the festival menu."
+  entry: scene_start
+  dialogue:
+    scene_start:
+      text: "Everyone brings a dish to the long table. This year I want the riverfolk to feel especially welcome."
+      options:
+        - {text: "What's the first course?", goto: scene_course}
+        - {text: "Can I bring ingredients?", action: scene_quest}
+        - {text: "Back", goto: start}
+    scene_course:
+      text: "A warm loaf and fresh vegetables. I always save a place for anyone who arrives late."
+      options:
+        - {text: "Back", goto: scene_start}
+  quests:
+    - {id: scene_table, type: have, target: CARROT, amount: 24, take: true,
+       text: "Bring 24 carrots for the festival table, would you?",
+       done: "Beautiful carrots! Take a meal for the road.",
+       reward: {coins: 140, friendship: 60, items: ["sp:hearty_stew", "sp:hearty_stew"]}}
+
+sora:
+  label: "What routes are you mapping?"
+  entry: scene_start
+  dialogue:
+    scene_start:
+      text: "The trail wardens share maps at the village gate. I want to add the desert road to our atlas."
+      options:
+        - {text: "Where does it lead?", goto: scene_road}
+        - {text: "I'll scout for you.", action: scene_quest}
+        - {text: "Back", goto: start}
+    scene_road:
+      text: "Look for the ruins beyond the dunes. Make a safe way home before you set out."
+      options:
+        - {text: "Back", goto: scene_start}
+  quests:
+    - {id: scene_atlas, type: realm, target: skylands,
+       text: "My atlas has an empty page for the Skylands. Could you visit and tell me about it?",
+       done: "Islands above the clouds! I'll draw them just as you described.",
+       reward: {coins: 300, friendship: 70, items: ["sp:treasure_crate"]}}
+
+akari:
+  label: "How is the dojo rebuilding?"
+  entry: scene_start
+  dialogue:
+    scene_start:
+      text: "The dojo students are back. We practice together at dawn, just as my teacher taught us."
+      options:
+        - {text: "What do the students learn?", goto: scene_dawn}
+        - {text: "Is there a way I can help?", action: scene_quest}
+        - {text: "Back", goto: start}
+    scene_dawn:
+      text: "Discipline and patience first. Knowing when to stop matters as much as knowing when to begin."
+      options:
+        - {text: "Back", goto: scene_start}
+  quests:
+    - {id: scene_training, type: skill, target: COMBAT, amount: 10,
+       text: "Reach Combat level 10 and return to tell me what you've learned.",
+       done: "Your stance is steadier. My teacher would be glad.",
+       reward: {coins: 260, friendship: 70, items: ["sp:rune_vitality_1"]}}
+
+kaito:
+  label: "What is happening at the river?"
+  entry: scene_start
+  dialogue:
+    scene_start:
+      text: "The river wardens keep the banks clear. We count the catches each season to see how the water is doing."
+      options:
+        - {text: "What should I look for?", goto: scene_water}
+        - {text: "Need a hand?", action: scene_quest}
+        - {text: "Back", goto: start}
+    scene_water:
+      text: "Watch for the quiet patches near the reeds. Take only what you need, and enjoy the quiet."
+      options:
+        - {text: "Back", goto: scene_start}
+  quests:
+    - {id: scene_river, type: have, target: SALMON, amount: 12, take: true,
+       text: "Bring 12 salmon for the river wardens' shared meal.",
+       done: "Good catch. I'll make sure everyone gets a share.",
+       reward: {coins: 160, friendship: 60, items: ["sp:fishermans_platter"]}}

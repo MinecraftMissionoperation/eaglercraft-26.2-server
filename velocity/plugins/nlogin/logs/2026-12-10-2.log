@@ -1,0 +1,36 @@
+[2026/12/10 18:24:22]: §9          __             _       
+[2026/12/10 18:24:22]: §9  _ __   / /  ___   __ _(_)_ __  
+[2026/12/10 18:24:22]: §9 | '_ \ / /  / _ \ / _` | | '_ \ 
+[2026/12/10 18:24:22]: §9 | | | / /__| (_) | (_| | | | | |
+[2026/12/10 18:24:22]: §9 |_| |_\____/\___/ \__, |_|_| |_|
+[2026/12/10 18:24:22]: §9                  |___/            
+[2026/12/10 18:24:22]: §9 By: www.nickuc.com - V 10.4.23
+[2026/12/10 18:24:22]: §9 
+[2026/12/10 18:24:22]: §3[nLogin] [DEBUG] All settings were loaded in 326 ms.
+[2026/12/10 18:24:22]: §3[nLogin] [DEBUG] Loading the messages_en.yml message file...
+[2026/12/10 18:24:22]: §3[nLogin] [DEBUG] All plugin messages were loaded in 75 ms (languageByClient=false).
+[2026/12/10 18:24:22]: §3[nLogin] [DEBUG] All proxy settings were loaded in 16 ms.
+[2026/12/10 18:24:22]: §3[nLogin] [DEBUG] Loading database...
+[2026/12/10 18:24:23]: §3[nLogin] [DEBUG] Starting logger filter...
+[2026/12/10 18:24:28]: 
+[2026/12/10 18:24:28]:  §bThank you so much for choosing nLogin! §4<3
+[2026/12/10 18:24:28]: 
+[2026/12/10 18:24:28]:  §4For your safety, please read the message below:
+[2026/12/10 18:24:28]:   §cNever download nLogin from unknown sources.
+[2026/12/10 18:24:28]:   §cA modified version may contain malicious software.
+[2026/12/10 18:24:28]: 
+[2026/12/10 18:24:28]:  §3Trusted sources:
+[2026/12/10 18:24:28]:   §bwww.nickuc.com
+[2026/12/10 18:24:28]:   §bwww.github.com/nickuc
+[2026/12/10 18:24:28]:   §bOpeNLogin installer (from Spigot or GitHub)
+[2026/12/10 18:24:28]: 
+[2026/12/10 18:24:28]:  §3Official support channels:
+[2026/12/10 18:24:28]:   §bDiscord group: §fwww.nickuc.com/discord
+[2026/12/10 18:24:28]:   §bDocumentation: §fdocs.nickuc.com/nlogin/
+[2026/12/10 18:24:28]:   §bEmail: §fsupport@nickuc.com
+[2026/12/10 18:24:28]:   §bYouTube: §fyoutube.com/nickuc
+[2026/12/10 18:24:28]: 
+[2026/12/10 18:24:28]:  §eTo remove this warning, log in with "nlogin.admin" permission on the server
+[2026/12/10 18:24:28]:  §eand click the "Setup plugin" button to configure your plugin.
+[2026/12/10 18:24:28]: 
+[2026/12/10 18:31:35]: §3[nLogin] [DEBUG] The MingsMom (0:0:0:0:0:0:0:1) player entered an incorrect password

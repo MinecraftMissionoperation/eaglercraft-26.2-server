@@ -1,0 +1,61 @@
+[00:02:19] [Server thread/INFO]: Villager Villager['Dinnerbone'/136, uuid='4948efd4-aa7f-4be0-a245-e1cffb0b94d6', l='ServerLevel[world]', x=22056.93, y=100.00, z=27841.06, cpos=[1378, 1740], tl=32787, v=true] died, message: 'Dinnerbone was slain by minguspingus using [big knife]'
+[00:02:19] [Server thread/INFO]: Named entity Villager['Dinnerbone'/136, uuid='4948efd4-aa7f-4be0-a245-e1cffb0b94d6', l='ServerLevel[world]', x=22056.93, y=100.00, z=27841.06, cpos=[1378, 1740], tl=32787, v=true] died: Dinnerbone was slain by minguspingus using [big knife]
+[00:02:27] [Server thread/INFO]: Named entity Skeleton['Dinnerbone'/67, uuid='433edefe-07fd-4a8b-8f43-4895a6ca984f', l='ServerLevel[world]', x=22026.18, y=100.00, z=27829.93, cpos=[1376, 1739], tl=32956, v=true] died: Dinnerbone was slain by Dinnerbone
+[00:02:27] [Server thread/INFO]: Named entity Skeleton['Dinnerbone'/64, uuid='af707aa2-46be-430d-9595-d07f182c2eac', l='ServerLevel[world]', x=22027.35, y=100.00, z=27833.99, cpos=[1376, 1739], tl=32960, v=true] died: Dinnerbone was slain by Dinnerbone
+[00:05:21] [Server thread/INFO]: minguspingus lost connection: Disconnected
+[00:05:21] [Server thread/INFO]: minguspingus left the game
+[00:05:45] [User Authenticator #1/INFO]: UUID of player minguspingus is 2a40e464-4272-3829-b0bb-2632b48769af
+[00:05:46] [Server thread/INFO]: minguspingus joined the game
+[00:05:46] [Server thread/INFO]: minguspingus[/127.0.0.1:56966] logged in with entity id 4961 at ([world]22021.6950142417, 100.0, 27856.46794964621)
+[00:06:07] [Server thread/INFO]: minguspingus issued server command: /gamemode creative
+[00:06:07] [Server thread/INFO]: [minguspingus: Set own game mode to Creative Mode]
+[00:07:56] [Server thread/INFO]: minguspingus issued server command: /gamemode survival
+[00:07:56] [Server thread/INFO]: [minguspingus: Set own game mode to Survival Mode]
+[00:11:15] [Server thread/INFO]: minguspingus issued server command: /item replace entity @s weapon.offhand from entity @s weapon.mainhand
+[00:11:15] [Server thread/INFO]: [minguspingus: Replaced a slot on minguspingus with [Saddle]]
+[00:11:29] [Server thread/INFO]: minguspingus issued server command: /give @p minecraft:shield
+[00:11:29] [Server thread/INFO]: [minguspingus: Gave 1 [Shield] to minguspingus]
+[00:11:44] [Server thread/INFO]: minguspingus issued server command: /item replace entity @s weapon.offhand from entity @s weapon.mainhand
+[00:11:44] [Server thread/INFO]: [minguspingus: Replaced a slot on minguspingus with [big tree cutter]]
+[00:12:20] [Server thread/INFO]: minguspingus issued server command: /item replace entity @s weapon.offhand from entity @s weapon.mainhand
+[00:12:20] [Server thread/INFO]: [minguspingus: Replaced a slot on minguspingus with [EL BIG BOOM]]
+[00:12:50] [Server thread/INFO]: minguspingus issued server command: /item replace entity @s weapon.offhand from entity @s weapon.mainhand
+[00:12:50] [Server thread/INFO]: [minguspingus: Replaced a slot on minguspingus with [Stick]]
+[00:13:25] [Server thread/INFO]: minguspingus issued server command: /item replace entity @s weapon.offhand from entity @s weapon.mainhand
+[00:13:25] [Server thread/INFO]: [minguspingus: Replaced a slot on minguspingus with [big knife]]
+[00:13:46] [Server thread/INFO]: minguspingus issued server command: /item replace entity @s weapon.offhand from entity @s weapon.mainhand
+[00:13:46] [Server thread/INFO]: [minguspingus: Replaced a slot on minguspingus with [pick the dick]]
+[00:14:45] [Server thread/INFO]: minguspingus issued server command: /item replace entity @s weapon.offhand from entity @s weapon.mainhand
+[00:14:45] [Server thread/INFO]: [minguspingus: Replaced a slot on minguspingus with [Diamond Boots]]
+[00:14:58] [Server thread/INFO]: minguspingus issued server command: /item replace entity @s weapon.offhand from entity @s weapon.mainhand
+[00:14:58] [Server thread/INFO]: [minguspingus: Replaced a slot on minguspingus with [Diamond Helmet]]
+[00:15:05] [Server thread/INFO]: minguspingus issued server command: /item replace entity @s weapon.offhand from entity @s weapon.mainhand
+[00:15:05] [Server thread/INFO]: [minguspingus: Replaced a slot on minguspingus with [Diamond Chestplate]]
+[00:15:11] [Server thread/INFO]: minguspingus issued server command: /item replace entity @s weapon.offhand from entity @s weapon.mainhand
+[00:15:11] [Server thread/INFO]: [minguspingus: Replaced a slot on minguspingus with [Diamond Leggings]]
+[00:17:04] [Server thread/INFO]: minguspingus issued server command: /item replace entity @s weapon.offhand from entity @s weapon.mainhand
+[00:17:04] [Server thread/INFO]: [minguspingus: Replaced a slot on minguspingus with [tree cutter 5000]]
+[00:20:07] [Server thread/INFO]: minguspingus issued server command: /give @p vine 10
+[00:20:07] [Server thread/INFO]: [minguspingus: Gave 10 [Vines] to minguspingus]
+[00:21:03] [Server thread/INFO]: minguspingus issued server command: /gamemode creative
+[00:21:03] [Server thread/INFO]: [minguspingus: Set own game mode to Creative Mode]
+[00:22:39] [Server thread/INFO]: minguspingus issued server command: /gamemode su
+[00:22:45] [Server thread/INFO]: minguspingus issued server command: /gamemode survival
+[00:22:45] [Server thread/INFO]: [minguspingus: Set own game mode to Survival Mode]
+[00:25:06] [Server thread/INFO]: minguspingus issued server command: /gamemode creative
+[00:25:06] [Server thread/INFO]: [minguspingus: Set own game mode to Creative Mode]
+[00:26:44] [Server thread/INFO]: minguspingus issued server command: /gamemode survival
+[00:26:44] [Server thread/INFO]: [minguspingus: Set own game mode to Survival Mode]
+[00:28:40] [Server thread/INFO]: minguspingus issued server command: /gamemode creative
+[00:28:40] [Server thread/INFO]: [minguspingus: Set own game mode to Creative Mode]
+[00:40:18] [Server thread/INFO]: minguspingus lost connection: Disconnected
+[00:40:18] [Server thread/INFO]: minguspingus left the game
+[00:40:40] [User Authenticator #2/INFO]: UUID of player minguspingus is 2a40e464-4272-3829-b0bb-2632b48769af
+[00:40:40] [Server thread/INFO]: minguspingus joined the game
+[00:40:40] [Server thread/INFO]: minguspingus[/127.0.0.1:56250] logged in with entity id 8687 at ([world]21960.604804303402, 97.63064049615906, 27827.249751246865)
+[00:44:05] [Server thread/INFO]: minguspingus issued server command: /give @p bone 64
+[00:44:05] [Server thread/INFO]: [minguspingus: Gave 64 [Bone] to minguspingus]
+[00:51:19] [Server thread/INFO]: minguspingus issued server command: /gamemode survival
+[00:51:19] [Server thread/INFO]: [minguspingus: Set own game mode to Survival Mode]
+[00:51:22] [Server thread/INFO]: minguspingus lost connection: Disconnected
+[00:51:22] [Server thread/INFO]: minguspingus left the game

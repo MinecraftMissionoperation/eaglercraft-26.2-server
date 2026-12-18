@@ -1,0 +1,23 @@
+{
+  "ok": "OK",
+  "back": "&eRetour",
+  "not-set": "&7Non défini",
+  "next": "&eSuivant",
+  "previous": "&ePrécédent",
+  "up": "&eHaut",
+  "down": "&eBas",
+  "disabled": "&cDésactivé",
+  "enabled": "&aActivé",
+  "yes": "&aOui",
+  "no": "&cNon",
+  "shown": "&aAffiché",
+  "hidden": "&cMasqué",
+  "cancel": "&cAnnuler",
+  "clear-all": "&cTout effacer",
+  "interact.not-editable": "&cCe NPC n'est pas modifiable !",
+  "pagination.prev": "§a« ",
+  "pagination.next": "§a »",
+  "pagination.prev.hover": "Page précédente",
+  "pagination.next.hover": "Page suivante",
+  "type.cancel": "&7Tape 'cancel' pour annuler !"
+}

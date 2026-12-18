@@ -1,0 +1,77 @@
+# ============================================================================
+#  LuckyBlocksPlus - Main Configuration
+# ============================================================================
+# This file holds general plugin settings. Rewards live in rewards.yml and
+# stored Lucky Block locations live in luckyblocks.yml (managed automatically).
+# Most settings here can also be changed in-game via /lb editor -> Settings.
+# ----------------------------------------------------------------------------
+
+# Active language file (file name without extension from the lang/ folder).
+# Bundled options: en_US, id_ID
+language: en_US
+
+# Message prefix used by the {prefix} placeholder. Supports MiniMessage.
+prefix: "<gradient:#f9d423:#ff4e50><bold>LuckyBlocks</bold></gradient> <dark_gray>»</dark_gray> "
+
+lucky-block:
+  # The vanilla material used as the physical Lucky Block.
+  # Only blocks created by this plugin (tagged via PersistentDataContainer)
+  # are treated as Lucky Blocks - ordinary blocks of this material are NOT.
+  material: SPONGE
+  # Glowing item name shown on the Lucky Block item (MiniMessage).
+  display-name: "<gradient:#f9d423:#ff4e50><bold>Lucky Block</bold></gradient>"
+  # Lore lines for the Lucky Block item (MiniMessage).
+  lore:
+    - "<gray>Break me for a random reward!</gray>"
+  # If true, the broken Lucky Block will not drop its vanilla block.
+  cancel-vanilla-drop: true
+  # If true, players in creative mode also trigger rewards when breaking.
+  trigger-in-creative: false
+
+storage:
+  # Save the location file asynchronously to avoid blocking the main thread.
+  async-save: true
+  # Automatically flush pending location changes every N seconds (0 = only on
+  # important changes + shutdown). A small safety net; not a world scan.
+  autosave-interval-seconds: 300
+
+rewards:
+  # Global default cooldown (seconds) applied when a reward has none set.
+  default-cooldown-seconds: 0
+  # If true, a player who has an active cooldown will not consume the block;
+  # if false, the block is consumed but no reward is given.
+  protect-block-on-cooldown: false
+
+economy:
+  # Enable the Vault economy hook (used by the GIVE_MONEY action).
+  # Requires Vault + an economy provider. Auto-disabled if not present.
+  use-vault: true
+
+mining-spawn:
+  # Let Lucky Blocks appear as players mine in the configured world.
+  enabled: true
+  worlds:
+    - world
+  # 0.01 = 1% chance per qualifying block mined.
+  chance: 0.01
+  # Only these blocks count as "mining". Leave empty to count any block.
+  trigger-blocks:
+    - STONE
+    - DEEPSLATE
+    - ANDESITE
+    - DIORITE
+    - GRANITE
+    - TUFF
+  # Y range (inclusive) where Lucky Blocks may appear.
+  min-y: -64
+  max-y: 320
+  notify: true
+
+hologram:
+  # Automatically show a floating hologram above a broken Lucky Block telling
+  # everyone nearby what the player won. Uses TextDisplay entities (1.19.4+).
+  announce-on-win: true
+  duration-seconds: 5
+  y-offset: 1.5
+
+debug: false

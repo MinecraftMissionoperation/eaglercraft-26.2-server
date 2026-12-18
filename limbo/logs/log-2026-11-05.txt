@@ -1,0 +1,8 @@
+16:22:20.469 INFO  Limbo -- Starting server...
+16:22:22.567 INFO  Limbo -- Server started on localhost/127.0.0.1:25566
+16:28:09.641 INFO  Limbo -- Player betang67 connected (/127.0.0.1:51598) [V26_2]
+16:28:13.001 INFO  Limbo -- Player Marcel2 connected (/127.0.0.1:51614) [V26_2]
+16:28:16.931 INFO  Limbo -- Player betang67 disconnected
+16:28:17.683 INFO  Limbo -- Player Marcel2 disconnected
+16:28:17.724 INFO  Limbo -- Player minguspingus connected (/127.0.0.1:51628) [V26_2]
+16:28:23.947 INFO  Limbo -- Player minguspingus disconnected

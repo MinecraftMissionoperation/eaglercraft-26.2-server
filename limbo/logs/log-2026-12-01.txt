@@ -1,0 +1,36 @@
+14:59:59.950 INFO  Limbo -- Starting server...
+15:00:06.474 INFO  Limbo -- Server started on localhost/127.0.0.1:25566
+15:15:49.265 INFO  Limbo -- Player marcelafsar connected (/127.0.0.1:42678) [V26_2]
+15:15:54.239 INFO  Limbo -- Player marcelafsar disconnected
+15:16:01.123 INFO  Limbo -- Player betang67 connected (/127.0.0.1:36986) [V26_2]
+15:16:13.628 INFO  Limbo -- Player minguspingus connected (/127.0.0.1:38502) [V26_2]
+15:16:15.496 INFO  Limbo -- Player betang67 disconnected
+15:16:18.808 INFO  Limbo -- Player minguspingus disconnected
+15:30:26.219 INFO  Limbo -- Player minguspingus connected (/127.0.0.1:49194) [V26_2]
+15:30:31.225 INFO  Limbo -- Player minguspingus disconnected
+15:37:09.865 INFO  Limbo -- Unknown command. Type "help" to get commands list
+15:37:56.311 INFO  Limbo -- Player marcelafsar connected (/127.0.0.1:41016) [V26_2]
+15:37:58.162 INFO  Limbo -- Stopping server...
+15:37:58.164 INFO  Limbo -- Server stopped, Goodbye!
+15:38:22.523 INFO  Limbo -- Starting server...
+15:38:32.679 INFO  Limbo -- Server started on localhost/127.0.0.1:25566
+15:43:11.182 INFO  Limbo -- Player marcelafsar connected (/127.0.0.1:54222) [V26_2]
+15:43:16.799 INFO  Limbo -- Player marcelafsar disconnected
+15:53:20.041 INFO  Limbo -- Stopping server...
+15:53:20.054 INFO  Limbo -- Server stopped, Goodbye!
+15:53:26.791 INFO  Limbo -- Starting server...
+15:53:29.389 INFO  Limbo -- Server started on localhost/127.0.0.1:25566
+15:58:23.234 INFO  Limbo -- Player marcelafsar connected (/127.0.0.1:47072) [V26_2]
+15:58:27.846 INFO  Limbo -- Player marcelafsar disconnected
+16:17:38.878 INFO  Limbo -- Player marcelafsar connected (/127.0.0.1:53478) [V26_2]
+16:17:42.056 INFO  Limbo -- Player marcelafsar disconnected
+17:30:49.641 INFO  Limbo -- Starting server...
+17:30:58.364 INFO  Limbo -- Server started on localhost/127.0.0.1:25566
+17:32:38.374 INFO  Limbo -- Player marcelafsar connected (/127.0.0.1:38790) [V26_2]
+17:32:42.644 INFO  Limbo -- Player marcelafsar disconnected
+17:45:09.311 INFO  Limbo -- Player minguspingus connected (/127.0.0.1:33216) [V26_2]
+17:45:14.112 INFO  Limbo -- Player minguspingus disconnected
+18:45:37.217 INFO  Limbo -- Stopping server...
+18:45:37.223 INFO  Limbo -- Server stopped, Goodbye!
+18:45:43.923 INFO  Limbo -- Starting server...
+18:45:46.517 INFO  Limbo -- Server started on localhost/127.0.0.1:25566

@@ -1,7 +1,31 @@
 [
   {
+    "uuid": "df56c5a1-0082-3c76-903e-15eef46f6b72",
+    "name": "Marcel2",
+    "level": 4,
+    "bypassesPlayerLimit": false
+  },
+  {
+    "uuid": "a56d3080-5616-3a36-9ea7-39b0cbf57516",
+    "name": "Marcel",
+    "level": 4,
+    "bypassesPlayerLimit": false
+  },
+  {
+    "uuid": "77efbdac-eaf3-3d6c-af4a-ba48044a21e6",
+    "name": "marcelafsar",
+    "level": 4,
+    "bypassesPlayerLimit": false
+  },
+  {
     "uuid": "558b0c4f-fe5f-3741-9bed-25373ea9dd63",
     "name": "L6_",
+    "level": 4,
+    "bypassesPlayerLimit": false
+  },
+  {
+    "uuid": "2a40e464-4272-3829-b0bb-2632b48769af",
+    "name": "minguspingus",
     "level": 4,
     "bypassesPlayerLimit": false
   }

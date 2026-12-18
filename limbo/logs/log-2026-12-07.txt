@@ -1,0 +1,6 @@
+18:43:01.797 INFO  Limbo -- Starting server...
+18:43:07.706 INFO  Limbo -- Server started on localhost/127.0.0.1:25566
+18:45:45.300 INFO  Limbo -- Player marcelafsar connected (/127.0.0.1:33162) [V26_2]
+18:45:50.924 INFO  Limbo -- Player marcelafsar disconnected
+18:46:07.789 INFO  Limbo -- Player minguspingus connected (/127.0.0.1:58086) [V26_2]
+18:46:17.581 INFO  Limbo -- Player minguspingus disconnected

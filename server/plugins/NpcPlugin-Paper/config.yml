@@ -1,0 +1,55 @@
+# Time in ticks between each update where the NPC looks at the player (default = 5)
+look-at-update-interval: 5
+
+# If true, commands entered into the NPC action won't be validated.
+avoid-command-check: true
+
+# If true, enables additional debug logging
+debug: false
+
+# Time (in seconds) until the conversation gets closed if the player doesn't respond (if < 0, there is no timeout)
+input-time: 1000
+
+# Automatically updates the npc when changing an option
+auto-update: false
+
+# Time in ticks between each placeholder update (default = 1200 = 1min)
+placeholder-timer: 1200
+
+# Checks if a path is valid (solid block beneath the path)
+check-path: true
+
+# Distance in blocks at which players can see NPCs walking
+walking-viewer-distance: 64
+
+# If true, uses precise hitbox detection for sleeping NPCs
+precise-sleeping-hitbox: false
+
+# If true, loads chunks on the path of the NPCs
+load-chunks-on-path: false
+
+# Pathfinder factory to use. Options are ASTAR and BOUNDING_BOX <gridStep>
+# (e.g. "BOUNDING_BOX 0.5"). <gridStep> must be between 0.01 and 1.0.
+# BOUNDING_BOX is based on Theta* and provides more precise collision detection,
+# e.g. for blocks that are solid but can still be walked through (like a shelf).
+pathfinder-factory: ASTAR
+
+# List of block types that should be considered passable for pathfinding
+# even though they are normally solid (like a shelf).
+# "AIR" is always passable and is only included here as a placeholder.
+pathfinding-passable-override:
+- AIR
+
+# Default name display options
+name-display:
+  scale:
+  - 1.0
+  - 1.0
+  - 1.0
+  brightness: -1
+  view-range: 1.0
+  line-width: 200
+  background-color: 1073741824
+  text-opacity: 255
+  see-through: false
+  text-alignment: 0

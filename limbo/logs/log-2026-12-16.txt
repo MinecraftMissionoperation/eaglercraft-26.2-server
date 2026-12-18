@@ -1,0 +1,37 @@
+03:04:13.133 INFO  Limbo -- Starting server...
+03:04:24.760 INFO  Limbo -- Server started on localhost/127.0.0.1:25566
+03:06:44.444 INFO  Limbo -- Player marcelafsar connected (/127.0.0.1:40152) [V26_2]
+03:07:13.091 INFO  Limbo -- Player marcelafsar disconnected
+03:07:14.499 INFO  Limbo -- Player marcelafsar connected (/127.0.0.1:51202) [V26_2]
+03:07:18.691 INFO  Limbo -- Player marcelafsar disconnected
+03:08:10.808 INFO  Limbo -- Player minguspingus connected (/127.0.0.1:50306) [V26_2]
+03:08:16.405 INFO  Limbo -- Player minguspingus disconnected
+03:39:18.507 INFO  Limbo -- Player minguspingus connected (/127.0.0.1:40430) [V26_2]
+03:39:23.081 INFO  Limbo -- Player minguspingus disconnected
+03:41:07.965 INFO  Limbo -- Player marcelafsar connected (/127.0.0.1:44086) [V26_2]
+03:41:08.088 ERROR Limbo -- Encountered exception
+io.netty.channel.unix.Errors$NativeIoException: recvAddress(..) failed with error(-104): Connection reset by peer
+03:41:08.115 INFO  Limbo -- Player marcelafsar disconnected
+03:41:58.867 INFO  Limbo -- Player minguspingus connected (/127.0.0.1:52000) [V26_2]
+03:42:03.765 INFO  Limbo -- Player minguspingus disconnected
+03:42:12.717 INFO  Limbo -- Player marcelafsar connected (/127.0.0.1:46092) [V26_2]
+03:42:16.618 INFO  Limbo -- Player marcelafsar disconnected
+03:59:01.925 INFO  Limbo -- Player minguspingus connected (/127.0.0.1:59856) [V26_2]
+03:59:07.013 INFO  Limbo -- Player minguspingus disconnected
+04:16:07.404 INFO  Limbo -- Player minguspingus connected (/127.0.0.1:43444) [V26_2]
+04:16:10.245 INFO  Limbo -- Stopping server...
+04:16:10.259 INFO  Limbo -- Server stopped, Goodbye!
+04:16:17.391 INFO  Limbo -- Starting server...
+04:16:20.687 INFO  Limbo -- Server started on localhost/127.0.0.1:25566
+23:21:59.647 INFO  Limbo -- Starting server...
+23:22:12.181 INFO  Limbo -- Server started on localhost/127.0.0.1:25566
+23:24:20.409 INFO  Limbo -- Player minguspingus connected (/127.0.0.1:58562) [V26_2]
+23:24:56.585 INFO  Limbo -- Player minguspingus disconnected
+23:24:57.551 INFO  Limbo -- Player minguspingus connected (/127.0.0.1:50454) [V26_2]
+23:25:03.023 INFO  Limbo -- Player minguspingus disconnected
+23:25:44.346 INFO  Limbo -- Player marcelafsar connected (/127.0.0.1:33414) [V26_2]
+23:25:50.534 INFO  Limbo -- Player marcelafsar disconnected
+23:44:31.247 INFO  Limbo -- Player marcelafsar connected (/127.0.0.1:33214) [V26_2]
+23:44:45.624 INFO  Limbo -- Stopping server...
+23:44:45.625 INFO  Limbo -- Server stopped, Goodbye!
+23:44:58.856 INFO  Limbo -- Starting server...

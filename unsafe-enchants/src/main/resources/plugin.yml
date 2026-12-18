@@ -1,0 +1,13 @@
+name: UnsafeEnchants
+version: 1.0.0
+main: local.server.unsafeenchants.UnsafeEnchantsPlugin
+api-version: '1.21.5'
+commands:
+  unsafeenchant:
+    description: Applies an enchantment level beyond its normal limit to your held item.
+    usage: /unsafeenchant <enchantment> <level>
+    permission: unsafeenchants.use
+permissions:
+  unsafeenchants.use:
+    description: Allows applying unsafe enchantment levels.
+    default: op

@@ -1,0 +1,24 @@
+name: SurvivalPlus
+version: 1.0.0
+main: local.server.survivalplus.SurvivalPlus
+api-version: '1.21'
+description: "Expanded survival for the Eaglercraft modded server: skills, magic, realms, bosses, villagers and companions."
+depend: [NpcPlugin-Paper]
+commands:
+  balance: {description: "Show your coins", aliases: [bal, coins]}
+  pay: {description: "Pay another player", usage: "/pay <player> <amount>"}
+  sell: {description: "Sell the item in your hand"}
+  market: {description: "Player market", usage: "/market [sell <price>]"}
+  skills: {description: "Skills and perk trees"}
+  quests: {description: "Daily quests"}
+  achievements: {description: "Achievements"}
+  realm: {description: "The seven realms", usage: "/realm [leave]"}
+  friends: {description: "Your villager friendships"}
+  factions: {description: "Village faction standing"}
+  companion: {description: "Your companion", usage: "/companion [summon|dismiss|guide]"}
+  village: {description: "Travel to Sakura Village"}
+  talk: {description: "Internal dialogue command used by chat buttons"}
+  spboss: {description: "Spawn a boss", permission: survivalplus.admin}
+  spevent: {description: "Start a world event", permission: survivalplus.admin}
+permissions:
+  survivalplus.admin: {default: op}

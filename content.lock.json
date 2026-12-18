@@ -1,0 +1,128 @@
+[
+  {
+    "path": "modded/server.jar",
+    "url": "https://fill-data.papermc.io/v1/objects/ef3dbc68b013deafdbbee3bebf1ba351671ebcda94a8f136809b7532d5ba2fe1/paper-26.2-135.jar",
+    "sha256": "ef3dbc68b013deafdbbee3bebf1ba351671ebcda94a8f136809b7532d5ba2fe1",
+    "source": "https://papermc.io",
+    "version": "26.2-135",
+    "version_type": "stable",
+    "license": "GPL-3.0"
+  },
+  {
+    "path": "modded/plugins/ViaVersion-5.13.2.jar",
+    "url": "https://cdn.modrinth.com/data/P1OZGk5p/versions/kKCCUxhD/ViaVersion-5.13.2.jar",
+    "sha512": "0d296ca31012ebe50d35c34a218be10291d1f670c7ae2b63a5adcb817fdb2607b0a6e3a880c6c7da3ce59e6ebfae5e8fc0649a0e5a8953046ecba3a4e1da0db2",
+    "source": "https://modrinth.com/project/viaversion",
+    "version": "5.13.2",
+    "version_type": "release",
+    "license": "GPL-3.0-or-later"
+  },
+  {
+    "path": "modded/plugins/ViaBackwards-5.13.2.jar",
+    "url": "https://cdn.modrinth.com/data/NpvuJQoq/versions/dEwi3U1a/ViaBackwards-5.13.2.jar",
+    "sha512": "6ac2e023ece0e9b2d4a5400fe2ca48a899a5049b5a446e2bdcc0b4e3b9d5f7167b47e546f5ca755e54dbb3ae1265ecf85f75350c5da915bd7ff38fde3749c33b",
+    "source": "https://modrinth.com/project/viabackwards",
+    "version": "5.13.2",
+    "version_type": "release",
+    "license": "GPL-3.0-only"
+  },
+  {
+    "path": "modded/plugins/ViaRewind-4.2.1.jar",
+    "url": "https://cdn.modrinth.com/data/TbHIxhx5/versions/H1MSXApm/ViaRewind-4.2.1.jar",
+    "sha512": "70494c368a0f2f8bdaeb7a39aede8f712b229c4e1f6bb88ee2eefa93bb4faa2d7a0d6b635efeecb75f60ede2e7ca6421ce0d2c876c5437d1cf8746c4da010ca3",
+    "source": "https://modrinth.com/project/viarewind",
+    "version": "4.2.1",
+    "version_type": "release",
+    "license": "GPL-3.0-or-later"
+  },
+  {
+    "path": "modded/plugins/Chunky-Paper-1.5.120.jar",
+    "url": "https://cdn.modrinth.com/data/fALzjamp/versions/IGu4woND/Chunky-Paper-1.5.120.jar",
+    "sha512": "27437952d829682fd8b066244ce1de236f13ebc7d6bdb8ae766bcc7b9bb440dd661c6a00971b080531066d61b03fc921011a5b32e5dcf517ae95911b09ee4182",
+    "source": "https://modrinth.com/project/chunky",
+    "version": "1.5.120",
+    "version_type": "release",
+    "license": "GPL-3.0-only"
+  },
+  {
+    "path": "modded/plugins/NpcPlugin-Paper-3.6.4-all.jar",
+    "url": "https://cdn.modrinth.com/data/lMVQTkWl/versions/NqBuv99N/NpcPlugin-Paper-3.6.4-all.jar",
+    "sha512": "33c0b8e52d375f47b2cb889cfa7e6841e1864d4ff5a2b22617302768c934e7ebebe48e14ae0bd2aed21aad037fd3f96175096176e0d3be84a577792bfed548c4",
+    "source": "https://modrinth.com/project/npc-plugin",
+    "version": "3.6.4",
+    "version_type": "release",
+    "license": "MIT"
+  },
+  {
+    "path": "modded/world/datapacks/Terralith_26.2_v2.6.4.zip",
+    "url": "https://cdn.modrinth.com/data/8oi3bsk5/versions/CzijfXJQ/Terralith_26.2_v2.6.4.zip",
+    "sha512": "f5283548323149ecd3f218b8efbe03c1c582df3f40b6bb3b095ba9e4cac0c87108b98adabd6ebd3a8037ec239773a253f75b8bee7db52e6f5663bf9dc63c2ea3",
+    "source": "https://modrinth.com/project/terralith",
+    "version": "2.6.4",
+    "version_type": "release",
+    "license": "LicenseRef-Stardust-Labs-License"
+  },
+  {
+    "path": "modded/world/datapacks/terratonic-3.0.27.zip",
+    "url": "https://cdn.modrinth.com/data/3L2L6sWL/versions/cT2AsHrJ/terratonic-3.0.27.zip",
+    "sha512": "86342db362b88d6ca8a1e7fdbd7ced1dbd522720ec6dc50d21c568d714896123e3f59995c3f4b6608e595a8eeeec8636b8b39524540f06e23a4e9070cdf71312",
+    "source": "https://modrinth.com/project/terratonic",
+    "version": "3.0.27",
+    "version_type": "release",
+    "license": "MIT"
+  },
+  {
+    "path": "modded/world/datapacks/Incendium_26.2_v5.5.1.zip",
+    "url": "https://cdn.modrinth.com/data/ZVzW5oNS/versions/fCO5u5MF/Incendium_26.2_v5.5.1.zip",
+    "sha512": "761582f2899dafd28b29366d6f3b8c0a30b8115615c4d2594a5fdce925ae659b4dac2e65f167f0051baf762f7b4df0b9c7c007cd28a444897cae3f5f6c63fe74",
+    "source": "https://modrinth.com/project/incendium",
+    "version": "5.5.1",
+    "version_type": "alpha",
+    "license": "LicenseRef-Stardust-Labs-License"
+  },
+  {
+    "path": "modded/world/datapacks/Nullscape_26.2_v1.2.20.zip",
+    "url": "https://cdn.modrinth.com/data/LPjGiSO4/versions/prWWpjSv/Nullscape_26.2_v1.2.20.zip",
+    "sha512": "3ace54c904600e449305547064b2e0087eb05827c06f406490e7fa18dfbe6ef42c357078d5e6ad9cc32129de30bc0de9e89dd1c7ff966f1812b1393581d82294",
+    "source": "https://modrinth.com/project/nullscape",
+    "version": "1.2.20",
+    "version_type": "release",
+    "license": "LicenseRef-Stardust-Labs-License"
+  },
+  {
+    "path": "modded/world/datapacks/Structory_v1.3.7.zip",
+    "url": "https://cdn.modrinth.com/data/aKCwCJlY/versions/OIcllpSf/Structory_v1.3.7.zip",
+    "sha512": "ac7d415d2000b531b82f3dc15eec598e13756f8c7d4de02bda02d40c85ef86e45da0f39a64500ad76952b20333e0d34765c99e3e23c172f089385bd206843fa6",
+    "source": "https://modrinth.com/project/structory",
+    "version": "1.3.17",
+    "version_type": "release",
+    "license": "LicenseRef-Stardust-Labs-License"
+  },
+  {
+    "path": "modded/world/datapacks/Dungeons and Taverns v5.3.2.zip",
+    "url": "https://cdn.modrinth.com/data/tpehi7ww/versions/CS77UwHE/Dungeons%20and%20Taverns%20v5.3.2.zip",
+    "sha512": "cf026b67f4fc0f5ab15229995f11faf43fdd41b29777a6756151276e83da65f887fe03b6356c5011f8ba32371f98941778928e4258e81b4c97411a40af1635ca",
+    "source": "https://modrinth.com/project/dungeons-and-taverns",
+    "version": "5.3.2",
+    "version_type": "release",
+    "license": "LicenseRef-All-Rights-Reserved"
+  },
+  {
+    "path": "modded/world/datapacks/Explorify v1.6.6.dp.zip",
+    "url": "https://cdn.modrinth.com/data/HSfsxuTo/versions/aQ2oh7MS/Explorify%20v1.6.6.dp.zip",
+    "sha512": "969400f73b37dd9739c7b0b160c69c44a57e0ab1034abb3a00bb29a0802100131a10bac742faf3cb1c464b69baf89ad43f8d587b1d4b0fbe4a1cda2b52da2666",
+    "source": "https://modrinth.com/project/explorify",
+    "version": "v1.6.6",
+    "version_type": "release",
+    "license": "LicenseRef-All-Rights-Reserved"
+  },
+  {
+    "path": "modded/world/datapacks/t_and_t-datapack-26.x.zip",
+    "url": "https://cdn.modrinth.com/data/DjLobEOy/versions/E39wx2BN/t_and_t-datapack-26.x.zip",
+    "sha512": "bd139bb99284f30a6e924d5a8f72a08ebf8b86c928ab2cd57fdf715c335c13dc87cf5e62b668674010dede5aeb6a4b9d3615247d920da21bd5449f1dbd7a25e5",
+    "source": "https://modrinth.com/project/towns-and-towers",
+    "version": "26.1-datapack",
+    "version_type": "release",
+    "license": "CC-BY-NC-SA-4.0"
+  }
+]

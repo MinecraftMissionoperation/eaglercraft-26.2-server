@@ -42,13 +42,14 @@ final class Village {
         return new Vector(Math.cos(a), 0, Math.sin(a));
     }
 
-    /** Chooses dry ground near the world spawn and builds; returns the plaza centre (feet level). */
+    /** Finds ungenerated dry ground so the village cannot overwrite existing builds. */
     static CompletableFuture<Location> build(World w, Plugin plugin) {
         Location spawn = w.getSpawnLocation();
-        // Prefer gentle biomes; the biome search reads the biome source and doesn't generate chunks.
-        var found = w.locateNearestBiome(spawn, 768, org.bukkit.block.Biome.PLAINS, org.bukkit.block.Biome.SUNFLOWER_PLAINS,
-                org.bukkit.block.Biome.MEADOW, org.bukkit.block.Biome.SAVANNA, org.bukkit.block.Biome.FOREST);
-        Location site = found != null ? found.getLocation() : spawn.clone().add(40, 0, 0);
+        Location site = findUnexploredSite(w, spawn);
+        if (site == null) {
+            return CompletableFuture.failedFuture(new IllegalStateException(
+                    "No unexplored village site found. Explore farther or configure a suitable site before rebuilding."));
+        }
         int ox = site.getBlockX();
         int oz = site.getBlockZ();
         // Load (and generate) the area off the main thread first, then build in one go on it.
@@ -59,9 +60,50 @@ final class Village {
             }
         }
         CompletableFuture<Location> done = new CompletableFuture<>();
-        CompletableFuture.allOf(chunks.toArray(CompletableFuture[]::new)).thenRun(() ->
-                Bukkit.getScheduler().runTask(plugin, () -> done.complete(buildAt(w, ox, oz))));
+        CompletableFuture.allOf(chunks.toArray(CompletableFuture[]::new)).whenComplete((unused, error) -> {
+            if (error != null) {
+                done.completeExceptionally(error);
+                return;
+            }
+            Bukkit.getScheduler().runTask(plugin, () -> {
+                try {
+                    done.complete(buildAt(w, ox, oz));
+                } catch (RuntimeException failure) {
+                    done.completeExceptionally(failure);
+                }
+            });
+        });
         return done;
+    }
+
+    private static Location findUnexploredSite(World w, Location spawn) {
+        // Biome lookup reads the biome source without generating chunks.
+        for (int distance : new int[]{128, 512, 1024, 2048, 4096, 8192, 16384}) {
+            for (int direction = 0; direction < 8; direction++) {
+                double angle = direction * Math.PI / 4;
+                Location probe = spawn.clone().add(Math.round(Math.cos(angle) * distance), 0,
+                        Math.round(Math.sin(angle) * distance));
+                var found = w.locateNearestBiome(probe, 128, org.bukkit.block.Biome.PLAINS,
+                        org.bukkit.block.Biome.SUNFLOWER_PLAINS, org.bukkit.block.Biome.MEADOW,
+                        org.bukkit.block.Biome.SAVANNA, org.bukkit.block.Biome.FOREST);
+                if (found == null) continue;
+                Location site = found.getLocation();
+                if (!w.getWorldBorder().isInside(site)) continue;
+                int x = site.getBlockX();
+                int z = site.getBlockZ();
+                boolean fresh = true;
+                for (int cx = (x - CLEAR - 16) >> 4; cx <= (x + CLEAR + 16) >> 4 && fresh; cx++) {
+                    for (int cz = (z - CLEAR - 16) >> 4; cz <= (z + CLEAR + 16) >> 4; cz++) {
+                        if (w.isChunkGenerated(cx, cz)) {
+                            fresh = false;
+                            break;
+                        }
+                    }
+                }
+                if (fresh) return site;
+            }
+        }
+        return null;
     }
 
     private static Location buildAt(World w, int ox, int oz) {

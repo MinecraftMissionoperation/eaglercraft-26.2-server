@@ -243,6 +243,9 @@ public final class Npcs implements Listener {
                 save(v, villageFile);
                 plugin.getLogger().info("Built Sakura Village at " + built.getBlockX() + ", " + built.getBlockY() + ", " + built.getBlockZ());
                 spawnVillagers(built);
+            }).exceptionally(error -> {
+                plugin.getLogger().warning("Could not create Sakura Village: " + error.getMessage());
+                return null;
             });
             return;
         }

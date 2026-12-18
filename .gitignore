@@ -1,4 +1,6 @@
 .server-runtime/
+.production*/
+__pycache__/
 backups/
 *.part
 # Fetched by fetch_content.py (see content.lock.json); several licenses forbid redistribution.

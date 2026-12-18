@@ -1,0 +1,12 @@
+services:
+  survival:
+    build: .
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 4m
+    ports:
+      - "25567:25567"
+    volumes:
+      - .:/app
+    environment:
+      PAPER_MEMORY: ${PAPER_MEMORY:-2G}

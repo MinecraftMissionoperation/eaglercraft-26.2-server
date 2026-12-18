@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Start and supervise the limbo, Velocity, and Minecraft servers."""
+"""Start and supervise the unified survival server and authentication services."""
 
 import argparse
 import os
@@ -12,17 +12,18 @@ import time
 from pathlib import Path
 
 import fetch_content
+import production
 
 
 ROOT = Path(__file__).resolve().parent
-SERVERS = ("limbo", "velocity", "server", "modded")
+SERVERS = ("limbo", "server", "velocity")
 START_DELAY_SECONDS = 1
 INITIAL_RESTART_DELAY_SECONDS = 5
 MAX_RESTART_DELAY_SECONDS = 60
-SHUTDOWN_TIMEOUT_SECONDS = 10
-BACKEND_READY_TIMEOUT_SECONDS = 180
+SHUTDOWN_TIMEOUT_SECONDS = 120
+BACKEND_READY_TIMEOUT_SECONDS = 600
 BACKEND_PORT_FAILURE_LIMIT = 3
-RUNTIME_DIR = ROOT / ".server-runtime"
+RUNTIME_DIR = production.RUNTIME / ".supervisor"
 PID_FILE = RUNTIME_DIR / "supervisor.pid"
 STOP_FILE = RUNTIME_DIR / "stop.request"
 LOG_FILE = RUNTIME_DIR / "supervisor.log"
@@ -40,7 +41,7 @@ G1_FLAGS = [
     # since PerfDisableSharedMem blocks jstat and attaching jcmd crashed a live JVM in testing.
     "-Xlog:gc:file=logs/gc.log:uptime:filecount=5,filesize=5M",
 ]
-PAPER_BACKENDS = ("server", "modded")
+PAPER_BACKENDS = ("server",)
 RESERVED_MB = 2048  # OS + Velocity (512M) + limbo (256M) + headroom
 
 
@@ -94,7 +95,6 @@ def stop_processes(processes):
             except ProcessLookupError:
                 pass
 
-    for process in reversed(processes):
         if process.poll() is None:
             try:
                 process.wait(timeout=SHUTDOWN_TIMEOUT_SECONDS)
@@ -174,17 +174,25 @@ def run_servers(java):
             if stop_requested_now():
                 break
 
+            if name in PAPER_BACKENDS:
+                (production.RUNTIME / name / "logs").mkdir(parents=True, exist_ok=True)
             print(f"Starting {name}...", flush=True)
             process = subprocess.Popen(
                 [java, *jvm_flags(name), "-jar", "server.jar"],
-                cwd=ROOT / name,
+                cwd=production.RUNTIME / name,
             )
             processes.append((name, process))
 
             if name != SERVERS[-1]:
-                exited = wait_for_processes(processes, START_DELAY_SECONDS)
-                if exited is not None:
-                    return processes, exited
+                port = 25566 if name == "limbo" else read_backend_port()
+                deadline = time.monotonic() + BACKEND_READY_TIMEOUT_SECONDS
+                while not backend_listening(port):
+                    exited = process_exit(processes)
+                    if exited is not None or stop_requested_now():
+                        return processes, exited
+                    if time.monotonic() >= deadline:
+                        return processes, (f"{name} startup", 1)
+                    time.sleep(0.5)
 
         return processes, None
     except OSError:
@@ -278,7 +286,7 @@ def read_supervisor_pid():
 
 
 def read_backend_port():
-    properties = ROOT / "server" / "server.properties"
+    properties = production.RUNTIME / "server" / "server.properties"
     for line in properties.read_text(encoding="utf-8").splitlines():
         key, separator, value = line.partition("=")
         if separator and key.strip() == "server-port":
@@ -290,7 +298,7 @@ def read_backend_port():
 
 
 def claim_supervisor(pid):
-    RUNTIME_DIR.mkdir(exist_ok=True)
+    RUNTIME_DIR.mkdir(parents=True, exist_ok=True)
     if PID_FILE.exists():
         existing_pid = read_supervisor_pid()
         # Our own PID in the file is a leftover from before a container restart (PIDs get reused).
@@ -378,9 +386,10 @@ def run_background_supervisor():
 
         if not fetch_content.ensure():
             return 1
+        production.ensure()
 
         for name in SERVERS:
-            jar = ROOT / name / "server.jar"
+            jar = production.RUNTIME / name / "server.jar"
             if not jar.is_file():
                 print(f"Error: Required JAR not found: {jar}", file=sys.stderr)
                 return 1
@@ -398,6 +407,20 @@ def run_background_supervisor():
         release_supervisor(os.getpid())
 
 
+def docker_compose(args):
+    if shutil.which("docker") is None:
+        print("Error: Docker is required when Java is unavailable.", file=sys.stderr)
+        return 1
+    command = ["docker", "compose", "-f", str(ROOT / "compose.yml")]
+    if args.stop:
+        command.extend(["down", "--timeout", "240"])
+    else:
+        command.extend(["up", "--build"])
+        if args.background:
+            command.append("--detach")
+    return subprocess.call(command, cwd=ROOT)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
@@ -412,25 +435,33 @@ def main():
         help="stop the managed server supervisor",
     )
     mode.add_argument("--_supervise", action="store_true", help=argparse.SUPPRESS)
+    parser.add_argument("--docker", action="store_true", help="use Docker Compose")
     args = parser.parse_args()
 
-    if args.background:
-        return start_background()
-    if args.stop:
-        return stop_background()
+    if not args._supervise and (args.docker or shutil.which("java") is None):
+        return docker_compose(args)
     if args._supervise:
         return run_background_supervisor()
+    if args.stop:
+        return stop_background()
+
+    if not fetch_content.ensure():
+        return 1
+    try:
+        production.ensure()
+    except (OSError, ValueError) as error:
+        print(f"Error: Could not initialize the runtime: {error}", file=sys.stderr)
+        return 1
+    if args.background:
+        return start_background()
 
     java = shutil.which("java")
     if java is None:
         print("Error: Java was not found on PATH.", file=sys.stderr)
         return 1
 
-    if not fetch_content.ensure():
-        return 1
-
     for name in SERVERS:
-        jar = ROOT / name / "server.jar"
+        jar = production.RUNTIME / name / "server.jar"
         if not jar.is_file():
             print(f"Error: Required JAR not found: {jar}", file=sys.stderr)
             return 1

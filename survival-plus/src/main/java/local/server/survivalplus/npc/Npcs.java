@@ -41,6 +41,10 @@ import java.io.File;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.AtomicMoveNotSupportedException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -69,6 +73,7 @@ public final class Npcs implements Listener {
     private final YamlConfiguration skinCache;
     private final File skinCacheFile;
     private final File villageFile;
+    private boolean buildingVillage;
     final Companions companions;
     private final NpcSkinRegistry skinRegistry;
 
@@ -116,12 +121,9 @@ public final class Npcs implements Listener {
                 return;
             }
             Location origin = villageOrigin();
-            if (args.length == 1 && args[0].equalsIgnoreCase("rebuild") && p.hasPermission("survivalplus.admin")) {
-                YamlConfiguration v = YamlConfiguration.loadConfiguration(villageFile);
-                v.set("origin", null);
-                save(v, villageFile);
-                setupVillage();
-                Text.send(p, "&aSakura Village rebuilt.");
+            if (args.length == 1 && args[0].equalsIgnoreCase("rebuild")) {
+                if (p.hasPermission("survivalplus.admin")) startVillageBuild(p);
+                else Text.send(p, "&cYou do not have permission to rebuild the village.");
             } else if (origin != null) {
                 p.teleportAsync(origin);
             }
@@ -233,23 +235,61 @@ public final class Npcs implements Listener {
     private void setupVillage() {
         Location origin = villageOrigin();
         if (origin == null) {
-            World w = Bukkit.getWorlds().get(0);
-            Village.build(w, plugin).thenAccept(built -> {
-                YamlConfiguration v = YamlConfiguration.loadConfiguration(villageFile);
-                v.set("world", w.getName());
-                v.set("origin.x", built.getX());
-                v.set("origin.y", built.getY());
-                v.set("origin.z", built.getZ());
-                save(v, villageFile);
-                plugin.getLogger().info("Built Sakura Village at " + built.getBlockX() + ", " + built.getBlockY() + ", " + built.getBlockZ());
-                spawnVillagers(built);
-            }).exceptionally(error -> {
-                plugin.getLogger().warning("Could not create Sakura Village: " + error.getMessage());
-                return null;
-            });
+            startVillageBuild(null);
             return;
         }
         spawnVillagers(origin);
+    }
+
+    private void startVillageBuild(Player requester) {
+        if (buildingVillage) {
+            if (requester != null) Text.send(requester, "&eVillage construction is already running.");
+            return;
+        }
+        buildingVillage = true;
+        if (requester != null) Text.send(requester, "&eFinding a dry, level site. The old village will be kept.");
+        World w = Bukkit.getWorlds().getFirst();
+        try {
+            Village.build(w, plugin).whenComplete((built, error) -> Bukkit.getScheduler().runTask(plugin,
+                    () -> finishVillageBuild(w, requester, built, error)));
+        } catch (RuntimeException error) {
+            finishVillageBuild(w, requester, null, error);
+        }
+    }
+
+    private void finishVillageBuild(World w, Player requester, Location built, Throwable error) {
+        buildingVillage = false;
+        if (error != null) {
+            plugin.getLogger().warning("Could not create Sakura Village: " + error.getMessage());
+            if (requester != null && requester.isOnline()) Text.send(requester, "&cVillage construction failed. Existing village kept.");
+            return;
+        }
+        YamlConfiguration v = YamlConfiguration.loadConfiguration(villageFile);
+        v.set("world", w.getName());
+        v.set("origin.x", built.getX());
+        v.set("origin.y", built.getY());
+        v.set("origin.z", built.getZ());
+        Path staged = null;
+        try {
+            staged = Files.createTempFile(villageFile.toPath().getParent(), "village-", ".tmp");
+            v.save(staged.toFile());
+            try {
+                Files.move(staged, villageFile.toPath(), StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+            } catch (AtomicMoveNotSupportedException unsupported) {
+                Files.move(staged, villageFile.toPath(), StandardCopyOption.REPLACE_EXISTING);
+            }
+        } catch (IOException failure) {
+            plugin.getLogger().warning("Could not save new village location: " + failure.getMessage());
+            if (requester != null && requester.isOnline()) Text.send(requester, "&cCould not save the new village location. Existing village kept.");
+            return;
+        } finally {
+            if (staged != null) {
+                try { Files.deleteIfExists(staged); } catch (IOException ignored) { }
+            }
+        }
+        plugin.getLogger().info("Built Sakura Village at " + built.getBlockX() + ", " + built.getBlockY() + ", " + built.getBlockZ());
+        spawnVillagers(built);
+        if (requester != null && requester.isOnline()) Text.send(requester, "&aSakura Village rebuilt at a new surface site.");
     }
 
     private void spawnVillagers(Location origin) {

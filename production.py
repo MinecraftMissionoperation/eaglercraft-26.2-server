@@ -2,12 +2,16 @@
 """Initialize an isolated production runtime without changing the source worlds."""
 import argparse
 import gzip
+import hashlib
+import json
 import os
 from pathlib import Path
 import re
 import shutil
 import struct
+import tarfile
 import tempfile
+import uuid
 import zipfile
 
 ROOT = Path(__file__).resolve().parent
@@ -269,6 +273,133 @@ def ensure():
     else:
         initialize(Path(os.environ.get("EAGLER_SOURCE", ROOT)), RUNTIME)
     update_legacy_game_rules(RUNTIME)
+
+
+def save_runtime(runtime, backup):
+    """Write and verify a private full runtime backup before migration."""
+    partial = backup.with_suffix(backup.suffix + ".partial")
+
+    def omit_lock(info):
+        return None if info.name.endswith("/session.lock") else info
+
+    fd = os.open(partial, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    with os.fdopen(fd, "wb") as output, tarfile.open(fileobj=output, mode="w:gz") as archive:
+        archive.add(runtime, arcname="production", filter=omit_lock)
+    with tarfile.open(partial, "r|gz") as archive:
+        found = set()
+        for member in archive:
+            found.add(member.name)
+            if member.isfile():
+                with archive.extractfile(member) as stream:
+                    while stream.read(1024 * 1024):
+                        pass
+    if not {"production/.unified-runtime", "production/server/world/level.dat"} <= found:
+        raise ValueError(f"Backup verification failed. Partial backup retained at {partial}")
+    partial.rename(backup)
+
+
+def update_managed_plugins(runtime=None, source=None):
+    """Update the bundled SurvivalPlus plugin while the supervisor owns the runtime."""
+    runtime = RUNTIME if runtime is None else runtime
+    source = ROOT / "modded/plugins/SurvivalPlus.jar" if source is None else source
+    destination = runtime / "server/plugins/SurvivalPlus.jar"
+    if not source.is_file() or not destination.is_file():
+        raise ValueError("The bundled and installed SurvivalPlus.jar are required")
+    if plugin_name(source) != "survivalplus" or plugin_name(destination) != "survivalplus":
+        raise ValueError("Unexpected SurvivalPlus plugin descriptor")
+    incoming, previous = source.read_bytes(), destination.read_bytes()
+    if incoming == previous:
+        return
+    backup = runtime / "migrations/plugin-backups" / ("SurvivalPlus-" + hashlib.sha256(previous).hexdigest() + ".jar")
+    backup.parent.mkdir(parents=True, exist_ok=True)
+    if not backup.exists():
+        shutil.copy2(destination, backup)
+    with tempfile.NamedTemporaryFile(dir=destination.parent, suffix=".tmp", delete=False) as temporary:
+        temporary.write(incoming)
+        staged = Path(temporary.name)
+    try:
+        staged.replace(destination)
+    finally:
+        staged.unlink(missing_ok=True)
+    print(f"Updated SurvivalPlus. Previous version saved to {backup}.", flush=True)
+
+
+def update_surface_alignment(runtime=None, archive=None):
+    """Align the surface witch villa to terrain in newly generated chunks only."""
+    runtime = RUNTIME if runtime is None else runtime
+    archive = ROOT / "modded/world/datapacks/Dungeons and Taverns v5.3.2.zip" if archive is None else archive
+    entry = "data/nova_structures/worldgen/structure/witch_villa.json"
+    with zipfile.ZipFile(archive) as pack:
+        definition = json.loads(pack.read(entry))
+        formats = json.loads(pack.read("pack.mcmeta"))["pack"]
+    if definition.get("type") != "minecraft:jigsaw" or definition.get("start_height") != {"absolute": 63}:
+        raise ValueError("Unexpected witch villa definition; surface alignment needs review")
+    definition["start_height"] = {"absolute": 0}
+    definition["project_start_to_heightmap"] = "WORLD_SURFACE_WG"
+    metadata = {"pack": {"description": "Eaglercraft surface alignment",
+                         "min_format": formats["min_format"], "max_format": formats["max_format"]}}
+    pack_name = "eagler-surface-alignment"
+    world = runtime / "server/world"
+    level = world / "level.dat"
+    if not level.is_file():
+        raise ValueError("World level.dat is missing; cannot enable surface alignment")
+    enabled_key = ("Data", "DataPacks", "Enabled")
+    lists = NbtReader(gzip.decompress(level.read_bytes())).read()
+    if enabled_key not in lists:
+        raise ValueError("World level.dat has no enabled datapack list")
+    enabled = lists[enabled_key][2]
+    pack_id = "file/" + pack_name
+    if "file/" + archive.name not in enabled:
+        if pack_id in enabled:
+            raise ValueError("Surface alignment requires the Dungeons and Taverns datapack")
+        return
+    packs = world / "datapacks"
+    destination = packs / pack_name
+    marker = destination / ".eagler-managed"
+    if destination.exists() and not marker.is_file():
+        raise ValueError(f"Refusing to overwrite an unmanaged datapack: {destination}")
+    if destination.exists():
+        target = destination / entry
+        if (not target.is_file() or json.loads(target.read_text(encoding="utf-8")) != definition
+                or not (destination / "pack.mcmeta").is_file()
+                or json.loads((destination / "pack.mcmeta").read_text(encoding="utf-8")) != metadata):
+            raise ValueError(f"Managed surface alignment pack was edited: {destination}")
+    if destination.exists() and enabled and enabled[-1] == pack_id:
+        return
+
+    backup_root = runtime.parent / "recovery-backups"
+    if backup_root.is_symlink():
+        raise ValueError(f"Refusing symlink: {backup_root}")
+    backup_root.mkdir(mode=0o700, parents=True, exist_ok=True)
+    backup = backup_root / ("surface-alignment-" + uuid.uuid4().hex + ".tar.gz")
+    print(f"Saving full runtime backup to {backup} before surface alignment.", flush=True)
+    save_runtime(runtime, backup)
+    if not destination.exists():
+        packs.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix=".surface-", dir=packs) as temporary:
+            staged = Path(temporary) / pack_name
+            target = staged / entry
+            target.parent.mkdir(parents=True)
+            target.write_text(json.dumps(definition, indent=2) + "\n", encoding="utf-8")
+            (staged / "pack.mcmeta").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
+            (staged / ".eagler-managed").write_text("1\n", encoding="ascii")
+            staged.rename(destination)
+    if enabled and enabled[-1] == pack_id:
+        return
+    original = level.read_bytes()
+    backup = runtime / "migrations/surface-alignment" / (hashlib.sha256(original).hexdigest() + "-level.dat")
+    backup.parent.mkdir(parents=True, exist_ok=True)
+    if not backup.exists():
+        backup.write_bytes(original)
+    with tempfile.NamedTemporaryFile(dir=world, suffix=".tmp", delete=False) as temporary:
+        staged_level = Path(temporary.name)
+    try:
+        shutil.copy2(level, staged_level)
+        enable_packs(staged_level, [pack_id])
+        staged_level.replace(level)
+    finally:
+        staged_level.unlink(missing_ok=True)
+    print("Enabled surface alignment for new witch villa generation. Previous level.dat backed up.", flush=True)
 
 
 if __name__ == "__main__":

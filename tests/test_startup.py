@@ -58,12 +58,13 @@ class StartupReadinessTests(unittest.TestCase):
         output = io.StringIO('[INFO]: Done preparing level "world" (12.5s)\n'
                              '[INFO]: Done (55.720s)! For help, type "help"\n')
         with patch.object(startup.sys, "stdout", new_callable=io.StringIO) as console:
-            startup.forward_paper_output(output, ready)
+            startup.forward_server_output(output, ready, startup.PAPER_DONE)
         self.assertTrue(ready.is_set())
         self.assertIn('Done (55.720s)!', console.getvalue())
         ready.clear()
         with patch.object(startup.sys, "stdout", new_callable=io.StringIO):
-            startup.forward_paper_output(io.StringIO('Done preparing level "world" (12.5s)\n'), ready)
+            startup.forward_server_output(io.StringIO('Done preparing level "world" (12.5s)\n'), ready,
+                                          startup.PAPER_DONE)
         self.assertFalse(ready.is_set())
 
     def test_early_open_port_does_not_mark_paper_ready(self):
@@ -103,6 +104,36 @@ class StartupReadinessTests(unittest.TestCase):
             self.assertEqual(call.kwargs["stdin"], subprocess.PIPE)
             if os.name == "posix":
                 self.assertTrue(call.kwargs["start_new_session"])
+
+    def test_proxy_first_waits_for_velocity_before_paper(self):
+        with patch.object(startup, "stop_requested_now", return_value=False), \
+             patch.object(startup, "read_backend_port", return_value=25565), \
+             patch.object(startup, "wait_for_backend", return_value=None) as wait, \
+             patch.object(startup.subprocess, "Popen"), \
+             patch.object(startup.threading, "Thread"), \
+             patch.object(startup, "jvm_flags", return_value=[]):
+            started, error = startup.run_servers("java", proxy_first=True)
+        self.assertIsNone(error)
+        self.assertEqual([name for name, _ in started], ["limbo", "velocity", "server"])
+        self.assertEqual([call.args[1] for call in wait.call_args_list], ["limbo", "velocity", "server"])
+
+    def test_velocity_done_is_detected(self):
+        ready = threading.Event()
+        with patch.object(startup.sys, "stdout", new_callable=io.StringIO):
+            startup.forward_server_output(io.StringIO('[INFO]: Done (13.07s)!\n'), ready,
+                                          startup.VELOCITY_DONE)
+        self.assertTrue(ready.is_set())
+
+    def test_repeated_termination_retries_proxy_first_then_stops(self):
+        with patch.object(startup, "stop_requested_now", return_value=False), \
+             patch.object(startup, "run_servers", return_value=([], ("server", 143))) as run, \
+             patch.object(startup, "stop_processes"), patch.object(startup, "wait_for_stop"), \
+             patch.object(startup, "memory_diagnostics", return_value="test"), \
+             patch.object(startup.sys, "stdout", new_callable=io.StringIO), \
+             patch.object(startup.sys, "stderr", new_callable=io.StringIO) as errors:
+            self.assertEqual(startup.supervise("java", 25565), 1)
+        self.assertEqual([call.kwargs["proxy_first"] for call in run.call_args_list], [False, True, True])
+        self.assertIn("Automatic restarts stopped", errors.getvalue())
 
     def test_transient_listener_failure_does_not_restart(self):
         failures = startup.BACKEND_PORT_FAILURE_LIMIT - 1

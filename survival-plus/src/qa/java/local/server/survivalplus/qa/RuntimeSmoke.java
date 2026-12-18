@@ -4,12 +4,15 @@ import local.server.survivalplus.core.Items;
 import local.server.survivalplus.realms.Realm;
 import local.server.survivalplus.skills.Skills;
 import org.bukkit.Bukkit;
+import org.bukkit.HeightMap;
+import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.plugin.Plugin;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -53,17 +56,43 @@ public final class RuntimeSmoke extends JavaPlugin {
             getLogger().info("Validated " + items + " items, recipes and skill levels.");
             CompletableFuture<Void> chain = CompletableFuture.completedFuture(null);
             for (Realm realm : Realm.values()) chain = chain.thenCompose(v -> checkRealm(realm));
+            chain = chain.thenCompose(v -> checkVillage());
             chain.whenComplete((v, error) -> {
-                if (error == null) getLogger().info("QA PASS: all realm chunks generated.");
-                else getLogger().log(Level.SEVERE, "QA FAIL: realm generation", error);
+                if (error == null) getLogger().info("QA PASS: realms and surface village generated.");
+                else getLogger().log(Level.SEVERE, "QA FAIL: world generation", error);
             });
         } catch (RuntimeException e) {
             getLogger().log(Level.SEVERE, "QA FAIL: item and recipe checks", e);
         }
     }
 
+    @SuppressWarnings("unchecked")
+    private CompletableFuture<Void> checkVillage() {
+        try {
+            Plugin survival = Bukkit.getPluginManager().getPlugin("SurvivalPlus");
+            Class<?> village = survival.getClass().getClassLoader()
+                    .loadClass("local.server.survivalplus.npc.Village");
+            var build = village.getDeclaredMethod("build", World.class, Plugin.class);
+            build.setAccessible(true);
+            CompletableFuture<Location> result = (CompletableFuture<Location>) build.invoke(null, Bukkit.getWorlds().getFirst(), this);
+            return result.thenAccept(origin -> {
+                World world = origin.getWorld();
+                int x = origin.getBlockX(), y = origin.getBlockY() - 1, z = origin.getBlockZ();
+                for (int i = 0; i < 6; i++) {
+                    int hx = x + (int) Math.round(Math.cos(Math.PI * 2 * i / 6) * 18);
+                    int hz = z + (int) Math.round(Math.sin(Math.PI * 2 * i / 6) * 18);
+                    check(world.getBlockAt(hx, y, hz).getType() == Material.SPRUCE_PLANKS, "Cottage floor height");
+                    check(world.getHighestBlockYAt(hx, hz, HeightMap.WORLD_SURFACE) == y + 5, "Buried cottage");
+                }
+                getLogger().info("Validated surface village at " + x + ", " + y + ", " + z);
+            });
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            return CompletableFuture.failedFuture(e);
+        }
+    }
+
     private void checkVillageContent(String file) {
-        var path = new File("/srv/modded/plugins/SurvivalPlus", file);
+        var path = new File(Bukkit.getPluginManager().getPlugin("SurvivalPlus").getDataFolder(), file);
         check(path.isFile(), "Missing village configuration: " + file);
         var config = YamlConfiguration.loadConfiguration(path);
         for (String id : config.getKeys(false)) {

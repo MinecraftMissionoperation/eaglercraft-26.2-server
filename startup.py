@@ -25,7 +25,10 @@ MAX_RESTART_DELAY_SECONDS = 60
 SHUTDOWN_TIMEOUT_SECONDS = 120
 BACKEND_READY_TIMEOUT_SECONDS = 600
 BACKEND_PORT_FAILURE_LIMIT = 15
+STABLE_UPTIME_SECONDS = 60
+MAX_EARLY_FAILURES = 3
 PAPER_DONE = re.compile(r'\bDone \(\d+(?:\.\d+)?s\)! For help, type')
+VELOCITY_DONE = re.compile(r'\bDone \(\d+(?:\.\d+)?s\)!')
 RUNTIME_DIR = production.RUNTIME / ".supervisor"
 PID_FILE = RUNTIME_DIR / "supervisor.pid"
 STOP_FILE = RUNTIME_DIR / "stop.request"
@@ -263,12 +266,12 @@ def backend_listening(port):
         return False
 
 
-def forward_paper_output(stream, ready):
-    """Relay Paper's console and signal when world initialization is complete."""
+def forward_server_output(stream, ready, pattern):
+    """Relay a server console and signal when initialization is complete."""
     output_available = True
     with stream:
         for line in stream:
-            if PAPER_DONE.search(line):
+            if pattern.search(line):
                 ready.set()
             if output_available:
                 try:
@@ -285,7 +288,7 @@ def wait_for_backend(processes, name, port, ready=None):
         exited = process_exit(processes)
         if exited is not None:
             return exited
-        if (ready is None or ready.is_set()) and backend_listening(port):
+        if (ready is None or ready.is_set()) and (port is None or backend_listening(port)):
             return None
         if time.monotonic() >= deadline:
             return (f"{name} startup", 1)
@@ -326,10 +329,11 @@ def wait_for_processes(processes, seconds):
     return None
 
 
-def run_servers(java, console=None):
+def run_servers(java, console=None, proxy_first=False):
     processes = []
     try:
-        for name in SERVERS:
+        order = ("limbo", "velocity", "server") if proxy_first else SERVERS
+        for name in order:
             if stop_requested_now():
                 break
 
@@ -337,7 +341,7 @@ def run_servers(java, console=None):
                 (production.RUNTIME / name / "logs").mkdir(parents=True, exist_ok=True)
                 print(f"Paper maximum heap {paper_memory()}, initial heap at most 512M.", flush=True)
             print(f"Starting {name}...", flush=True)
-            ready = threading.Event() if name in PAPER_BACKENDS else None
+            ready = threading.Event() if name in (*PAPER_BACKENDS, "velocity") else None
             options = {**child_process_options(), "cwd": production.RUNTIME / name}
             if ready is not None:
                 options.update(stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
@@ -347,17 +351,22 @@ def run_servers(java, console=None):
             if console is not None:
                 console.register(name, process)
             if ready is not None:
-                threading.Thread(target=forward_paper_output, args=(process.stdout, ready),
+                pattern = PAPER_DONE if name in PAPER_BACKENDS else VELOCITY_DONE
+                threading.Thread(target=forward_server_output, args=(process.stdout, ready, pattern),
                                  daemon=True).start()
-                print("Waiting for Paper to finish loading the world...", flush=True)
+                if name in PAPER_BACKENDS:
+                    print("Waiting for Paper to finish loading the world...", flush=True)
+                else:
+                    print("Waiting for Velocity to finish starting...", flush=True)
 
-            if name != SERVERS[-1]:
-                port = 25566 if name == "limbo" else read_backend_port()
-                exited = wait_for_backend(processes, name, port, ready)
-                if exited is not None or stop_requested_now():
-                    return processes, exited
-                if ready is not None:
-                    print("Paper is ready and accepting connections.", flush=True)
+            port = 25566 if name == "limbo" else read_backend_port() if name in PAPER_BACKENDS else None
+            exited = wait_for_backend(processes, name, port, ready)
+            if exited is not None or stop_requested_now():
+                return processes, exited
+            if name in PAPER_BACKENDS:
+                print("Paper is ready and accepting connections.", flush=True)
+            elif name == "velocity":
+                print("Velocity is ready.", flush=True)
 
         return processes, None
     except OSError:
@@ -377,21 +386,26 @@ def supervise(java, backend_port):
         )
 
     restart_delay = INITIAL_RESTART_DELAY_SECONDS
+    early_failures = 0
+    proxy_first = False
+    result = 0
     console = ConsoleRouter()
     console.start()
     try:
         while not stop_requested_now():
-            started_at = time.monotonic()
+            ready_at = None
             try:
-                processes, exited = run_servers(java, console)
+                processes, exited = run_servers(java, console, proxy_first=proxy_first)
             except OSError as error:
                 print(f"Error: Could not start a server: {error}", file=sys.stderr)
                 processes = []
                 exited = ("server process", 1)
 
             if exited is None and not stop_requested_now():
+                ready_at = time.monotonic()
                 exited = monitor_servers(processes, backend_port)
 
+            stable = ready_at is not None and time.monotonic() - ready_at >= STABLE_UPTIME_SECONDS
             if not stop_requested_now():
                 name, return_code = exited or ("server startup", 1)
                 if return_code in (143, -15, 137, -9):
@@ -402,8 +416,19 @@ def supervise(java, backend_port):
             stop_processes([process for _, process in processes])
             if stop_requested_now():
                 break
-            if time.monotonic() - started_at >= 60:
+            if stable:
+                early_failures = 0
                 restart_delay = INITIAL_RESTART_DELAY_SECONDS
+            early_failures += 1
+            if early_failures >= MAX_EARLY_FAILURES:
+                print(f"Error: {early_failures} consecutive early failures. Automatic restarts stopped. "
+                      "Review the preceding error and system logs before starting again.",
+                      file=sys.stderr, flush=True)
+                result = 1
+                break
+            if not proxy_first and name == "server" and return_code in (143, -15):
+                proxy_first = True
+                print("Retrying with Velocity fully initialized before starting Paper.", flush=True)
             print(f"Retrying in {restart_delay} seconds...", flush=True)
             if not wait_for_stop(restart_delay):
                 restart_delay = min(restart_delay * 2, MAX_RESTART_DELAY_SECONDS)
@@ -411,6 +436,7 @@ def supervise(java, backend_port):
         for signum, handler in previous_handlers.items():
             signal.signal(signum, handler)
         print("Stopping servers...", flush=True)
+    return result
 
 
 def wait_for_stop(seconds):
@@ -501,6 +527,8 @@ def start_background():
     STOP_FILE.unlink(missing_ok=True)
 
     try:
+        production.update_surface_alignment()
+        production.update_managed_plugins()
         with LOG_FILE.open("a", encoding="utf-8") as log_file:
             options = {
                 "cwd": ROOT,
@@ -518,9 +546,10 @@ def start_background():
                 [sys.executable, str(Path(__file__).resolve()), "--_supervise"],
                 **options,
             )
-    except OSError:
+    except (OSError, ValueError) as error:
         release_supervisor(os.getpid())
-        raise
+        print(f"Error: Could not start the background supervisor: {error}", file=sys.stderr)
+        return 1
 
     PID_FILE.write_text(f"{process.pid}\n", encoding="ascii")
     print(
@@ -562,8 +591,7 @@ def run_background_supervisor():
 
         backend_port = read_backend_port()
         paper_memory()
-        supervise(java, backend_port)
-        return 0
+        return supervise(java, backend_port)
     except (OSError, ValueError) as error:
         print(
             f"Error: Could not configure the server supervisor: {error}",
@@ -646,10 +674,15 @@ def main():
     if not claim_supervisor(os.getpid()):
         return 1
     try:
-        supervise(java, backend_port)
+        try:
+            production.update_surface_alignment()
+            production.update_managed_plugins()
+        except (OSError, ValueError) as error:
+            print(f"Error: Could not update the production runtime: {error}", file=sys.stderr)
+            return 1
+        return supervise(java, backend_port)
     finally:
         release_supervisor(os.getpid())
-    return 0
 
 
 if __name__ == "__main__":

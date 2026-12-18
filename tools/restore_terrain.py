@@ -157,25 +157,7 @@ def world_lock(runtime):
 
 
 def save_runtime(runtime, backup):
-    """Write and verify a private full backup before touching terrain."""
-    partial = backup.with_suffix(backup.suffix + ".partial")
-    def omit_lock(info):
-        return None if info.name.endswith("/session.lock") else info
-
-    fd = os.open(partial, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
-    with os.fdopen(fd, "wb") as output, tarfile.open(fileobj=output, mode="w:gz") as archive:
-        archive.add(runtime, arcname="production", filter=omit_lock)
-    with tarfile.open(partial, "r|gz") as archive:
-        found = set()
-        for member in archive:
-            found.add(member.name)
-            if member.isfile():
-                with archive.extractfile(member) as stream:
-                    while stream.read(1024 * 1024):
-                        pass
-    if not {"production/.unified-runtime", "production/server/world/level.dat"} <= found:
-        raise ValueError(f"Backup verification failed; partial backup retained at {partial}")
-    partial.rename(backup)
+    return production.save_runtime(runtime, backup)
 
 
 def stage_files(source, entries, stage):

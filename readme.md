@@ -68,6 +68,12 @@ resource usage and those counters if the process keeps restarting. The Java
 services run in separate process groups so terminal signals are managed by the
 supervisor. A signal sent directly to a Java process can still stop it.
 
+After an early Paper termination, startup retries once with Velocity initialized
+first. Three consecutive failures before 60 seconds of stable operation stop
+automatic retries. If this happens, inspect the reported error and Codespaces
+system logs before starting again. During the alternate startup, wait for
+`Paper is ready and accepting connections` before joining.
+
 Avoid `git add .` while the server is running. The runtime and source folders can
 contain player data, authentication databases and logs. Review `git status` and
 stage only the code or configuration files you intend to publish.
@@ -87,6 +93,19 @@ Village with villagers and companions.
 - Optional village scenes are stored in `plugins/SurvivalPlus/village-scenes.yml`.
   NPC skins use the signed-profile integration in `proxy-npc-skins/README.md`.
   Paper and Velocity need access to the shared NPC profile directory.
+- Sakura Village now checks the full building area for dry, level ground and
+  grades the surface before placing cottages. An operator can run
+  `/village rebuild` to create a new surface village and move its NPCs there.
+  The old buildings and any player changes remain in place. Existing villages
+  are left untouched until an operator requests a rebuild.
+- Startup installs updates to the bundled `SurvivalPlus.jar` and keeps the
+  previous version in `.production/migrations/plugin-backups/`.
+- A locally generated datapack aligns new Dungeons and Taverns witch villas
+  to the surface. Other structures retain their original placement rules.
+  Existing chunks remain unchanged. Before enabling the pack, startup saves a
+  verified full runtime backup in `recovery-backups/` and the previous
+  `level.dat` in `.production/migrations/surface-alignment/`. Allow enough
+  disk space and time for this one-time backup.
 - See `MOD_COMPATIBILITY.md`, `DEVELOPMENT_ROADMAP.md` and
   `PERFORMANCE_BENCHMARKS.md` for what works on which client.
 

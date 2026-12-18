@@ -1,6 +1,8 @@
 package local.server.survivalplus.npc;
 
 import org.bukkit.Bukkit;
+import org.bukkit.Chunk;
+import org.bukkit.HeightMap;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
@@ -8,8 +10,10 @@ import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.util.Vector;
+import org.bukkit.util.BoundingBox;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
@@ -18,6 +22,7 @@ final class Village {
     static final int HOUSES = 6;
     static final int RADIUS = 18;
     private static final int CLEAR = 30;
+    private static final int SEARCH_RADIUS = 24;
 
     private Village() {
     }
@@ -42,45 +47,78 @@ final class Village {
         return new Vector(Math.cos(a), 0, Math.sin(a));
     }
 
-    /** Finds ungenerated dry ground so the village cannot overwrite existing builds. */
+    /** Finds a dry, reasonably level site before changing any blocks. */
     static CompletableFuture<Location> build(World w, Plugin plugin) {
-        Location spawn = w.getSpawnLocation();
-        Location site = findUnexploredSite(w, spawn);
-        if (site == null) {
+        List<Location> sites = findUnexploredSites(w, w.getSpawnLocation());
+        if (sites.isEmpty()) {
             return CompletableFuture.failedFuture(new IllegalStateException(
                     "No unexplored village site found. Explore farther or configure a suitable site before rebuilding."));
         }
+        return trySite(w, plugin, sites, 0);
+    }
+
+    private static CompletableFuture<Location> trySite(World w, Plugin plugin, List<Location> sites, int index) {
+        if (index == sites.size()) {
+            return CompletableFuture.failedFuture(new IllegalStateException(
+                    "No flat, dry, structure-free village site found in the searched area."));
+        }
+        Location site = sites.get(index);
         int ox = site.getBlockX();
         int oz = site.getBlockZ();
-        // Load (and generate) the area off the main thread first, then build in one go on it.
-        List<CompletableFuture<?>> chunks = new ArrayList<>();
-        for (int cx = (ox - CLEAR) >> 4; cx <= (ox + CLEAR) >> 4; cx++) {
-            for (int cz = (oz - CLEAR) >> 4; cz <= (oz + CLEAR) >> 4; cz++) {
+        if (!isFresh(w, ox, oz)) return trySite(w, plugin, sites, index + 1);
+        List<CompletableFuture<Chunk>> chunks = new ArrayList<>();
+        int extent = CLEAR + SEARCH_RADIUS;
+        for (int cx = (ox - extent) >> 4; cx <= (ox + extent) >> 4; cx++) {
+            for (int cz = (oz - extent) >> 4; cz <= (oz + extent) >> 4; cz++) {
                 chunks.add(w.getChunkAtAsync(cx, cz));
             }
         }
-        CompletableFuture<Location> done = new CompletableFuture<>();
-        CompletableFuture.allOf(chunks.toArray(CompletableFuture[]::new)).whenComplete((unused, error) -> {
-            if (error != null) {
-                done.completeExceptionally(error);
-                return;
-            }
+        return CompletableFuture.allOf(chunks.toArray(CompletableFuture[]::new)).thenCompose(unused -> {
+            CompletableFuture<Location> done = new CompletableFuture<>();
             Bukkit.getScheduler().runTask(plugin, () -> {
+                List<Chunk> tickets = new ArrayList<>();
                 try {
-                    done.complete(buildAt(w, ox, oz));
+                    for (var future : chunks) {
+                        Chunk chunk = future.join();
+                        if (chunk.addPluginChunkTicket(plugin)) tickets.add(chunk);
+                    }
+                    Location built = null;
+                    for (int attempt = -1; attempt < 8; attempt++) {
+                        double angle = attempt * Math.PI / 4;
+                        int x = ox + (attempt < 0 ? 0 : (int) Math.round(Math.cos(angle) * SEARCH_RADIUS));
+                        int z = oz + (attempt < 0 ? 0 : (int) Math.round(Math.sin(angle) * SEARCH_RADIUS));
+                        Surface surface = inspectSurface(w, x, z, plugin);
+                        if (surface == null || overlapsStructure(chunks, x, z, surface.level())) continue;
+                        built = buildAt(w, x, z, surface);
+                        break;
+                    }
+                    done.complete(built);
                 } catch (RuntimeException failure) {
                     done.completeExceptionally(failure);
+                } finally {
+                    for (Chunk chunk : tickets) chunk.removePluginChunkTicket(plugin);
                 }
             });
-        });
-        return done;
+            return done;
+        }).thenCompose(built -> built != null ? CompletableFuture.completedFuture(built)
+                : trySite(w, plugin, sites, index + 1));
     }
 
-    private static Location findUnexploredSite(World w, Location spawn) {
-        // Biome lookup reads the biome source without generating chunks.
-        for (int distance : new int[]{128, 512, 1024, 2048, 4096, 8192, 16384}) {
-            for (int direction = 0; direction < 8; direction++) {
-                double angle = direction * Math.PI / 4;
+    private static boolean isFresh(World w, int x, int z) {
+        int extent = CLEAR + SEARCH_RADIUS + 16;
+        for (int cx = (x - extent) >> 4; cx <= (x + extent) >> 4; cx++) {
+            for (int cz = (z - extent) >> 4; cz <= (z + extent) >> 4; cz++) {
+                if (w.isChunkGenerated(cx, cz)) return false;
+            }
+        }
+        return true;
+    }
+
+    private static List<Location> findUnexploredSites(World w, Location spawn) {
+        List<Location> sites = new ArrayList<>();
+        for (int distance : new int[]{128, 256, 512, 768, 1024, 1536, 2048, 3072, 4096, 6144, 8192, 12288, 16384}) {
+            for (int direction = 0; direction < 16; direction++) {
+                double angle = direction * Math.PI / 8;
                 Location probe = spawn.clone().add(Math.round(Math.cos(angle) * distance), 0,
                         Math.round(Math.sin(angle) * distance));
                 var found = w.locateNearestBiome(probe, 128, org.bukkit.block.Biome.PLAINS,
@@ -88,27 +126,110 @@ final class Village {
                         org.bukkit.block.Biome.SAVANNA, org.bukkit.block.Biome.FOREST);
                 if (found == null) continue;
                 Location site = found.getLocation();
-                if (!w.getWorldBorder().isInside(site)) continue;
-                int x = site.getBlockX();
-                int z = site.getBlockZ();
-                boolean fresh = true;
-                for (int cx = (x - CLEAR - 16) >> 4; cx <= (x + CLEAR + 16) >> 4 && fresh; cx++) {
-                    for (int cz = (z - CLEAR - 16) >> 4; cz <= (z + CLEAR + 16) >> 4; cz++) {
-                        if (w.isChunkGenerated(cx, cz)) {
-                            fresh = false;
-                            break;
-                        }
-                    }
-                }
-                if (fresh) return site;
+                int x = site.getBlockX(), z = site.getBlockZ();
+                if (!w.getWorldBorder().isInside(new Location(w, x - CLEAR - SEARCH_RADIUS, 0, z - CLEAR - SEARCH_RADIUS))
+                        || !w.getWorldBorder().isInside(new Location(w, x + CLEAR + SEARCH_RADIUS, 0, z + CLEAR + SEARCH_RADIUS))
+                        || !isFresh(w, x, z)) continue;
+                if (sites.stream().anyMatch(s -> Math.abs(s.getBlockX() - x) <= CLEAR * 3
+                        && Math.abs(s.getBlockZ() - z) <= CLEAR * 3)) continue;
+                sites.add(site);
+                if (sites.size() == 32) return sites;
             }
         }
-        return null;
+        return sites;
     }
 
-    private static Location buildAt(World w, int ox, int oz) {
-        int y = Math.max(w.getSeaLevel(), w.getHighestBlockYAt(ox, oz));
-        flatten(w, ox, y, oz);
+    private record Surface(int level, int[][] ground, int[][] top) {}
+
+    private static boolean overlapsStructure(List<CompletableFuture<Chunk>> chunks, int x, int z, int level) {
+        for (var chunk : chunks) {
+            for (var structure : chunk.join().getStructures()) {
+                if (structure.getPieces().isEmpty() && intersectsSite(structure.getBoundingBox(), x, z, level)) return true;
+                for (var piece : structure.getPieces()) {
+                    if (intersectsSite(piece.getBoundingBox(), x, z, level)) return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    private static boolean intersectsSite(BoundingBox box, int x, int z, int level) {
+        if (box.getMaxY() < level - 16) return false;
+        double dx = Math.max(0, Math.max(box.getMinX() - x, x - box.getMaxX()));
+        double dz = Math.max(0, Math.max(box.getMinZ() - z, z - box.getMaxZ()));
+        return dx * dx + dz * dz <= CLEAR * CLEAR;
+    }
+
+    private static boolean naturalGround(Material material) {
+        if (material.name().endsWith("_TERRACOTTA")) return true;
+        return switch (material) {
+            case GRASS_BLOCK, DIRT, DIRT_PATH, COARSE_DIRT, ROOTED_DIRT, PODZOL, MYCELIUM, MOSS_BLOCK,
+                 SAND, RED_SAND, SANDSTONE, RED_SANDSTONE, STONE, ANDESITE, DIORITE, GRANITE,
+                 SNOW_BLOCK, GRAVEL, CLAY, MUD, PACKED_MUD, MUDDY_MANGROVE_ROOTS, CALCITE, TUFF, DRIPSTONE_BLOCK, DEEPSLATE,
+                 TERRACOTTA -> true;
+            default -> false;
+        };
+    }
+
+    private static Surface inspectSurface(World w, int ox, int oz, Plugin plugin) {
+        int size = CLEAR * 2 + 1;
+        int[][] ground = new int[size][size], top = new int[size][size];
+        for (int[] row : ground) Arrays.fill(row, Integer.MIN_VALUE);
+        int[] core = new int[size * size];
+        int[] wetHeights = new int[size * size];
+        int count = 0;
+        int wetCore = 0;
+        for (int x = -CLEAR; x <= CLEAR; x++) {
+            for (int z = -CLEAR; z <= CLEAR; z++) {
+                double distance = Math.hypot(x, z);
+                if (distance > CLEAR) continue;
+                int highest = w.getHighestBlockYAt(ox + x, oz + z, HeightMap.WORLD_SURFACE);
+                int y = highest;
+                int water = 0;
+                while (y > Math.max(w.getMinHeight() + 5, highest - 48)) {
+                    Material type = w.getBlockAt(ox + x, y, oz + z).getType();
+                    if (naturalGround(type)) break;
+                    if (type == Material.WATER || type == Material.BUBBLE_COLUMN) water++;
+                    else if (type == Material.LAVA || type == Material.BEDROCK || type == Material.BARRIER) break;
+                    y--;
+                }
+                Material groundType = w.getBlockAt(ox + x, y, oz + z).getType();
+                boolean valid = naturalGround(groundType) && y >= w.getMinHeight() + 5
+                        && y <= w.getMaxHeight() - 12 && highest - y <= 48 && water <= 16;
+                if (!valid) {
+                    if (distance <= VillageTerrain.CORE_RADIUS) {
+                        plugin.getLogger().info("Skipping village site " + ox + ", " + oz + " at " + (ox + x) + ", " + (oz + z)
+                                + " with surface " + groundType + " at " + y + " (top " + highest + ").");
+                        return null;
+                    }
+                    continue;
+                }
+                ground[x + CLEAR][z + CLEAR] = y;
+                top[x + CLEAR][z + CLEAR] = highest;
+                if (distance <= VillageTerrain.CORE_RADIUS) {
+                    if (water > 0) wetHeights[wetCore++] = y;
+                    else core[count++] = y;
+                }
+            }
+        }
+        if (wetCore > (count + wetCore) / 5) {
+            plugin.getLogger().info("Skipping wet village site " + ox + ", " + oz + ".");
+            return null;
+        }
+        Integer level = VillageTerrain.level(Arrays.copyOf(core, count));
+        if (level == null) {
+            plugin.getLogger().info("Skipping steep village site " + ox + ", " + oz + ".");
+            return null;
+        }
+        for (int i = 0; i < wetCore; i++) {
+            if (level - wetHeights[i] > 20) return null;
+        }
+        return new Surface(level, ground, top);
+    }
+
+    private static Location buildAt(World w, int ox, int oz, Surface surface) {
+        int y = surface.level();
+        flatten(w, ox, oz, surface);
         plaza(w, ox, y, oz);
         Material[][] features = {
                 {Material.ANVIL, Material.FURNACE},             // Rin
@@ -134,25 +255,26 @@ final class Village {
         return v.getZ() > 0 ? BlockFace.SOUTH : BlockFace.NORTH;
     }
 
-    private static void flatten(World w, int ox, int y, int oz) {
+    private static void flatten(World w, int ox, int oz, Surface surface) {
         for (int x = -CLEAR; x <= CLEAR; x++) {
             for (int z = -CLEAR; z <= CLEAR; z++) {
                 double dist = Math.sqrt(x * x + z * z);
-                if (dist > CLEAR) {
-                    continue;
+                int original = surface.ground()[x + CLEAR][z + CLEAR];
+                if (dist > CLEAR || original == Integer.MIN_VALUE) continue;
+                // Leave steep terrain outside the building area untouched.
+                if (dist > VillageTerrain.CORE_RADIUS && Math.abs(original - surface.level()) > 12) continue;
+                int y = VillageTerrain.gradedHeight(original, surface.level(), dist);
+                int bx = ox + x, bz = oz + z;
+                for (int by = original + 1; by < y; by++) {
+                    w.getBlockAt(bx, by, bz).setType(Material.DIRT, false);
                 }
-                int edge = (int) Math.max(0, dist - (CLEAR - 6)); // soften the rim
-                for (int dy = -4; dy <= 14; dy++) {
-                    Block b = w.getBlockAt(ox + x, y + dy, oz + z);
-                    if (dy < -edge) {
-                        if (!b.getType().isSolid()) {
-                            b.setType(Material.DIRT, false);
-                        }
-                    } else if (dy == -edge && dy <= 0) {
-                        b.setType(Material.GRASS_BLOCK, false);
-                    } else if (dy > 0 && dy > -edge) {
-                        b.setType(Material.AIR, false);
-                    }
+                for (int by = y + 1; by <= surface.top()[x + CLEAR][z + CLEAR]; by++) {
+                    w.getBlockAt(bx, by, bz).setType(Material.AIR, false);
+                }
+                w.getBlockAt(bx, y, bz).setType(Material.GRASS_BLOCK, false);
+                for (int by = y - 1; by >= y - 4; by--) {
+                    Block below = w.getBlockAt(bx, by, bz);
+                    if (!below.getType().isSolid()) below.setType(Material.DIRT, false);
                 }
             }
         }

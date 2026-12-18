@@ -3,6 +3,7 @@
 
 import argparse
 import os
+import re
 import shutil
 import signal
 import socket
@@ -45,8 +46,37 @@ PAPER_BACKENDS = ("server",)
 RESERVED_MB = 2048  # OS + Velocity (512M) + limbo (256M) + headroom
 
 
+def cgroup_memory_dirs(root=Path("/sys/fs/cgroup"), membership=Path("/proc/self/cgroup")):
+    """Return visible memory cgroups, including parents that may impose limits."""
+    directories = {root, root / "memory"}
+    try:
+        lines = membership.read_text().splitlines()
+    except OSError:
+        return directories
+    for line in lines:
+        fields = line.split(":", 2)
+        if len(fields) != 3:
+            continue
+        _, controllers, location = fields
+        if controllers == "":
+            base = root
+        elif "memory" in controllers.split(","):
+            base = root / "memory"
+        else:
+            continue
+        candidate = (base / location.lstrip("/")).resolve()
+        base = base.resolve()
+        if not candidate.is_relative_to(base):
+            continue
+        while candidate != base:
+            directories.add(candidate)
+            candidate = candidate.parent
+        directories.add(base)
+    return directories
+
+
 def total_memory_mb():
-    """Host RAM, or the container limit when that is smaller; None if unknown."""
+    """Use the smallest visible host or cgroup memory limit."""
     limits = []
     try:
         for line in Path("/proc/meminfo").read_text().splitlines():
@@ -54,29 +84,54 @@ def total_memory_mb():
                 limits.append(int(line.split()[1]) // 1024)
     except OSError:
         pass
-    try:
-        value = Path("/sys/fs/cgroup/memory.max").read_text().strip()
-        if value.isdigit():
-            limits.append(int(value) // (1024 * 1024))
-    except OSError:
-        pass
+    for directory in cgroup_memory_dirs():
+        for filename in ("memory.max", "memory.limit_in_bytes"):
+            try:
+                value = (directory / filename).read_text().strip()
+                if value.isdigit() and int(value) > 0:
+                    limits.append(int(value) // (1024 * 1024))
+            except OSError:
+                pass
     return min(limits) if limits else None
 
 
 def paper_memory():
     if os.environ.get("PAPER_MEMORY"):
-        return os.environ["PAPER_MEMORY"]
+        value = os.environ["PAPER_MEMORY"]
+        memory_bytes(value)
+        return value
     total = total_memory_mb()
     if total is None:
         return "2G"
     share = (total - RESERVED_MB) // len(PAPER_BACKENDS)
-    return f"{max(1024, min(share, 8192))}M"
+    return f"{max(1024, min(share, 4096))}M"
+
+
+def memory_bytes(value):
+    match = re.fullmatch(r"([1-9][0-9]*)([kKmMgG]?)", value)
+    if not match:
+        raise ValueError("PAPER_MEMORY must be a positive JVM size such as 2G or 2048M")
+    return int(match[1]) * {"": 1, "k": 1024, "m": 1024**2, "g": 1024**3}[match[2].lower()]
+
+
+def memory_diagnostics():
+    """Read cgroup counters useful when a process is terminated during startup."""
+    results = []
+    for directory in sorted(cgroup_memory_dirs()):
+        for filename in ("memory.current", "memory.max", "memory.events", "memory.failcnt"):
+            try:
+                value = (directory / filename).read_text().strip().replace("\n", ", ")
+            except OSError:
+                continue
+            results.append(f"{directory}/{filename}={value}")
+    return "; ".join(results) or "cgroup memory counters unavailable"
 
 
 def jvm_flags(name):
     if name in PAPER_BACKENDS:
         memory = paper_memory()
-        return [f"-Xms{memory}", f"-Xmx{memory}", *G1_FLAGS]
+        initial = min(512 * 1024**2, memory_bytes(memory))
+        return [f"-Xms{initial}", f"-Xmx{memory}", *G1_FLAGS]
     return {"velocity": ["-Xmx512M"], "limbo": ["-Xmx256M"]}.get(name, [])
 
 
@@ -176,6 +231,7 @@ def run_servers(java):
 
             if name in PAPER_BACKENDS:
                 (production.RUNTIME / name / "logs").mkdir(parents=True, exist_ok=True)
+                print(f"Paper maximum heap {paper_memory()}, initial heap at most 512M.", flush=True)
             print(f"Starting {name}...", flush=True)
             process = subprocess.Popen(
                 [java, *jvm_flags(name), "-jar", "server.jar"],
@@ -230,6 +286,8 @@ def supervise(java, backend_port):
                 break
 
             name, return_code = exited or ("server startup", 1)
+            if return_code in (143, -15, 137, -9):
+                print(f"Process termination diagnostics: {memory_diagnostics()}", file=sys.stderr, flush=True)
             print(
                 f"Error: The {name} process exited "
                 f"(exit code {return_code}); restarting all servers.",
@@ -395,6 +453,7 @@ def run_background_supervisor():
                 return 1
 
         backend_port = read_backend_port()
+        paper_memory()
         supervise(java, backend_port)
         return 0
     except (OSError, ValueError) as error:
@@ -468,6 +527,7 @@ def main():
 
     try:
         backend_port = read_backend_port()
+        paper_memory()
     except (OSError, ValueError) as error:
         print(
             f"Error: Could not configure the server supervisor: {error}",

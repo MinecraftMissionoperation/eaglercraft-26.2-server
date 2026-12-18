@@ -238,12 +238,37 @@ def initialize(source, destination):
         work.rename(destination)
 
 
+def update_legacy_game_rules(runtime):
+    """Update the bundled 1.21.5 function in an already initialized runtime."""
+    function = runtime / "server/world/datapacks/entity-cramming/data/eaglercraft/function/load.mcfunction"
+    if not function.is_file():
+        return
+    original = function.read_bytes()
+    updated = original.replace(b"gamerule maxEntityCramming ", b"gamerule minecraft:max_entity_cramming ")
+    updated = updated.replace(b"gamerule sendCommandFeedback ", b"gamerule minecraft:send_command_feedback ")
+    if updated == original:
+        return
+    backup = runtime / "migrations/entity-cramming-load.pre-26.2.mcfunction"
+    backup.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        with backup.open("xb") as saved:
+            saved.write(original)
+    except FileExistsError:
+        pass
+    with tempfile.NamedTemporaryFile(dir=function.parent, delete=False) as temporary:
+        temporary.write(updated)
+        temporary_path = Path(temporary.name)
+    temporary_path.replace(function)
+    print("Updated legacy game rules for Paper 26.2.", flush=True)
+
+
 def ensure():
     if RUNTIME.exists():
         if not (RUNTIME / ".unified-runtime").is_file():
             raise ValueError(f"Unrecognized runtime directory: {RUNTIME}")
-        return
-    initialize(Path(os.environ.get("EAGLER_SOURCE", ROOT)), RUNTIME)
+    else:
+        initialize(Path(os.environ.get("EAGLER_SOURCE", ROOT)), RUNTIME)
+    update_legacy_game_rules(RUNTIME)
 
 
 if __name__ == "__main__":

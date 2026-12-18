@@ -1,50 +1,42 @@
-# Minecraft Server Setup (v1.21.5)
+# Eaglercraft Unified Survival 26.2
 
-This repository contains the configuration for a **Velocity-proxied Minecraft server** with multiple backend servers.
+Velocity and NanoLimbo handle authentication. One Paper backend hosts survival,
+SurvivalPlus, enhanced world generation and the additional realms.
 
-## PLEASE NOTE:
+## Start
 
-this repository is a 1.21.5 server, I am currently working to get it to 26.2!
-
----
-
-# 🚀 Quick Start
-
-## 1. **Start the Servers**
-Make sure Java and Python 3 are installed, then run this from the repository folder:
+Install Python 3 and Java 25, or use Docker Compose. From the repository folder
+run the following in Codespaces or Linux.
 
 ```bash
-python3 startup.py --background
+PAPER_MEMORY=2G python3 startup.py
 ```
 
-This starts a detached supervisor, which restarts all three servers if a process
-exits or the Paper backend stops accepting connections. It retries failed starts
-with a delay and remains running after the terminal closes. To stop it
-intentionally, run:
+Use `Ctrl+C` to stop. For a detached supervisor use `python3 startup.py --background`
+and `python3 startup.py --stop`. On Windows use `py` in place of `python3`.
+Without Java on the PATH, startup uses Docker Compose. Use `--docker` to select it
+explicitly, including when stopping a Docker deployment.
 
-```bash
-python3 startup.py --stop
-```
+The first launch downloads hash-verified files from `content.lock.json` and copies
+the source worlds and configuration into `.production/`. Paper may pause for
+30 seconds before upgrading that copy. Back up `.production/` regularly because
+it contains the live world and account data. The source worlds remain in place.
+Connect through Velocity on port `25567`.
 
-On Windows, use `py startup.py --background` and `py startup.py --stop`. For
-foreground operation, run `python3 startup.py`; press `Ctrl+C` to stop it.
+### Startup troubleshooting
 
-## Modded Survival server (Paper 26.2)
-A second backend in `modded/` runs **Paper 26.2** with new world generation
-(Terralith, Terratonic, Incendium, Nullscape, Structory, Dungeons and Taverns,
-Explorify, Towns and Towers) and the **SurvivalPlus** plugin from
-`survival-plus/`. That plugin adds skills, magic, runes, legendaries,
-backpacks, waystones, an economy, quests, pets, 7 realm worlds, bosses, and
-Sakura Village with villagers and companions. The original survival world is
-not touched. In game, type `/server modded` to go there and `/server survival`
-to come back.
+The default Paper heap is capped at 4G and starts at up to 512M. On a small
+Codespace, set `PAPER_MEMORY=2G` as shown above. Exit code 143 indicates termination
+by SIGTERM or an equivalent exit. It does not identify the sender. The supervisor
+prints available cgroup memory counters after a termination. Check Codespaces
+resource usage and those counters if the process keeps restarting.
 
-- `startup.py` downloads the server jar, plugins and datapacks on first start
-  (`fetch_content.py`, pinned and hash-checked in `content.lock.json`). Some
-  datapack licenses don't allow them to be committed.
-- Each Paper server's heap is sized from the machine's RAM automatically. Set
-  `PAPER_MEMORY=4G` (for example) to override it. GC pauses are logged to
-  `<server>/logs/gc.log`.
+## SurvivalPlus
+
+SurvivalPlus from `survival-plus/` adds skills, magic, runes, legendaries,
+backpacks, waystones, an economy, quests, pets, seven realms, bosses and Sakura
+Village with villagers and companions.
+
 - To rebuild the plugin: `cd survival-plus && gradle build` (Java 25), then copy
   `build/libs/SurvivalPlus.jar` into `modded/plugins/`.
 - Player commands: `/skills /quests /achievements /bal /sell /market /realm

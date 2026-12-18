@@ -14,6 +14,9 @@ PAPER_MEMORY=2G python3 startup.py
 
 Use `Ctrl+C` to stop. For a detached supervisor use `python3 startup.py --background`
 and `python3 startup.py --stop`. On Windows use `py` in place of `python3`.
+In the foreground, enter Paper console commands directly. Prefix a command with
+`@velocity` or `@limbo` to send it to that service instead. Each service has its
+own input stream and process group.
 Without Java on the PATH, startup uses Docker Compose. Use `--docker` to select it
 explicitly, including when stopping a Docker deployment.
 
@@ -61,7 +64,13 @@ The default Paper heap is capped at 4G and starts at up to 512M. On a small
 Codespace, set `PAPER_MEMORY=2G` as shown above. Exit code 143 indicates termination
 by SIGTERM or an equivalent exit. It does not identify the sender. The supervisor
 prints available cgroup memory counters after a termination. Check Codespaces
-resource usage and those counters if the process keeps restarting.
+resource usage and those counters if the process keeps restarting. The Java
+services run in separate process groups so terminal signals are managed by the
+supervisor. A signal sent directly to a Java process can still stop it.
+
+Avoid `git add .` while the server is running. The runtime and source folders can
+contain player data, authentication databases and logs. Review `git status` and
+stage only the code or configuration files you intend to publish.
 
 ## SurvivalPlus
 

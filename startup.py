@@ -161,6 +161,85 @@ def stop_processes(processes):
                 except ProcessLookupError:
                     pass
                 process.wait()
+        if process.stdin is not None:
+            try:
+                process.stdin.close()
+            except (OSError, ValueError):
+                pass
+
+
+class ConsoleRouter:
+    """Give each Java process its own input stream and route operator commands."""
+
+    def __init__(self):
+        self.targets = {}
+        self.lock = threading.Lock()
+
+    def register(self, name, process):
+        with self.lock:
+            self.targets[name] = process
+
+    def clear(self):
+        with self.lock:
+            self.targets.clear()
+
+    def send(self, line):
+        target = "server"
+        command = line.strip()
+        if not command:
+            return
+        prefix, _, remainder = command.partition(" ")
+        aliases = {"@paper": "server", "@velocity": "velocity", "@limbo": "limbo"}
+        if prefix in aliases:
+            target, command = aliases[prefix], remainder.strip()
+        if not command:
+            return
+        with self.lock:
+            process = self.targets.get(target)
+            if process is None or process.poll() is not None or process.stdin is None:
+                print(f"Console target {target} is not running.", file=sys.stderr, flush=True)
+                return
+            try:
+                process.stdin.write(command + "\n")
+                process.stdin.flush()
+            except (OSError, ValueError, UnicodeError) as error:
+                print(f"Could not send command to {target}: {error}", file=sys.stderr, flush=True)
+
+    def read_input(self, descriptor, encoding):
+        # Read the descriptor directly so a blocked console read cannot hold the
+        # interpreter's buffered stdin lock during shutdown.
+        pending = b""
+        try:
+            while not stop_requested_now():
+                chunk = os.read(descriptor, 4096)
+                if not chunk:
+                    if pending:
+                        self.send(pending.decode(encoding, errors="replace"))
+                    return
+                pending += chunk
+                while b"\n" in pending:
+                    line, pending = pending.split(b"\n", 1)
+                    self.send(line.decode(encoding, errors="replace"))
+        except (OSError, ValueError):
+            return
+
+    def start(self):
+        try:
+            descriptor = sys.stdin.fileno()
+            encoding = sys.stdin.encoding or "utf-8"
+        except (AttributeError, OSError, ValueError):
+            return
+        threading.Thread(target=self.read_input, args=(descriptor, encoding), daemon=True).start()
+
+
+def child_process_options():
+    """Keep terminal signals and input under the supervisor's control."""
+    options = {"stdin": subprocess.PIPE, "text": True, "encoding": "utf-8", "errors": "replace"}
+    if os.name == "posix":
+        options["start_new_session"] = True
+    elif os.name == "nt":
+        options["creationflags"] = subprocess.CREATE_NEW_PROCESS_GROUP
+    return options
 
 
 def request_stop(signum, frame):
@@ -247,7 +326,7 @@ def wait_for_processes(processes, seconds):
     return None
 
 
-def run_servers(java):
+def run_servers(java, console=None):
     processes = []
     try:
         for name in SERVERS:
@@ -259,12 +338,14 @@ def run_servers(java):
                 print(f"Paper maximum heap {paper_memory()}, initial heap at most 512M.", flush=True)
             print(f"Starting {name}...", flush=True)
             ready = threading.Event() if name in PAPER_BACKENDS else None
-            options = {"cwd": production.RUNTIME / name}
+            options = {**child_process_options(), "cwd": production.RUNTIME / name}
             if ready is not None:
                 options.update(stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                               text=True, encoding="utf-8", errors="replace", bufsize=1)
+                               bufsize=1)
             process = subprocess.Popen([java, *jvm_flags(name), "-jar", "server.jar"], **options)
             processes.append((name, process))
+            if console is not None:
+                console.register(name, process)
             if ready is not None:
                 threading.Thread(target=forward_paper_output, args=(process.stdout, ready),
                                  daemon=True).start()
@@ -296,11 +377,13 @@ def supervise(java, backend_port):
         )
 
     restart_delay = INITIAL_RESTART_DELAY_SECONDS
+    console = ConsoleRouter()
+    console.start()
     try:
         while not stop_requested_now():
             started_at = time.monotonic()
             try:
-                processes, exited = run_servers(java)
+                processes, exited = run_servers(java, console)
             except OSError as error:
                 print(f"Error: Could not start a server: {error}", file=sys.stderr)
                 processes = []
@@ -315,6 +398,7 @@ def supervise(java, backend_port):
                     print(f"Process termination diagnostics: {memory_diagnostics()}", file=sys.stderr, flush=True)
                 print(f"Error: {name} failed (code {return_code}); stopping servers for restart.",
                       file=sys.stderr, flush=True)
+            console.clear()
             stop_processes([process for _, process in processes])
             if stop_requested_now():
                 break

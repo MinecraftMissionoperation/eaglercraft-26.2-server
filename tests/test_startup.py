@@ -99,6 +99,10 @@ class StartupReadinessTests(unittest.TestCase):
         self.assertEqual([name for name, _ in started], ["limbo", "server", "velocity"])
         self.assertIsNotNone(wait.call_args_list[1].args[3])
         self.assertEqual(popen.call_args_list[1].kwargs["stdout"], subprocess.PIPE)
+        for call in popen.call_args_list:
+            self.assertEqual(call.kwargs["stdin"], subprocess.PIPE)
+            if os.name == "posix":
+                self.assertTrue(call.kwargs["start_new_session"])
 
     def test_transient_listener_failure_does_not_restart(self):
         failures = startup.BACKEND_PORT_FAILURE_LIMIT - 1
@@ -107,6 +111,37 @@ class StartupReadinessTests(unittest.TestCase):
              patch.object(startup, "backend_listening", side_effect=[False] * failures + [True]), \
              patch.object(startup.time, "sleep"):
             self.assertEqual(startup.monitor_servers([], 25565), ("server", 2))
+
+
+class ConsoleRoutingTests(unittest.TestCase):
+    def test_commands_go_to_one_process(self):
+        console = startup.ConsoleRouter()
+        targets = {}
+        for name in ("server", "velocity", "limbo"):
+            process = Mock()
+            process.poll.return_value = None
+            process.stdin = io.StringIO()
+            console.register(name, process)
+            targets[name] = process
+        console.send("say hello")
+        console.send("@velocity plugins")
+        console.send("@limbo help")
+        self.assertEqual(targets["server"].stdin.getvalue(), "say hello\n")
+        self.assertEqual(targets["velocity"].stdin.getvalue(), "plugins\n")
+        self.assertEqual(targets["limbo"].stdin.getvalue(), "help\n")
+        console.clear()
+        with patch.object(startup.sys, "stderr", new_callable=io.StringIO) as errors:
+            console.send("say after shutdown")
+        self.assertIn("not running", errors.getvalue())
+
+    def test_input_relay_handles_split_lines_and_eof(self):
+        console = startup.ConsoleRouter()
+        with patch.object(startup, "stop_requested_now", return_value=False), \
+             patch.object(startup.os, "read", side_effect=[b"say hel", b"lo\n@velocity plugins\r\n", b""]), \
+             patch.object(console, "send") as send:
+            console.read_input(0, "utf-8")
+        self.assertEqual([call.args[0] for call in send.call_args_list],
+                         ["say hello", "@velocity plugins\r"])
 
 
 if __name__ == "__main__":

@@ -48,6 +48,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
 
@@ -63,13 +64,17 @@ public final class Npcs implements Listener {
     final Map<String, Character> characters = new LinkedHashMap<>();
     private final Map<String, Skin> skins = new HashMap<>();
     private final Map<String, NPC> spawned = new HashMap<>();
+    private final Map<UUID, QuestOffer> offers = new HashMap<>();
+    private record QuestOffer(String character, String quest) { }
     private final YamlConfiguration skinCache;
     private final File skinCacheFile;
     private final File villageFile;
     final Companions companions;
+    private final NpcSkinRegistry skinRegistry;
 
     public Npcs(SurvivalPlus plugin) {
         this.plugin = plugin;
+        skinRegistry = new NpcSkinRegistry(plugin);
         File chars = new File(plugin.getDataFolder(), "characters.yml");
         if (!chars.exists()) {
             plugin.saveResource("characters.yml", false);
@@ -118,8 +123,12 @@ public final class Npcs implements Listener {
                 return;
             }
             task.cancel();
-            setupVillage();
             loadSkins();
+            // Remove stale companions before starting new ones for online players.
+            for (NPC old : new ArrayList<>(NpcManager.getList())) {
+                if (old.getTags().contains(Companions.TAG)) remove(old);
+            }
+            setupVillage();
             companions.ready();
         }, 1L, 20L);
     }
@@ -153,14 +162,13 @@ public final class Npcs implements Listener {
                                 skinCache.set(key + ".value", skin.get().value());
                                 skinCache.set(key + ".signature", skin.get().signature());
                                 save(skinCache, skinCacheFile);
-                                refreshSkins();
+                                refreshSkin(file);
                             } else {
                                 plugin.getLogger().warning("Could not sign skin " + file + " through MineSkin; will retry next start.");
                             }
                         }));
             }
         }
-        refreshSkins();
     }
 
     private CompletableFuture<Optional<Skin>> sign(File f, int attempt) {
@@ -178,15 +186,26 @@ public final class Npcs implements Listener {
         return skins.get(c.outfits().get(Math.floorMod(outfit, c.outfits().size())));
     }
 
-    private void refreshSkins() {
-        spawned.forEach((id, npc) -> applySkin(npc, skin(characters.get(id), 0)));
-        companions.refreshSkins();
+    private void refreshSkin(String file) {
+        Location origin = villageOrigin();
+        for (Character c : characters.values()) {
+            if (origin != null && !c.outfits().isEmpty() && c.outfits().get(0).equals(file)) {
+                NPC old = spawned.remove(c.id());
+                if (old != null) {
+                    // A fresh UUID makes clients request the newly available skin.
+                    remove(old);
+                    spawnVillager(c, origin);
+                }
+            }
+        }
+        companions.refreshSkin(file);
     }
 
-    static void applySkin(NPC npc, Skin skin) {
+    void applySkin(NPC npc, Skin skin) {
         if (skin == null) {
             return;
         }
+        skinRegistry.publish(npc, skin);
         npc.setOption(NpcOption.SKIN, NpcSkin.of(skin));
         npc.updateSkin(Bukkit.getOnlinePlayers().toArray(Player[]::new));
     }
@@ -224,34 +243,37 @@ public final class Npcs implements Listener {
     private void spawnVillagers(Location origin) {
         // Villagers are recreated on every start from characters.yml, so edits apply and nothing goes stale.
         for (NPC old : new ArrayList<>(NpcManager.getList())) {
-            if (old.getTags().contains(TAG) || old.getTags().contains(Companions.TAG)) {
+            if (old.getTags().contains(TAG)) {
                 remove(old);
             }
         }
         spawned.clear();
-        List<Location> homes = Village.homes(origin);
         for (Character c : characters.values()) {
-            Location home = homes.get(c.home() < 0 ? homes.size() - 1 : Math.min(c.home(), homes.size() - 2));
-            NPC npc = new NPC(home, NpcName.of(Text.c(c.display() + " &7" + c.title())));
-            npc.addTag(TAG);
-            npc.addTag("sp:char:" + c.id());
-            npc.setOption(NpcOption.LOOK_AT_PLAYER, 6.0);
-            npc.addGoal(new WanderGoal(4, home.clone()));
-            applySkinQuiet(npc, skin(c, 0));
-            npc.setEnabled(true);
-            npc.startGoals();
-            npc.showNpcToAllPlayers();
-            spawned.put(c.id(), npc);
+            spawnVillager(c, origin);
         }
     }
 
-    private static void applySkinQuiet(NPC npc, Skin skin) {
+    private void spawnVillager(Character c, Location origin) {
+        List<Location> homes = Village.homes(origin);
+        Location home = homes.get(c.home() < 0 ? homes.size() - 1 : Math.min(c.home(), homes.size() - 2));
+        NPC npc = new NPC(home, NpcName.of(Text.c(c.display() + " &7" + c.title())));
+        npc.addTag(TAG);
+        npc.addTag("sp:char:" + c.id());
+        npc.setOption(NpcOption.LOOK_AT_PLAYER, 6.0);
+        npc.addGoal(new WanderGoal(4, home.clone()));
+        Skin skin = skin(c, 0);
         if (skin != null) {
+            skinRegistry.publish(npc, skin);
             npc.setOption(NpcOption.SKIN, NpcSkin.of(skin));
         }
+        npc.setEnabled(true);
+        npc.startGoals();
+        npc.showNpcToAllPlayers();
+        spawned.put(c.id(), npc);
     }
 
-    static void remove(NPC npc) {
+    void remove(NPC npc) {
+        skinRegistry.remove(npc);
         try {
             npc.delete();
         } catch (IOException | RuntimeException e) {
@@ -262,7 +284,7 @@ public final class Npcs implements Listener {
 
     public void shutdown() {
         companions.shutdown();
-        spawned.values().forEach(Npcs::remove);
+        spawned.values().forEach(this::remove);
         spawned.clear();
     }
 
@@ -314,6 +336,11 @@ public final class Npcs implements Listener {
             Bukkit.getScheduler().runTaskLater(plugin, () -> Text.send(p,
                     "&dSakura Village &7welcomes travellers! Type &e/village &7to visit, then talk to &dHana&7."), 60L);
         }
+    }
+
+    @EventHandler
+    public void onQuit(org.bukkit.event.player.PlayerQuitEvent e) {
+        offers.remove(e.getPlayer().getUniqueId());
     }
 
     @EventHandler
@@ -427,13 +454,22 @@ public final class Npcs implements Listener {
         if (c == null || !near(p, id)) {
             return;
         }
+        if ("accept".equals(choice)) {
+            QuestOffer offer = offers.get(p.getUniqueId());
+            Character.Quest current = currentQuest(p, c);
+            if (offer != null && offer.character().equals(id) && current != null && offer.quest().equals(current.id())) {
+                offers.remove(p.getUniqueId());
+                quest(p, c, true);
+            }
+            return;
+        }
+        if (!DialogueAccess.allows(c.dialogue(), friendship(p, id), choice)) return;
         if (choice.startsWith("goto:")) {
             node(p, c, choice.substring(5));
             return;
         }
         switch (choice) {
             case "quest" -> quest(p, c, false);
-            case "accept" -> quest(p, c, true);
             case "shop" -> shop(p, c);
             case "recruit" -> companions.recruit(p, c);
             case "outfit" -> companions.toggleOutfit(p, c);
@@ -486,6 +522,7 @@ public final class Npcs implements Listener {
         if (!q.id().equals(Data.of(p).getString(activePath))) {
             if (!accept) {
                 say(p, c, q.text());
+                offers.put(p.getUniqueId(), new QuestOffer(c.id(), q.id()));
                 p.sendMessage(Text.c(" &8[&aAccept&8]").clickEvent(ClickEvent.runCommand("/talk " + c.id() + " accept")));
                 return;
             }

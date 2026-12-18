@@ -155,7 +155,7 @@ final class Companions implements Listener {
         npc.addTag("sp:owner:" + p.getUniqueId());
         npc.setOption(NpcOption.LOOK_AT_PLAYER, 4.0);
         npc.setOption(NpcOption.EQUIPMENT, gear(p));
-        Npcs.applySkin(npc, npcs.skin(c, Data.of(p).getInt("npc." + c.id() + ".outfit")));
+        npcs.applySkin(npc, npcs.skin(c, Data.of(p).getInt("npc." + c.id() + ".outfit")));
         Goal attack = new AttackEntityGoal(new RegistryPredicate<>(FILTER, p.getUniqueId().toString()));
         attack.setPriority(Goal.Priority.HIGH);
         Goal follow = new FollowEntityGoal(p.getUniqueId());
@@ -172,7 +172,7 @@ final class Companions implements Listener {
     void dismiss(Player p, boolean forget) {
         NPC npc = active.remove(p.getUniqueId());
         if (npc != null) {
-            Npcs.remove(npc);
+            npcs.remove(npc);
         }
         if (forget) {
             Character c = npcs.characters.get(activeId(p));
@@ -183,14 +183,18 @@ final class Companions implements Listener {
         }
     }
 
-    void refreshSkins() {
-        active.forEach((owner, npc) -> {
+    void refreshSkin(String file) {
+        for (UUID owner : active.keySet().toArray(UUID[]::new)) {
             Player p = Bukkit.getPlayer(owner);
             Character c = p == null ? null : npcs.characters.get(activeId(p));
-            if (c != null) {
-                Npcs.applySkin(npc, npcs.skin(c, Data.of(p).getInt("npc." + c.id() + ".outfit")));
+            if (c != null && !c.outfits().isEmpty()) {
+                int outfit = Data.of(p).getInt("npc." + c.id() + ".outfit");
+                if (file.equals(c.outfits().get(Math.floorMod(outfit, c.outfits().size())))) {
+                    dismiss(p, false);
+                    summon(p);
+                }
             }
-        });
+        }
     }
 
     void toggleOutfit(Player p, Character c) {
@@ -198,7 +202,9 @@ final class Companions implements Listener {
         Data.of(p).set("npc." + c.id() + ".outfit", next % Math.max(1, c.outfits().size()));
         npcs.say(p, c, next % 2 == 1 ? "My festival outfit? Okay, I'll wear it when we travel together!" : "Back to my usual clothes!");
         if (c.id().equals(activeId(p))) {
-            refreshSkins();
+            // A new UUID also invalidates the browser's cached skin for the old NPC.
+            dismiss(p, false);
+            summon(p);
         }
     }
 
@@ -251,6 +257,7 @@ final class Companions implements Listener {
                         who.closeInventory();
                         dismiss(who, true);
                     } : null);
+            menu.lock(i);
         }
         java.util.List<String> bag = Data.of(p).getStringList("companion.bag");
         for (int i = 0; i < bag.size() && i < BAG_SIZE; i++) {
@@ -363,7 +370,7 @@ final class Companions implements Listener {
     }
 
     void shutdown() {
-        active.values().forEach(Npcs::remove);
+        active.values().forEach(npcs::remove);
         active.clear();
     }
 }

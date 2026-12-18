@@ -102,18 +102,34 @@ public final class Waystones implements Listener {
     }
 
     private void open(Player p, String here) {
+        open(p, here, 0);
+    }
+
+    private void open(Player p, String here, int page) {
         List<String> known = new ArrayList<>(Data.of(p).getStringList("waystones"));
         known.removeIf(k -> !store.contains(k));
         Data.of(p).set("waystones", known);
-        Menu menu = new Menu(Math.max(1, Math.min(6, (known.size() + 8) / 9)), "Waystones");
-        for (int i = 0; i < known.size() && i < 54; i++) {
-            String k = known.get(i);
+        int pages = Math.max(1, (known.size() + 44) / 45);
+        int selected = Math.max(0, Math.min(page, pages - 1));
+        Menu menu = new Menu(6, "Waystones (" + (selected + 1) + "/" + pages + ")");
+        int start = selected * 45;
+        for (int i = 0; i < 45 && start + i < known.size(); i++) {
+            String k = known.get(start + i);
             boolean current = k.equals(here);
             Location loc = location(k);
             String where = loc == null ? "&cworld not loaded" : "&7" + loc.getWorld().getName() + " " + loc.getBlockX() + ", " + loc.getBlockZ();
             menu.set(i, Items.icon(current ? Material.LODESTONE : Material.ENDER_PEARL, (current ? "&a" : "&b") + store.getString(k),
-                    where, current ? "&7You are here." : "&eClick to travel (1 level)"), current || loc == null ? null : v -> travel(v, loc));
+                    where, current ? "&7You are here." : "&eClick to travel (1 level)"), current || loc == null ? null : v -> {
+                        if (!store.contains(k) || location(k) == null) {
+                            Text.send(v, "&cThat waystone is no longer available.");
+                            open(v, here, selected);
+                        } else {
+                            travel(v, location(k));
+                        }
+                    });
         }
+        if (selected > 0) menu.set(45, Items.icon(Material.ARROW, "&ePrevious page"), v -> open(v, here, selected - 1));
+        if (selected + 1 < pages) menu.set(53, Items.icon(Material.ARROW, "&eNext page"), v -> open(v, here, selected + 1));
         menu.open(p);
     }
 
@@ -128,11 +144,17 @@ public final class Waystones implements Listener {
         }
         p.closeInventory();
         p.getWorld().spawnParticle(Particle.PORTAL, p.getLocation(), 60, 0.5, 1, 0.5);
-        to.setYaw(p.getLocation().getYaw());
-        p.teleportAsync(to).thenRun(() -> {
-            p.playSound(to, Sound.ENTITY_ENDERMAN_TELEPORT, 1f, 1f);
-            p.getWorld().spawnParticle(Particle.PORTAL, to, 60, 0.5, 1, 0.5);
-        });
+        Location destination = to.clone();
+        destination.setYaw(p.getLocation().getYaw());
+        p.teleportAsync(destination).whenComplete((success, error) -> Bukkit.getScheduler().runTask(SurvivalPlus.get(), () -> {
+            if (!Boolean.TRUE.equals(success)) {
+                if (!free) p.setLevel(p.getLevel() + 1);
+                Text.send(p, free ? "&cTravel failed." : "&cTravel failed. Your level was returned.");
+                return;
+            }
+            p.playSound(destination, Sound.ENTITY_ENDERMAN_TELEPORT, 1f, 1f);
+            destination.getWorld().spawnParticle(Particle.PORTAL, destination, 60, 0.5, 1, 0.5);
+        }));
     }
 
     @EventHandler(ignoreCancelled = true)

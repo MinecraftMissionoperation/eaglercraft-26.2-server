@@ -29,3 +29,14 @@ tasks.test {
 tasks.jar {
     archiveFileName.set("SurvivalPlus.jar")
 }
+
+// This plugin is installed only by the disposable integration test runner.
+val qa = sourceSets.create("qa") {
+    compileClasspath += sourceSets.main.get().output + sourceSets.main.get().compileClasspath
+}
+
+tasks.register<Jar>("qaJar") {
+    dependsOn(tasks.named(qa.classesTaskName))
+    from(qa.output)
+    archiveFileName.set("SurvivalPlusQA.jar")
+}

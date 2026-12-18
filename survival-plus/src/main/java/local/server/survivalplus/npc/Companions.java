@@ -17,6 +17,8 @@ import local.server.survivalplus.core.Items;
 import local.server.survivalplus.core.Menu;
 import local.server.survivalplus.core.Text;
 import local.server.survivalplus.quests.Quests;
+import local.server.survivalplus.travel.Compass;
+import local.server.survivalplus.travel.Waystones;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -26,8 +28,11 @@ import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.Enemy;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
+import org.bukkit.entity.Projectile;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.EquipmentSlot;
@@ -53,6 +58,7 @@ final class Companions implements Listener {
 
     private final Npcs npcs;
     private final Map<UUID, NPC> active = new HashMap<>();
+    private final Map<UUID, Long> lastGuardHit = new HashMap<>();
 
     Companions(Npcs npcs) {
         this.npcs = npcs;
@@ -61,7 +67,7 @@ final class Companions implements Listener {
             UUID owner = UUID.fromString(ownerId);
             return (SerializableBiPredicate<LivingEntity, NPC>) (target, npc) -> {
                 Player p = Bukkit.getPlayer(owner);
-                return p != null && target instanceof Enemy && !target.isDead() && target.getWorld() == p.getWorld()
+                return p != null && (target instanceof Enemy || Bosses.isBoss(target)) && !target.isDead() && target.getWorld() == p.getWorld()
                         && target.getLocation().distanceSquared(p.getLocation()) < 256
                         && !target.getPersistentDataContainer().has(Items.key("summoned"));
             };
@@ -77,6 +83,8 @@ final class Companions implements Listener {
                 dismiss(p, true);
             } else if (args.length == 1 && args[0].equalsIgnoreCase("summon")) {
                 summon(p);
+            } else if (args.length == 1 && args[0].equalsIgnoreCase("guide")) {
+                guide(p);
             } else {
                 menu(p, npcs.characters.get(id));
             }
@@ -171,6 +179,7 @@ final class Companions implements Listener {
 
     void dismiss(Player p, boolean forget) {
         NPC npc = active.remove(p.getUniqueId());
+        lastGuardHit.remove(p.getUniqueId());
         if (npc != null) {
             npcs.remove(npc);
         }
@@ -239,8 +248,9 @@ final class Companions implements Listener {
         if (p.isSneaking()) {
             menu(p, c);
         } else {
-            String[] lines = {"Ready when you are!", "Let's find some treasure!", "I've got your back.", "Isn't this place amazing?"};
-            npcs.say(p, c, lines[(int) (System.currentTimeMillis() / 1000 % lines.length)] + " &8(sneak + click for gear)");
+            java.util.List<String> lines = c.companionLines().isEmpty()
+                    ? java.util.List.of("Ready when you are!", "I've got your back.") : c.companionLines();
+            npcs.say(p, c, lines.get((int) (System.currentTimeMillis() / 1000 % lines.size())) + " &8(sneak + click for gear)");
         }
     }
 
@@ -252,6 +262,14 @@ final class Companions implements Listener {
         }
         String[] labels = {"&7Helmet", "&7Chestplate", "&7Leggings", "&7Boots", "&7Weapon (bow = ranged)"};
         for (int i = GEAR.length; i < 9; i++) {
+            if (i == 7 && c.id().equals("sora")) {
+                menu.set(i, Items.icon(Material.COMPASS, "&eAsk Sora for directions"), who -> {
+                    who.closeInventory();
+                    guide(who);
+                });
+                menu.lock(i);
+                continue;
+            }
             menu.set(i, Items.icon(Material.GRAY_STAINED_GLASS_PANE, i == 8 ? "&cDismiss " + c.name() : "&8Gear: slots 1-5", i == 8 ? "&7Sends them home" : String.join("&8, ", labels)),
                     i == 8 ? who -> {
                         who.closeInventory();
@@ -267,6 +285,25 @@ final class Companions implements Listener {
         }
         menu.editable(item -> true, inv -> saveMenu(p, inv));
         menu.open(p);
+    }
+
+    private void guide(Player p) {
+        if (!"sora".equals(activeId(p)) || !near(p)) {
+            Text.send(p, "&7Sora needs to be travelling nearby to offer directions.");
+            return;
+        }
+        Waystones.Destination destination = npcs.plugin.waystones().nearestAttuned(p);
+        Location target = destination == null ? p.getWorld().getSpawnLocation() : destination.location();
+        String name = destination == null ? "this world's spawn" : destination.name();
+        double dx = target.getX() - p.getLocation().getX();
+        double dz = target.getZ() - p.getLocation().getZ();
+        double distance = Math.hypot(dx, dz);
+        if (distance < 2) {
+            npcs.say(p, npcs.characters.get("sora"), "We're already at " + name + ".");
+        } else {
+            npcs.say(p, npcs.characters.get("sora"), name + " is "
+                    + Math.round(distance) + " blocks " + Compass.direction(dx, dz) + " of us.");
+        }
     }
 
     private void saveMenu(Player p, Inventory inv) {
@@ -296,6 +333,12 @@ final class Companions implements Listener {
 
     private void tick() {
         long now = System.currentTimeMillis();
+        if (ready) {
+            for (Player p : Bukkit.getOnlinePlayers()) {
+                if (activeId(p) != null && !active.containsKey(p.getUniqueId())
+                        && Data.of(p).getLong("companion.down_until") <= now) summon(p);
+            }
+        }
         for (Map.Entry<UUID, NPC> e : new HashMap<>(active).entrySet()) {
             Player p = Bukkit.getPlayer(e.getKey());
             NPC npc = e.getValue();
@@ -339,6 +382,36 @@ final class Companions implements Listener {
         }
     }
 
+    /** Hostile attacks on the owner also wear down a nearby companion. */
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onOwnerHurt(EntityDamageByEntityEvent e) {
+        if (!(e.getEntity() instanceof Player p) || e.getFinalDamage() <= 0) return;
+        org.bukkit.entity.Entity attacker = e.getDamager();
+        if (attacker instanceof Projectile projectile && projectile.getShooter() instanceof org.bukkit.entity.Entity shooter)
+            attacker = shooter;
+        if (!(attacker instanceof Enemy) && !Bosses.isBoss(attacker)) return;
+        NPC npc = active.get(p.getUniqueId());
+        if (npc == null || !near(p)) return;
+        long now = System.currentTimeMillis();
+        if (now - lastGuardHit.getOrDefault(p.getUniqueId(), 0L) < 2000) return;
+        lastGuardHit.put(p.getUniqueId(), now);
+        double remaining = npc.getCombatManager().getCurrentHealth() - Math.min(8, Math.max(1, e.getFinalDamage()));
+        if (remaining > 0) {
+            npc.getCombatManager().setCurrentHealth(remaining);
+        } else {
+            Bukkit.getScheduler().runTask(npcs.plugin, () -> {
+                if (active.get(p.getUniqueId()) == npc) knockout(p, npc);
+            });
+        }
+    }
+
+    private void knockout(Player p, NPC npc) {
+        Data.of(p).set("companion.down_until", System.currentTimeMillis() + KNOCKOUT_MS);
+        Text.send(p, "&c" + Text.plain(npc.getName()) + " &7was knocked out and will rest for 5 minutes.");
+        p.playSound(p.getLocation(), Sound.ENTITY_PLAYER_HURT, 1f, 1.4f);
+        dismiss(p, false);
+    }
+
     @EventHandler
     public void onDown(NpcDeathEvent e) {
         UUID owner = owner(e.getNpc());
@@ -348,10 +421,9 @@ final class Companions implements Listener {
         e.setCancelled(true);
         Player p = Bukkit.getPlayer(owner);
         if (p != null) {
-            Data.of(p).set("companion.down_until", System.currentTimeMillis() + KNOCKOUT_MS);
-            Text.send(p, "&c" + Text.plain(e.getNpc().getName()) + " &7was knocked out and limps back to the village to rest (5 min).");
-            p.playSound(p.getLocation(), Sound.ENTITY_PLAYER_HURT, 1f, 1.4f);
-            Bukkit.getScheduler().runTask(npcs.plugin, () -> dismiss(p, false)); // not while NpcPlugin is mid-event
+            Bukkit.getScheduler().runTask(npcs.plugin, () -> {
+                if (active.get(owner) == e.getNpc()) knockout(p, e.getNpc());
+            }); // not while NpcPlugin is mid-event
         }
     }
 

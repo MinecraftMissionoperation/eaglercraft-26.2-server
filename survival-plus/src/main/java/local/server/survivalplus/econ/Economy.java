@@ -84,6 +84,8 @@ public final class Economy implements Listener {
             }
             if (to == null || to == p || amount <= 0) {
                 Text.send(p, "&cThe player must be online and the amount positive.");
+            } else if (!canCredit(to, amount)) {
+                Text.send(p, "&cThat player's balance cannot hold this amount.");
             } else if (!take(p, amount)) {
                 Text.send(p, "&cYou don't have " + amount + " coins.");
             } else {
@@ -125,16 +127,24 @@ public final class Economy implements Listener {
 
     public static void give(OfflinePlayer p, long amount) {
         YamlConfiguration y = Data.of(p);
+        if (!Money.canAdd(y.getLong("coins"), amount)) throw new IllegalArgumentException("Invalid coin credit");
         y.set("coins", y.getLong("coins") + amount);
-        y.set("stats.coins_earned", y.getLong("stats.coins_earned") + Math.max(0, amount));
+        long earned = y.getLong("stats.coins_earned");
+        y.set("stats.coins_earned", Money.canAdd(earned, amount) ? earned + amount : Long.MAX_VALUE);
         if (!p.isOnline()) {
             Data.saveOffline(p.getUniqueId());
         }
     }
 
+    private static boolean canCredit(OfflinePlayer p, long amount) {
+        boolean result = Money.canAdd(coins(p), amount);
+        if (!p.isOnline()) Data.saveOffline(p.getUniqueId());
+        return result;
+    }
+
     public static boolean take(Player p, long amount) {
         YamlConfiguration y = Data.of(p);
-        if (y.getLong("coins") < amount) {
+        if (amount < 0 || y.getLong("coins") < amount) {
             return false;
         }
         y.set("coins", y.getLong("coins") - amount);
@@ -182,7 +192,7 @@ public final class Economy implements Listener {
             Text.send(p, "&cYou already have " + MAX_LISTINGS + " listings.");
             return;
         }
-        String id = UUID.randomUUID().toString().substring(0, 8);
+        String id = UUID.randomUUID().toString();
         market.set(id + ".seller", p.getUniqueId().toString());
         market.set(id + ".name", p.getName());
         market.set(id + ".price", price);
@@ -199,6 +209,8 @@ public final class Economy implements Listener {
 
     private void openMarket(Player p, int page) {
         List<String> keys = sectionKeys();
+        page = Math.max(0, Math.min(page, Math.max(0, (keys.size() - 1) / 45)));
+        final int selected = page;
         Menu menu = new Menu(6, "Market (" + (page + 1) + ")");
         int start = page * 45;
         for (int i = 0; i < 45 && start + i < keys.size(); i++) {
@@ -211,13 +223,13 @@ public final class Economy implements Listener {
             lore.add(Text.c("&7Seller: " + market.getString(id + ".name")));
             m.lore(lore);
             icon.setItemMeta(m);
-            menu.set(i, icon, viewer -> buy(viewer, id, page));
+            menu.set(i, icon, viewer -> buy(viewer, id, selected));
         }
         if (page > 0) {
-            menu.set(45, Items.icon(Material.ARROW, "&ePrevious page"), v -> openMarket(v, page - 1));
+            menu.set(45, Items.icon(Material.ARROW, "&ePrevious page"), v -> openMarket(v, selected - 1));
         }
         if (start + 45 < keys.size()) {
-            menu.set(53, Items.icon(Material.ARROW, "&eNext page"), v -> openMarket(v, page + 1));
+            menu.set(53, Items.icon(Material.ARROW, "&eNext page"), v -> openMarket(v, selected + 1));
         }
         menu.set(49, Items.icon(Material.GOLD_INGOT, "&6Your coins: " + coins(p), "&7/market sell <price> to list", "&7the item in your hand."), null);
         menu.open(p);
@@ -233,11 +245,16 @@ public final class Economy implements Listener {
         UUID seller = UUID.fromString(market.getString(id + ".seller"));
         long price = market.getLong(id + ".price");
         if (!seller.equals(p.getUniqueId())) {
+            OfflinePlayer recipient = Bukkit.getOfflinePlayer(seller);
+            if (price <= 0 || !canCredit(recipient, price)) {
+                Text.send(p, "&cThis listing cannot be purchased. Its seller can remove it.");
+                return;
+            }
             if (!take(p, price)) {
                 Text.send(p, "&cYou need " + price + " coins.");
                 return;
             }
-            give(Bukkit.getOfflinePlayer(seller), price);
+            give(recipient, price);
             Player online = Bukkit.getPlayer(seller);
             if (online != null) {
                 Text.send(online, "&a" + p.getName() + " bought your listing for &6" + price + " coins&a.");

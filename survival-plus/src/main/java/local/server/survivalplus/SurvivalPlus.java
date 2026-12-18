@@ -13,6 +13,7 @@ import local.server.survivalplus.life.Fishing;
 import local.server.survivalplus.loot.Loot;
 import local.server.survivalplus.magic.Magic;
 import local.server.survivalplus.npc.Npcs;
+import local.server.survivalplus.npc.Factions;
 import local.server.survivalplus.pets.Pets;
 import local.server.survivalplus.quests.Quests;
 import local.server.survivalplus.realms.Realms;
@@ -37,9 +38,14 @@ public final class SurvivalPlus extends JavaPlugin implements Listener {
     private Data data;
     private Bosses bosses;
     private Npcs npcs;
+    private Waystones waystones;
 
     public static SurvivalPlus get() {
         return instance;
+    }
+
+    public Waystones waystones() {
+        return waystones;
     }
 
     /** Binds a command declared in plugin.yml. Errors are reported to the sender instead of a stack trace in chat. */
@@ -68,13 +74,14 @@ public final class SurvivalPlus extends JavaPlugin implements Listener {
         bosses = new Bosses(this);
         Listener[] modules = {
                 data, new Menu.Events(), new Economy(this), new Skills(this), new Enchants(this), new Legendaries(this),
-                new Magic(this), new Backpacks(this), new Waystones(this), new Fishing(this), new Farming(this),
+                new Magic(this), new Backpacks(this), waystones = new Waystones(this), new Fishing(this), new Farming(this),
                 new Quests(this), new Loot(), new Pets(this), bosses, new Realms(this), new Mobs(), new WorldEvents(this),
         };
         for (Listener l : modules) {
             Bukkit.getPluginManager().registerEvents(l, this);
         }
         npcs = new Npcs(this);
+        new Factions(this);
         Bukkit.getPluginManager().registerEvents(npcs, this);
         // Recipes last: they reference items registered by the modules above.
         Bukkit.getPluginManager().registerEvents(new Recipes(this), this);

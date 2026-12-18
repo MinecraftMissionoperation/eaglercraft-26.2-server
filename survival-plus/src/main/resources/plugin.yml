@@ -14,7 +14,8 @@ commands:
   achievements: {description: "Achievements"}
   realm: {description: "The seven realms", usage: "/realm [leave]"}
   friends: {description: "Your villager friendships"}
-  companion: {description: "Your companion", usage: "/companion [summon|dismiss]"}
+  factions: {description: "Village faction standing"}
+  companion: {description: "Your companion", usage: "/companion [summon|dismiss|guide]"}
   village: {description: "Travel to Sakura Village"}
   talk: {description: "Internal dialogue command used by chat buttons"}
   spboss: {description: "Spawn a boss", permission: survivalplus.admin}

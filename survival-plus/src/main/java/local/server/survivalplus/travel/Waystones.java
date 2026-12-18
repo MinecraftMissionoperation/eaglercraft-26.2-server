@@ -52,8 +52,33 @@ public final class Waystones implements Listener {
 
     private static Location location(String key) {
         String[] p = key.split(",");
+        if (p.length != 4) return null;
         World w = Bukkit.getWorld(p[0]);
-        return w == null ? null : new Location(w, Integer.parseInt(p[1]) + 0.5, Integer.parseInt(p[2]) + 1, Integer.parseInt(p[3]) + 0.5);
+        if (w == null) return null;
+        try {
+            return new Location(w, Integer.parseInt(p[1]) + 0.5, Integer.parseInt(p[2]) + 1, Integer.parseInt(p[3]) + 0.5);
+        } catch (NumberFormatException e) {
+            return null;
+        }
+    }
+
+    public record Destination(String name, Location location) { }
+
+    /** Finds a previously attuned stone in the current world without loading chunks. */
+    public Destination nearestAttuned(Player p) {
+        Destination nearest = null;
+        double distance = Double.MAX_VALUE;
+        for (String key : Data.of(p).getStringList("waystones")) {
+            if (!store.contains(key)) continue;
+            Location at = location(key);
+            if (at == null || at.getWorld() != p.getWorld()) continue;
+            double d = at.distanceSquared(p.getLocation());
+            if (d > 4 && d < distance) {
+                distance = d;
+                nearest = new Destination(store.getString(key, "Waystone"), at);
+            }
+        }
+        return nearest;
     }
 
     @EventHandler(ignoreCancelled = true)

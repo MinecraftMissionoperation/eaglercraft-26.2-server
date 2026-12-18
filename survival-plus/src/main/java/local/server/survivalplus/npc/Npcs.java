@@ -80,11 +80,20 @@ public final class Npcs implements Listener {
             plugin.saveResource("characters.yml", false);
         }
         YamlConfiguration cfg = YamlConfiguration.loadConfiguration(chars);
+        YamlConfiguration defaults = YamlConfiguration.loadConfiguration(
+                new InputStreamReader(plugin.getResource("characters.yml"), StandardCharsets.UTF_8));
+        File scenesFile = new File(plugin.getDataFolder(), "village-scenes.yml");
+        if (!scenesFile.exists()) plugin.saveResource("village-scenes.yml", false);
+        YamlConfiguration scenes = YamlConfiguration.loadConfiguration(scenesFile);
         if (cfg.getKeys(false).isEmpty()) { // fall back to the bundled file if the edited copy is broken
-            cfg = YamlConfiguration.loadConfiguration(new InputStreamReader(plugin.getResource("characters.yml"), StandardCharsets.UTF_8));
+            cfg = defaults;
         }
         for (String id : cfg.getKeys(false)) {
-            characters.put(id, Character.load(id, cfg.getConfigurationSection(id)));
+            if (cfg.isConfigurationSection(id)) {
+                Character character = Character.load(id, cfg.getConfigurationSection(id), defaults.getConfigurationSection(id));
+                if (scenes.getBoolean("enabled", true)) character = character.withScenes(scenes.getConfigurationSection(id));
+                characters.put(id, character);
+            }
         }
         skinCacheFile = new File(plugin.getDataFolder(), "skin-cache.yml");
         skinCache = YamlConfiguration.loadConfiguration(skinCacheFile);
@@ -456,10 +465,12 @@ public final class Npcs implements Listener {
         }
         if ("accept".equals(choice)) {
             QuestOffer offer = offers.get(p.getUniqueId());
-            Character.Quest current = currentQuest(p, c);
-            if (offer != null && offer.character().equals(id) && current != null && offer.quest().equals(current.id())) {
+            if (offer != null && offer.character().equals(id)) {
+                boolean scene = offer.quest().startsWith("scene_");
+                Character.Quest current = currentQuest(p, c, scene);
+                if (current == null || !offer.quest().equals(current.id())) return;
                 offers.remove(p.getUniqueId());
-                quest(p, c, true);
+                quest(p, c, true, scene);
             }
             return;
         }
@@ -469,7 +480,8 @@ public final class Npcs implements Listener {
             return;
         }
         switch (choice) {
-            case "quest" -> quest(p, c, false);
+            case "quest" -> quest(p, c, false, false);
+            case "scene_quest" -> quest(p, c, false, true);
             case "shop" -> shop(p, c);
             case "recruit" -> companions.recruit(p, c);
             case "outfit" -> companions.toggleOutfit(p, c);
@@ -495,6 +507,7 @@ public final class Npcs implements Listener {
                 "&e/market&7, &e/sell&7, &e/bal &7- trade for coins",
                 "&e/realm &7- the seven realms; craft their keys",
                 "&e/friends &7- your friendships; &e/companion &7- your partner",
+                "&e/factions &7- your standing with the village groups",
                 "&7Put runes on gear in an anvil. Fish, farm and explore for rare loot!")) {
             Text.send(p, "  " + line);
         }
@@ -502,19 +515,24 @@ public final class Npcs implements Listener {
 
     // ---- quests ----
 
-    private Character.Quest currentQuest(Player p, Character c) {
+    private Character.Quest currentQuest(Player p, Character c, boolean scene) {
         List<String> done = Data.of(p).getStringList("npc." + c.id() + ".done");
         for (Character.Quest q : c.quests()) {
-            if (!done.contains(q.id())) {
+            if (q.id() != null && q.id().startsWith("scene_") == scene && !done.contains(q.id())) {
                 return q;
             }
         }
         return null;
     }
 
-    private void quest(Player p, Character c, boolean accept) {
-        Character.Quest q = currentQuest(p, c);
+    private void quest(Player p, Character c, boolean accept, boolean scene) {
+        Character.Quest q = currentQuest(p, c, scene);
         String activePath = "npc." + c.id() + ".active";
+        String active = Data.of(p).getString(activePath);
+        if (active != null && (q == null || !active.equals(q.id()))) {
+            say(p, c, "Let's finish your current request before starting another.");
+            return;
+        }
         if (q == null) {
             say(p, c, "You've helped with everything I could ask for. Thank you!");
             return;
@@ -601,6 +619,7 @@ public final class Npcs implements Listener {
         List<String> done = new ArrayList<>(Data.of(p).getStringList("npc." + c.id() + ".done"));
         done.add(q.id());
         Data.of(p).set("npc." + c.id() + ".done", done);
+        Factions.reportQuest(p, c.id(), q.id().startsWith("scene_"));
         Data.of(p).set("npc." + c.id() + ".active", null);
         say(p, c, q.done());
         if (q.coins() > 0) {
@@ -649,15 +668,22 @@ public final class Npcs implements Listener {
     // ---- shops and menus ----
 
     private void shop(Player p, Character c) {
+        shop(p, c, 0);
+    }
+
+    private void shop(Player p, Character c, int page) {
         if (c.shop().isEmpty()) {
             say(p, c, "I don't have anything to sell, sorry!");
             return;
         }
-        Menu menu = new Menu((c.shop().size() + 8) / 9, c.name() + "'s Shop");
+        int pages = Math.max(1, (c.shop().size() + 44) / 45);
+        int selected = Math.max(0, Math.min(page, pages - 1));
+        Menu menu = new Menu(pages > 1 ? 6 : (c.shop().size() + 8) / 9, c.name() + "'s Shop");
         int slot = 0;
         int f = friendship(p, c.id());
         double discount = f >= 500 ? 0.8 : f >= 250 ? 0.9 : 1.0; // friends get a discount
-        for (Character.ShopEntry entry : c.shop()) {
+        int start = selected * 45;
+        for (Character.ShopEntry entry : c.shop().subList(start, Math.min(start + 45, c.shop().size()))) {
             ItemStack item = Character.item(entry.item(), entry.amount());
             if (item == null) {
                 continue;
@@ -679,13 +705,23 @@ public final class Npcs implements Listener {
                 buyer.playSound(buyer.getLocation(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 1f, 1.2f);
             });
         }
+        if (selected > 0) menu.set(45, Items.icon(Material.ARROW, "&ePrevious page"), v -> shop(v, c, selected - 1));
+        if (selected + 1 < pages) menu.set(53, Items.icon(Material.ARROW, "&eNext page"), v -> shop(v, c, selected + 1));
         menu.open(p);
     }
 
     private void friendsMenu(Player p) {
-        Menu menu = new Menu(1, "Friendships");
+        friendsMenu(p, 0);
+    }
+
+    private void friendsMenu(Player p, int page) {
+        List<Character> villagers = new ArrayList<>(characters.values());
+        int pages = Math.max(1, (villagers.size() + 44) / 45);
+        int selected = Math.max(0, Math.min(page, pages - 1));
+        Menu menu = new Menu(villagers.size() > 9 ? 6 : 1, "Friendships");
         int slot = 0;
-        for (Character c : characters.values()) {
+        int start = selected * 45;
+        for (Character c : villagers.subList(start, Math.min(start + 45, villagers.size()))) {
             int f = friendship(p, c.id());
             int hearts = f * 10 / MAX_FRIENDSHIP;
             menu.set(slot++, Items.icon(f >= RECRUIT_AT ? Material.RED_WOOL : f >= 250 ? Material.PINK_WOOL : Material.WHITE_WOOL,
@@ -695,6 +731,8 @@ public final class Npcs implements Listener {
                     c.recruitable() ? (f >= RECRUIT_AT ? "&aCan join you as a companion" : "&8Companion at " + RECRUIT_AT + "♥") : "&8Stays in the village",
                     "&8Likes: " + String.join(", ", c.likes().stream().map(s -> Text.pretty(s.replace("sp:", "").toUpperCase())).toList())), null);
         }
+        if (selected > 0) menu.set(45, Items.icon(Material.ARROW, "&ePrevious page"), v -> friendsMenu(v, selected - 1));
+        if (selected + 1 < pages) menu.set(53, Items.icon(Material.ARROW, "&eNext page"), v -> friendsMenu(v, selected + 1));
         menu.open(p);
     }
 

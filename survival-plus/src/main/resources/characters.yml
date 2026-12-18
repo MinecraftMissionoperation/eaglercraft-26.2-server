@@ -4,6 +4,7 @@
 #              realm (visited), skill (level), friendship (with another character).
 # Dialogue options: goto <node>, or action quest | shop | recruit | outfit | guide | close.
 #                   "min" hides an option or node until friendship reaches that value.
+# companion-lines supplies the companion's occasional lines while travelling.
 
 hana:
   name: Hana
@@ -132,6 +133,10 @@ yuki:
   outfits: [yuki.png, yuki_festival.png]
   home: 1
   recruitable: true
+  companion-lines:
+    - "I wrote down a new spell idea. Remind me to test it when we get home!"
+    - "That shimmer over there reminds me of a passage in my old spellbook."
+    - "I've packed extra notes. Ready when you are!"
   likes: [LAPIS_LAZULI, BOOK, ENDER_PEARL]
   loves: [sp:essence_shard, ENCHANTED_BOOK]
   shop:
@@ -206,6 +211,10 @@ sora:
   outfits: [sora.png, sora_festival.png]
   home: 3
   recruitable: true
+  companion-lines:
+    - "The best route is the one we haven't drawn yet!"
+    - "I'll mark this place on our map. We should return someday."
+    - "A new horizon! I wonder what's beyond it."
   likes: [MAP, COMPASS, FEATHER]
   loves: [sp:treasure_crate, EMERALD]
   shop:
@@ -240,6 +249,10 @@ akari:
   outfits: [akari.png, akari_festival.png]
   home: 4
   recruitable: true
+  companion-lines:
+    - "Steady steps. Keep your eyes on the path."
+    - "You've been training. I can tell."
+    - "We'll watch each other's backs out here."
   likes: [IRON_SWORD, BONE, COOKED_BEEF]
   loves: [DIAMOND_SWORD, sp:essence_shard]
   shop:
@@ -279,6 +292,10 @@ kaito:
   outfits: [kaito.png, kaito_festival.png]
   home: 5
   recruitable: true
+  companion-lines:
+    - "A quiet river usually means good fishing."
+    - "Listen to the water. It tells you a lot about this place."
+    - "I brought a spare fishing line, just in case."
   likes: [COD, SALMON, STRING]
   loves: [sp:moonscale_bass, sp:golden_koi]
   shop:

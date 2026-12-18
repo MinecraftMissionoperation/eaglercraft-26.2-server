@@ -12,7 +12,8 @@ import java.util.Map;
 
 /** One villager from characters.yml. */
 record Character(String id, String name, String title, String color, List<String> outfits, int home, boolean recruitable,
-                 List<String> likes, List<String> loves, List<ShopEntry> shop, List<Quest> quests, Map<String, Node> dialogue) {
+                 List<String> likes, List<String> loves, List<ShopEntry> shop, List<Quest> quests, Map<String, Node> dialogue,
+                 List<String> companionLines) {
 
     record ShopEntry(String item, int amount, long price) {
     }
@@ -31,7 +32,7 @@ record Character(String id, String name, String title, String color, List<String
         return color + name;
     }
 
-    static Character load(String id, ConfigurationSection s) {
+    static Character load(String id, ConfigurationSection s, ConfigurationSection defaults) {
         List<ShopEntry> shop = new ArrayList<>();
         for (Map<?, ?> m : s.getMapList("shop")) {
             shop.add(new ShopEntry(str(m, "item"), num(m, "amount", 1), num(m, "price", 0)));
@@ -58,9 +59,38 @@ record Character(String id, String name, String title, String color, List<String
                 dialogue.put(key, new Node(d.getString(key + ".text", ""), options));
             }
         }
+        List<String> lines = s.getStringList("companion-lines");
+        if (lines.isEmpty() && defaults != null) lines = defaults.getStringList("companion-lines");
         return new Character(id, s.getString("name", id), s.getString("title", ""), s.getString("color", "&f"),
                 s.getStringList("outfits"), s.getInt("home", 0), s.getBoolean("recruitable"), s.getStringList("likes"),
-                s.getStringList("loves"), shop, quests, dialogue);
+                s.getStringList("loves"), shop, quests, dialogue, lines);
+    }
+
+    /** Add optional village scenes without changing the administrator's character file. */
+    Character withScenes(ConfigurationSection scene) {
+        if (scene == null || !dialogue.containsKey("start")) return this;
+        Character extra = load(id, scene, null);
+        String entry = scene.getString("entry", "scene_start");
+        String label = scene.getString("label");
+        if (!entry.startsWith("scene_") || label == null || !extra.dialogue.containsKey(entry)) return this;
+
+        Map<String, Node> merged = new LinkedHashMap<>(dialogue);
+        extra.dialogue.forEach((key, node) -> {
+            if (key.startsWith("scene_")) merged.putIfAbsent(key, node);
+        });
+        Node start = merged.get("start");
+        List<Option> options = new ArrayList<>(start.options());
+        if (options.stream().noneMatch(o -> entry.equals(o.go()))) {
+            options.add(new Option(label, entry, null, Math.max(0, scene.getInt("min", 0))));
+        }
+        merged.put("start", new Node(start.text(), options));
+
+        List<Quest> combined = new ArrayList<>(quests);
+        for (Quest quest : extra.quests) {
+            if (quest.id() != null && quest.id().startsWith("scene_")
+                    && combined.stream().noneMatch(q -> quest.id().equals(q.id()))) combined.add(quest);
+        }
+        return new Character(id, name, title, color, outfits, home, recruitable, likes, loves, shop, combined, merged, companionLines);
     }
 
     private static String str(Map<?, ?> m, String k) {

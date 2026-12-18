@@ -1,0 +1,5 @@
+name: SurvivalPlusQA
+version: 1.0.0
+main: local.server.survivalplus.qa.RuntimeSmoke
+api-version: '1.21'
+depend: [SurvivalPlus]

@@ -18,6 +18,7 @@ if not (workspace / "velocity/server.jar").is_file() or (root / "modded").exists
 fixture = Path("/fixtures/skin-cache.yml")
 if not fixture.is_file():
     raise SystemExit("Mount an existing signed skin-cache.yml at /fixtures/skin-cache.yml.")
+(root / ".survivalplus-disposable").touch()
 
 # Copy configuration and binaries only. Worlds and player databases are never copied.
 for name in ("limbo", "velocity", "modded"):
@@ -53,6 +54,9 @@ for path in (root / "limbo/settings.yml", root / "modded/config/paper-global.yml
     content = path.read_text(encoding="utf-8")
     path.write_text(re.sub(r"(?m)^(\s*secret:)\s*[^\n]*$", r"\1 " + secret, content), encoding="utf-8")
 shutil.copy2(workspace / "survival-plus/build/libs/SurvivalPlus.jar", root / "modded/plugins/SurvivalPlus.jar")
+qa_jar = workspace / "survival-plus/build/libs/SurvivalPlusQA.jar"
+if qa_jar.is_file():
+    shutil.copy2(qa_jar, root / "modded/plugins/SurvivalPlusQA.jar")
 shutil.copy2(workspace / "proxy-npc-skins/build/EaglerXServer-NPC.jar", root / "velocity/plugins/EaglerXServer.jar")
 (root / "modded/plugins/SurvivalPlus").mkdir(exist_ok=True)
 shutil.copy2(fixture, root / "modded/plugins/SurvivalPlus/skin-cache.yml")
@@ -88,6 +92,8 @@ try:
             subprocess.run(["python3", str(workspace / "proxy-npc-skins/test/rcon.py"), "stop"], check=True)
             processes[1].wait(timeout=60)
             shutil.copy2(workspace / "modded/plugins/SurvivalPlus.jar", root / "modded/plugins/SurvivalPlus.jar")
+            if qa_jar.is_file():
+                shutil.copy2(qa_jar, root / "modded/plugins/SurvivalPlusQA.jar")
             processes[1] = subprocess.Popen(["java", "-Xmx1100M", "-jar", "server.jar"], cwd=root / "modded")
         time.sleep(1)
 finally:

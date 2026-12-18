@@ -9,6 +9,7 @@ import signal
 import socket
 import subprocess
 import sys
+import threading
 import time
 from pathlib import Path
 
@@ -23,7 +24,8 @@ INITIAL_RESTART_DELAY_SECONDS = 5
 MAX_RESTART_DELAY_SECONDS = 60
 SHUTDOWN_TIMEOUT_SECONDS = 120
 BACKEND_READY_TIMEOUT_SECONDS = 600
-BACKEND_PORT_FAILURE_LIMIT = 3
+BACKEND_PORT_FAILURE_LIMIT = 15
+PAPER_DONE = re.compile(r'\bDone \(\d+(?:\.\d+)?s\)! For help, type')
 RUNTIME_DIR = production.RUNTIME / ".supervisor"
 PID_FILE = RUNTIME_DIR / "supervisor.pid"
 STOP_FILE = RUNTIME_DIR / "stop.request"
@@ -182,9 +184,37 @@ def backend_listening(port):
         return False
 
 
+def forward_paper_output(stream, ready):
+    """Relay Paper's console and signal when world initialization is complete."""
+    output_available = True
+    with stream:
+        for line in stream:
+            if PAPER_DONE.search(line):
+                ready.set()
+            if output_available:
+                try:
+                    sys.stdout.write(line)
+                    sys.stdout.flush()
+                except (OSError, UnicodeError):
+                    output_available = False
+
+
+def wait_for_backend(processes, name, port, ready=None):
+    """Wait for the current process to finish loading before testing its port."""
+    deadline = time.monotonic() + BACKEND_READY_TIMEOUT_SECONDS
+    while not stop_requested_now():
+        exited = process_exit(processes)
+        if exited is not None:
+            return exited
+        if (ready is None or ready.is_set()) and backend_listening(port):
+            return None
+        if time.monotonic() >= deadline:
+            return (f"{name} startup", 1)
+        time.sleep(0.5)
+    return None
+
+
 def monitor_servers(processes, backend_port):
-    started_at = time.monotonic()
-    backend_ready = False
     consecutive_failures = 0
 
     while not stop_requested_now():
@@ -193,16 +223,11 @@ def monitor_servers(processes, backend_port):
             return exited
 
         if backend_listening(backend_port):
-            if not backend_ready:
-                print("Paper backend is accepting connections.", flush=True)
-            backend_ready = True
             consecutive_failures = 0
-        elif backend_ready:
+        else:
             consecutive_failures += 1
             if consecutive_failures >= BACKEND_PORT_FAILURE_LIMIT:
                 return ("Paper backend listener", 1)
-        elif time.monotonic() - started_at >= BACKEND_READY_TIMEOUT_SECONDS:
-            return ("Paper backend startup", 1)
 
         time.sleep(1)
     return None
@@ -233,22 +258,25 @@ def run_servers(java):
                 (production.RUNTIME / name / "logs").mkdir(parents=True, exist_ok=True)
                 print(f"Paper maximum heap {paper_memory()}, initial heap at most 512M.", flush=True)
             print(f"Starting {name}...", flush=True)
-            process = subprocess.Popen(
-                [java, *jvm_flags(name), "-jar", "server.jar"],
-                cwd=production.RUNTIME / name,
-            )
+            ready = threading.Event() if name in PAPER_BACKENDS else None
+            options = {"cwd": production.RUNTIME / name}
+            if ready is not None:
+                options.update(stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                               text=True, encoding="utf-8", errors="replace", bufsize=1)
+            process = subprocess.Popen([java, *jvm_flags(name), "-jar", "server.jar"], **options)
             processes.append((name, process))
+            if ready is not None:
+                threading.Thread(target=forward_paper_output, args=(process.stdout, ready),
+                                 daemon=True).start()
+                print("Waiting for Paper to finish loading the world...", flush=True)
 
             if name != SERVERS[-1]:
                 port = 25566 if name == "limbo" else read_backend_port()
-                deadline = time.monotonic() + BACKEND_READY_TIMEOUT_SECONDS
-                while not backend_listening(port):
-                    exited = process_exit(processes)
-                    if exited is not None or stop_requested_now():
-                        return processes, exited
-                    if time.monotonic() >= deadline:
-                        return processes, (f"{name} startup", 1)
-                    time.sleep(0.5)
+                exited = wait_for_backend(processes, name, port, ready)
+                if exited is not None or stop_requested_now():
+                    return processes, exited
+                if ready is not None:
+                    print("Paper is ready and accepting connections.", flush=True)
 
         return processes, None
     except OSError:
@@ -281,19 +309,15 @@ def supervise(java, backend_port):
             if exited is None and not stop_requested_now():
                 exited = monitor_servers(processes, backend_port)
 
+            if not stop_requested_now():
+                name, return_code = exited or ("server startup", 1)
+                if return_code in (143, -15, 137, -9):
+                    print(f"Process termination diagnostics: {memory_diagnostics()}", file=sys.stderr, flush=True)
+                print(f"Error: {name} failed (code {return_code}); stopping servers for restart.",
+                      file=sys.stderr, flush=True)
             stop_processes([process for _, process in processes])
             if stop_requested_now():
                 break
-
-            name, return_code = exited or ("server startup", 1)
-            if return_code in (143, -15, 137, -9):
-                print(f"Process termination diagnostics: {memory_diagnostics()}", file=sys.stderr, flush=True)
-            print(
-                f"Error: The {name} process exited "
-                f"(exit code {return_code}); restarting all servers.",
-                file=sys.stderr,
-                flush=True,
-            )
             if time.monotonic() - started_at >= 60:
                 restart_delay = INITIAL_RESTART_DELAY_SECONDS
             print(f"Retrying in {restart_delay} seconds...", flush=True)

@@ -1,8 +1,11 @@
+import io
 import os
 from pathlib import Path
+import subprocess
 import tempfile
+import threading
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import startup
 import production
@@ -47,6 +50,63 @@ class MemoryTests(unittest.TestCase):
             self.assertEqual(backup.read_bytes(), original)
             production.update_legacy_game_rules(runtime)
             self.assertEqual(backup.read_bytes(), original)
+
+
+class StartupReadinessTests(unittest.TestCase):
+    def test_only_paper_done_signals_readiness(self):
+        ready = threading.Event()
+        output = io.StringIO('[INFO]: Done preparing level "world" (12.5s)\n'
+                             '[INFO]: Done (55.720s)! For help, type "help"\n')
+        with patch.object(startup.sys, "stdout", new_callable=io.StringIO) as console:
+            startup.forward_paper_output(output, ready)
+        self.assertTrue(ready.is_set())
+        self.assertIn('Done (55.720s)!', console.getvalue())
+        ready.clear()
+        with patch.object(startup.sys, "stdout", new_callable=io.StringIO):
+            startup.forward_paper_output(io.StringIO('Done preparing level "world" (12.5s)\n'), ready)
+        self.assertFalse(ready.is_set())
+
+    def test_early_open_port_does_not_mark_paper_ready(self):
+        ready = Mock()
+        ready.is_set.side_effect = [False, False, True]
+        with patch.object(startup, "stop_requested_now", return_value=False), \
+             patch.object(startup, "process_exit", return_value=None), \
+             patch.object(startup, "backend_listening", return_value=True) as listening, \
+             patch.object(startup.time, "sleep") as sleep:
+            self.assertIsNone(startup.wait_for_backend([], "server", 25565, ready))
+        listening.assert_called_once_with(25565)
+        self.assertEqual(sleep.call_count, 2)
+
+    def test_exited_paper_during_loading_is_reported(self):
+        ready = Mock()
+        ready.is_set.return_value = False
+        with patch.object(startup, "stop_requested_now", return_value=False), \
+             patch.object(startup, "process_exit", return_value=("server", 137)), \
+             patch.object(startup, "backend_listening") as listening:
+            self.assertEqual(startup.wait_for_backend([], "server", 25565, ready), ("server", 137))
+        listening.assert_not_called()
+
+    def test_proxy_starts_after_paper_readiness_wait(self):
+        processes = [Mock(), Mock(), Mock()]
+        with patch.object(startup, "stop_requested_now", return_value=False), \
+             patch.object(startup, "read_backend_port", return_value=25565), \
+             patch.object(startup, "wait_for_backend", return_value=None) as wait, \
+             patch.object(startup.subprocess, "Popen", side_effect=processes) as popen, \
+             patch.object(startup.threading, "Thread"), \
+             patch.object(startup, "jvm_flags", return_value=[]):
+            started, error = startup.run_servers("java")
+        self.assertIsNone(error)
+        self.assertEqual([name for name, _ in started], ["limbo", "server", "velocity"])
+        self.assertIsNotNone(wait.call_args_list[1].args[3])
+        self.assertEqual(popen.call_args_list[1].kwargs["stdout"], subprocess.PIPE)
+
+    def test_transient_listener_failure_does_not_restart(self):
+        failures = startup.BACKEND_PORT_FAILURE_LIMIT - 1
+        with patch.object(startup, "stop_requested_now", return_value=False), \
+             patch.object(startup, "process_exit", side_effect=[None] * (failures + 1) + [("server", 2)]), \
+             patch.object(startup, "backend_listening", side_effect=[False] * failures + [True]), \
+             patch.object(startup.time, "sleep"):
+            self.assertEqual(startup.monitor_servers([], 25565), ("server", 2))
 
 
 if __name__ == "__main__":

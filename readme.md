@@ -52,6 +52,11 @@ startup command once the restore succeeds.
 
 ### Startup troubleshooting
 
+Paper can open its port while it is still loading the world. The supervisor waits
+for Paper's `Done (...)! For help` message and the listener before starting
+Velocity. World loading may take several minutes on a Codespace. Java native
+access and `Unsafe` warnings can appear during normal startup.
+
 The default Paper heap is capped at 4G and starts at up to 512M. On a small
 Codespace, set `PAPER_MEMORY=2G` as shown above. Exit code 143 indicates termination
 by SIGTERM or an equivalent exit. It does not identify the sender. The supervisor

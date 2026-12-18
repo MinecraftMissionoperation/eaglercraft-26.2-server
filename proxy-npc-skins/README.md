@@ -19,11 +19,11 @@ python proxy-npc-skins/test/test_profiles.py <path-to-existing-signed-skin-cache
 
 The first command writes `proxy-npc-skins/build/EaglerXServer-NPC.jar`. Copy it to `velocity/plugins/EaglerXServer.jar` with the servers stopped. Build SurvivalPlus with Java 25 and Gradle, then copy `survival-plus/build/libs/SurvivalPlus.jar` to `modded/plugins/SurvivalPlus.jar`. Both updated JARs are included in this branch.
 
-The profile test uses a signed local fixture and a simulated skin service. It checks signature rejection, missing profiles, request coalescing, cached results and removal without contacting a texture service. The fixture remains outside Git. The pinned keys came from the [Mojang public keys endpoint](https://api.minecraftservices.com/publickeys). Review and update `profile-keys.json` when Mojang rotates profile property keys.
+The profile test uses a signed local fixture and a simulated skin service. It checks every profile, signature rejection, missing profiles, request coalescing, cached results and removal without contacting a texture service. The fixture remains outside Git. The pinned keys came from the [Mojang public keys endpoint](https://api.minecraftservices.com/publickeys). Review and update `profile-keys.json` when Mojang rotates profile property keys.
 
 ## Disposable server test
 
-Build the SurvivalPlus JAR first. The following PowerShell commands create a separate container with a read-only workspace mount and a fresh world. Supply an existing signed `skin-cache.yml` from an authorized server. The test does not copy player accounts or existing worlds.
+Build the SurvivalPlus and QA JARs with `gradle -p survival-plus test jar qaJar` using Java 25. Run `python fetch_content.py` first if the pinned server dependencies and datapacks have not been fetched. The QA JAR is optional and is loaded only by the disposable test runner. It checks item serialization, recipes, skill levels and a generated chunk in each realm. The following PowerShell commands create a separate container with a read-only workspace mount and a fresh world. Supply an existing signed `skin-cache.yml` from an authorized server. The test does not copy player accounts or existing worlds.
 
 ```powershell
 docker build -t survivalplus-npc-test:local proxy-npc-skins/test

@@ -17,7 +17,7 @@ Last updated: 2026-12-18. Everything below was checked against the files in this
 
 The first audit said only 1.5.2, 1.8.8 and 1.12.2 browser clients exist. That was wrong. Two 26.x web builds were found on the dev machine, outside this repo: an Eaglercraft 26.2 build (`0.4-dev`) and Eagler26 V0.99 (Minecraft 26.3). Both use the EaglerX v3–v5 handshake and require the server to pick their exact Minecraft protocol. EaglerXServer allows any protocol for v5 clients here, so they should be able to join.
 
-**Not yet verified end to end.** Both builds force `wss://`, and the local test has no trusted TLS certificate (see `PERFORMANCE_BENCHMARKS.md` → "Browser test status").
+The earlier 26.2 browser test verified login, switching to `modded`, terrain and village rendering. The 26.3 build remains unverified end to end. Both builds require a browser-trusted `wss://` endpoint. See `PERFORMANCE_BENCHMARKS.md` for the latest local test scope.
 
 What it means:
 - A **26.2 client on the modded backend** gets native 26.2: no Via translation, and modern blocks, items and entities render as normal. Every 1.8 limit below then applies only to 1.8 players.
@@ -131,13 +131,14 @@ How the realms work:
 
 | Plugin / mod | Official source | Licence / price | 1.8 browser | Decision |
 |---|---|---|---|---|
-| GeckoLib | mod library | — | ❌ | Not possible |
-| ModelEngine | MythicCraft | paid | ❌ display/resource-pack models | Not used |
-| BetterModel | Modrinth | free | ❌ display entities | Not used (could serve 26.2 clients later) |
-| ItemsAdder / Oraxen | Spigot/Polymart | paid | ❌ custom models and items | Not used |
-| MythicMobs | MythicCraft | free core | ⚠️ server-side mobs work with vanilla entities | Not needed: bosses are built in |
+| [GeckoLib](https://www.geckolib.org/guides/how-to-install-geckolib/) | Forge, NeoForge, Fabric library | See project | ❌ | The original rig engine implements comparable keyframes |
+| [ModelEngine](https://wiki.mythiccraft.io/modelengine/Modeling/Importing-a-Model) | MythicCraft | Commercial | ❌ display/resource-pack models | Generates a pack that must be hosted and sent separately. 26.2 browser rendering unverified |
+| [BetterModel](https://modrinth.com/plugin/BetterModel) | Paper and other platforms, 26.2 listed | MIT | ❌ display entities | Uses item-display packets and generated packs. 26.2 browser rendering unverified |
+| [ItemsAdder](https://www.spigotmc.org/resources/73355/) | Spigot, 26.2 listed | Commercial distribution | ❌ custom models | No integration installed. Browser pack support unverified |
+| [Oraxen](https://docs.oraxen.com/) | Paper, 26.2 listed in [releases](https://github.com/oraxen/Oraxen/releases) | See project distribution terms | ❌ custom models | No integration installed. Browser pack support unverified |
+| [MythicMobs](https://modrinth.com/plugin/mythicmobs?loader=paper) | Paper, 26.2 listed | All rights reserved | ⚠️ server-side mobs use vanilla entities | Bosses are built in |
 | EliteMobs | MagmaGuy | free | ⚠️ same | Not needed: elites are built in |
-| Citizens | CitizensDev | free | ✅ | Redundant with NpcPlugin |
+| [Citizens](https://github.com/CitizensDev/Citizens2) | Bukkit NPC API, 26.2 source present | See project license | ⚠️ | Redundant with NpcPlugin. Browser skins would still need testing |
 | **Armor-stand rig engine (original)** | `survival-plus/.../anim/Rig.java` | this repo | ✅ | **Implemented**: bone hierarchy, eased keyframes, cross-fades. Used for boss crowns, wings, branches and orbiting shards |
 
 Bosses (8):
@@ -159,6 +160,10 @@ What the village includes:
 - A main story chain plus side quests, and villager shops with a friend discount.
 - Characters are defined in `characters.yml`, so they can be edited without code.
 - The village is built once in a plains biome near spawn (`/village`).
+- Optional scenes and requests in `village-scenes.yml` extend the existing characters. Original dialogue and quest IDs take precedence. Scene requests use their own `scene_` IDs and share the one-active-request-per-character limit. Set `enabled: false` to disable them.
+- `/factions` shows standing with five village groups. Completed regular requests count for 5 standing and scene requests for 20. Standing is calculated from existing quest records.
+
+The bundled Velocity plugin includes a signed NPC profile resolver. SurvivalPlus publishes profiles in the shared `velocity/npc-skins/` directory. The proxy verifies signatures and restricts texture URLs before using its existing cache. See `proxy-npc-skins/README.md` for deployment and testing. The resolver passed offline tests and the server published seven profiles during an isolated restart test. Visual confirmation on a browser client remains open.
 
 Companions:
 - Recruit a companion at 500 friendship.
@@ -166,8 +171,18 @@ Companions:
 - They have 5 gear slots and an 18-slot bag, stored per player.
 - You can swap their outfit.
 - If knocked out, they're away for 5 minutes.
+- Companion lines can be edited in `characters.yml`. Sora can give directions to the nearest previously attuned waystone in the current world, or to world spawn when none is available. Use the gear menu or `/companion guide`.
 
 All character designs and dialogue are non-explicit.
+
+### Additional projects reviewed
+
+| Project | Assessment |
+|---|---|
+| [CoreProtect](https://modrinth.com/plugin/coreprotect/version/24.1) | Its release lists Paper 26.2 and the Artistic-2.0 license. Optional administrative logging. Test storage and interaction with custom blocks before deployment |
+| [BlazeandCave's Advancements Pack](https://modrinth.com/datapack/blazeandcaves-advancements-pack/version/1.21) | Its 26.2 release adds many advancements and is all rights reserved. It overlaps SurvivalPlus achievements. Test function behavior and load impact in a separate world before adoption |
+
+No additional plugin or pack from this review was installed. The existing pinned packs remain unchanged. A plugin's advertised server support does not establish Eaglercraft rendering support.
 
 ## Installed plugin notes
 

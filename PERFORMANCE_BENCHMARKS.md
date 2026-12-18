@@ -88,5 +88,32 @@ The full stack (Velocity + EaglerXServer + nLogin + limbo + both backends) runs 
 - OK: connected over `wss://` through Velocity and EaglerXServer, registered with nLogin, and played on `survival` (1.21.5).
 - OK: `/server modded` works. Terralith/Terratonic terrain renders, the SurvivalPlus "First Steps" achievement fires, `/village` teleports, and the village blocks render.
 - Fixed: nLogin showed a "proxy setup error" to every player because `check-ack-message` was on while the auth server is NanoLimbo. It's now `false` in `velocity/plugins/nlogin/proxy/config.yml`.
-- Problem: **villager skins show as vanilla default skins on 26.x clients.** The client asks EaglerXServer for textures by UUID, and EaglerXServer 1.1.1 only answers for players connected to the proxy (or through a supervisor). The signed textures themselves are valid (checked against Mojang's keys). Fixing this needs a client change: use the profile's texture URL, which the browser can download from textures.minecraft.net. It can't be fixed in SurvivalPlus. Untested on 1.8 clients.
+- Problem found in that test: **villager skins showed as default skins on 26.x clients.** The client requested textures by UUID, and the proxy only resolved connected players. The new proxy integration resolves locally published signed NPC profiles. Browser rendering still needs verification.
 - Not yet tested in the browser: dialogue, shop and companion GUIs, skills/quests/market GUIs, realms, bosses.
+
+### Isolated NPC integration test (2026-12-18)
+
+The updated proxy and SurvivalPlus were exercised with a fresh Paper world in a disposable Docker stack. The workspace was mounted read-only and the signed skin cache was supplied separately. Seven NPC profile files were published. A graceful Paper restart preserved the village coordinates and signed cache and published seven profiles again. The offline profile tests passed, including signature rejection and request coalescing.
+
+The 26.2 client reached its multiplayer menu. The local WebSocket connection failed before login because the test certificate was not trusted by the browser. A separate TLS client with the supplied local certificate verified a successful WebSocket upgrade. This does not verify NPC rendering or gameplay. A browser-trusted `wss://` endpoint is still needed for the full checklist.
+
+One idle sample after restart, with two container CPU limits and no players online, reported 19.9 TPS and 1.3 ms average tick time over five seconds. The container used about 1.43 GiB of its 2.7 GiB limit. These values are a short sample, not a player-load benchmark. Initial world generation in the constrained container also produced a Paper thread dump during Incendium's forced chunk load at 0,0.
+
+### Runtime smoke tests (2026-12-18)
+
+The disposable QA plugin validated serialization and identity for 70 custom items, six recipes, a skill-level boundary, unique backpack IDs and village content references. It generated and checked the biome of one chunk in each of the seven realms. The village, skin-cache and scene configuration hashes stayed unchanged across a graceful Paper restart, and seven profiles were republished. QA passed on both starts.
+
+The constrained first-generation run also logged three invalid block-attached entity positions. Their origin remains unconfirmed. The smoke test does not exercise player inventory interactions, NPC rendering, combat, multiplayer, or long-duration load. Use the browser checklist and a player-load profiler run to verify those paths.
+
+### Spark and Chunky sample (2026-12-18)
+
+On the final disposable build, Spark's async profiler ran for about 62 seconds while Chunky generated a 128-block-radius square in the overworld. Results were saved locally with `/spark profiler stop --save-to-file`. The temporary profile was removed with the test container.
+
+| Metric | Observation |
+|---|---|
+| Chunky | 289 chunks in 38 seconds, about 7.6 chunks/s overall and 10.5 chunks/s in steady progress |
+| TPS | 20.0 in all three one-minute samples |
+| MSPT | Five-second averages of 1.9, 1.0 and 0.3 ms. The one-minute maximum reached 209 ms |
+| Container memory | 1.97–1.98 GiB of 2.637 GiB across the three samples |
+
+The sampled server thread was mostly parked between ticks. No SurvivalPlus frames appeared in that thread's sample. This run had no players and cannot establish performance under active NPC, combat or multiplayer load.

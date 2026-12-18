@@ -48,8 +48,12 @@ to come back.
 - To rebuild the plugin: `cd survival-plus && gradle build` (Java 25), then copy
   `build/libs/SurvivalPlus.jar` into `modded/plugins/`.
 - Player commands: `/skills /quests /achievements /bal /sell /market /realm
-  /village /friends /companion`. Admin: `/spboss <id>`, `/spevent <event>`,
+  /village /friends /factions /companion`. Sora offers directions through
+  `/companion guide`. Admin: `/spboss <id>`, `/spevent <event>`,
   `/realm tp <realm>`, `/village rebuild`.
+- Optional village scenes are stored in `plugins/SurvivalPlus/village-scenes.yml`.
+  NPC skins use the signed-profile integration in `proxy-npc-skins/README.md`.
+  Paper and Velocity need access to the shared NPC profile directory.
 - See `MOD_COMPATIBILITY.md`, `DEVELOPMENT_ROADMAP.md` and
   `PERFORMANCE_BENCHMARKS.md` for what works on which client.
 
